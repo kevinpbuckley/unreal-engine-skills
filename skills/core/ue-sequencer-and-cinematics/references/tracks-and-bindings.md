@@ -124,8 +124,68 @@ This is primarily an editor-side workflow; avoid doing it at game-runtime for pe
 ## Version notes
 
 - Spawnables now use the **custom binding system** (`AllowsCustomBindings`) introduced in 5.5;
-  old `FMovieSceneSpawnable`-style data is automatically converted on load.
+  old `FMovieSceneSpawnable`-style data is automatically converted on load. See
+  [Reading a spawnable's template in 5.5+](#reading-a-spawnables-template-in-55) below: code that
+  reads templates through `UMovieScene::FindSpawnable` gets null for these bindings.
 - The `FGuid FindBindingFromObject(UObject*, UObject*)` API is deprecated since 5.5; prefer
   the `SharedPlaybackState` variant or `FindNamedBinding` via tags.
 - Track references: all track headers are under
   `Engine/Source/Runtime/MovieSceneTracks/Public/Tracks/`.
+
+## Reading a spawnable's template in 5.5+
+
+Search terms: FindSpawnable returns null, GetObjectTemplate null, spawnable template missing,
+custom binding, `UMovieSceneSpawnableActorBinding`.
+
+A spawnable created in 5.5 or later is a **custom binding**, not an entry in
+`UMovieScene::Spawnables`. That includes a cine camera made in Sequencer (Create Camera), and
+`MovieSceneSequenceExtensions.add_spawnable_from_instance` / `add_spawnable_from_class` from
+editor Python: they call `ULevelSequence::CreateSpawnable`, which calls
+`MovieSceneHelpers::TryCreateCustomSpawnableBinding` (`LevelSequence/Private/LevelSequence.cpp`:969-991).
+So the pre-5.5 pattern returns null for them:
+
+```cpp
+// Pre-5.5 pattern: null for a spawnable authored in 5.5+ (custom binding)
+FMovieSceneSpawnable* Spawnable = MovieScene->FindSpawnable(BindingGuid);
+UObject* Template = Spawnable ? Spawnable->GetObjectTemplate() : nullptr;
+```
+
+Use `MovieSceneHelpers::GetObjectTemplate`, which handles both kinds of binding. It tries
+`FindSpawnable` first, then the sequence's custom binding (`GetCustomBinding(ObjectId,
+BindingIndex)->AsSpawnable(SharedPlaybackState)->GetObjectTemplate()`,
+`MovieScene/Private/MovieSceneCommonHelpers.cpp`:1038-1063):
+
+```cpp
+#include "MovieSceneCommonHelpers.h"   // module MovieScene
+
+// Signature (MovieScene/Public/MovieSceneCommonHelpers.h:263):
+// static UObject* MovieSceneHelpers::GetObjectTemplate(UMovieSceneSequence* Sequence,
+//     const FGuid& ObjectId, TSharedRef<const UE::MovieScene::FSharedPlaybackState> SharedPlaybackState,
+//     int32 BindingIndex = 0);
+
+// With a player: UMovieSceneSequencePlayer implements IMovieScenePlayer.
+// FindSharedPlaybackState() returns null before the player is initialised;
+// GetSharedPlaybackState() asserts in that case (IMovieScenePlayer.h:373-382).
+TSharedPtr<UE::MovieScene::FSharedPlaybackState> State = Player->FindSharedPlaybackState();
+
+// Without a player (editor tools, validation): a transient state, "use sparingly"
+// (MovieSceneCommonHelpers.h:294-295).
+TSharedRef<UE::MovieScene::FSharedPlaybackState> Transient =
+    MovieSceneHelpers::CreateTransientSharedPlaybackState(WorldContextObject, Sequence);
+
+UObject* Template = MovieSceneHelpers::GetObjectTemplate(Sequence, BindingGuid,
+    State ? State.ToSharedRef() : Transient);
+```
+
+`SetObjectTemplate`, `SupportsObjectTemplate`, `CopyObjectTemplate`, `IsBoundToSpawnable` and
+`IsBoundToAnySpawnable` have the same shape (`MovieSceneCommonHelpers.h`:232-278). Use them
+instead of `FMovieSceneSpawnable` access.
+
+**A template is not the spawned actor.** It is an archetype stored in the sequence. Its
+components carry authored defaults, not runtime state: no world, no registration, no
+evaluated transform or focal length. When you need the camera the cut is actually looking
+through, read it from the spawned instance, not the template. Use `Player->GetBoundObjects(BindingId)`,
+or `ULevelSequencePlayer::GetActiveCameraComponent()` for the current cut. A 2026-11 report hit
+"loaded camera template returned no cached CineCameraComponent" after switching to
+`GetObjectTemplate`. Its cause was not confirmed. Reading the component from the spawned actor
+avoids the question.

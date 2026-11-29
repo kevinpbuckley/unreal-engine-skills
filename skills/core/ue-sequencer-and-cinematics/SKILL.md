@@ -12,7 +12,7 @@ description: Create and drive Unreal Engine cinematics from C++ — ULevelSequen
   rendering frames with the Movie Render Pipeline. For authoring sequences from editor
   Python (Level Sequence / MovieScene scripting) load ue-sequencer-python.
 metadata:
-  aliases: "Sequencer, Level Sequence, LevelSequence, MovieScene, cutscene, cinematic, camera cut, Movie Render Queue, MRQ"
+  aliases: "Sequencer, Level Sequence, LevelSequence, MovieScene, cutscene, cinematic, camera cut, Movie Render Queue, MRQ, spawnable template null, FindSpawnable returns null, GetObjectTemplate custom binding, custom spawnable binding"
   engine-version: "5.9"
   category: animation
 ---
@@ -230,6 +230,12 @@ and `sequence_player` / `current_focal_length` as properties rather than getter/
   tracks must be `BlueprintCallable` and present in the Director class; mismatches are silent.
 - **Forgetting module deps** — missing `"LevelSequence"` in `.Build.cs` causes include errors
   for `ULevelSequencePlayer` and `ALevelSequenceActor`.
+- **`FindSpawnable` returns null for a 5.5+ spawnable** - spawnables authored in 5.5 or later
+  (Sequencer's Create Camera, Python `add_spawnable_from_instance`) are custom bindings, so
+  `UMovieScene::FindSpawnable(Guid)->GetObjectTemplate()` finds nothing. Use
+  `MovieSceneHelpers::GetObjectTemplate(Sequence, Guid, SharedPlaybackState)`
+  (`MovieSceneCommonHelpers.h`:263), and read runtime components from the spawned actor, not
+  the template: [references/tracks-and-bindings.md](references/tracks-and-bindings.md#reading-a-spawnables-template-in-55).
 - **Completion mode** — by default Sequencer restores animated properties on stop. Set
   `EMovieSceneCompletionModeOverride::ForceKeepState` via `Player->SetCompletionModeOverride`
   if you want animated transforms to persist after the sequence ends.
@@ -240,6 +246,8 @@ and `sequence_player` / `current_focal_length` as properties rather than getter/
   (`LevelSequenceActor.h`:153).
 - The `FGuid FindBindingFromObject(UObject*, UObject*)` overload is deprecated in 5.5; use the
   `SharedPlaybackState` variant.
+- Spawnables are custom bindings since 5.5 (old data is converted on load): read templates through
+  `MovieSceneHelpers::GetObjectTemplate` / `SetObjectTemplate`, never `FMovieSceneSpawnable`.
 - For Control Rig-authored animation played inside Sequencer, see `ue-control-rig-and-ik`.
 - For skeletal animation tracks and Anim Notifies, see `ue-animation-system`.
 
@@ -257,6 +265,8 @@ Engine source (UE 5.9, under `Engine/Source/Runtime/`):
   `Pause`:213, `SetPlaybackPosition`:345, `OnFinished`:427, `OnStop`:419, `OnPlay`:411.
 - `MovieScene/Public/MovieSceneSequencePlaybackSettings.h` — `FMovieSceneSequencePlaybackSettings`.
 - `MovieScene/Public/MovieScene.h` — `UMovieScene` (tracks/sections/bindings model).
+- `MovieScene/Public/MovieSceneCommonHelpers.h` — `MovieSceneHelpers::GetObjectTemplate`:263,
+  `SetObjectTemplate`:268, `CreateTransientSharedPlaybackState`:295.
 - `CinematicCamera/Public/CineCameraComponent.h` — `UCineCameraComponent`, `CurrentFocalLength`:66,
   `CurrentAperture`:70, `Filmback`:38, `FocusSettings`:52.
 - `CinematicCamera/Public/CineCameraActor.h` — `ACineCameraActor`, `GetCineCameraComponent`:90.
