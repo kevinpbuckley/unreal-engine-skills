@@ -54,6 +54,13 @@ if not unreal.DynamicWindBlueprintLibrary.import_dynamic_wind_skeletal_data_from
 
 For a short projectile pulse, record the actual detonation position, radius, and elapsed game time at each capture. A fast shot can cross a plant between samples. In one fixed-camera test a 130 Pa pulse registered while every sampled tree-depth pixel matched calm. Record that case as an unverified visual response. Test ship contact separately so its longer-lived force cannot mask the result.
 
+### When only bush-sized trees jitter
+
+1. Inspect the source mesh bounds and the scale of a planted instance. A 30 cm woody asset placed at five times its original size looks like a shrub but can receive grass settings from a height-based authoring rule. Identify woody plants by species or authored metadata. Keep the weather settings that already look right on the mature trees.
+2. Examine which joints actually carry the crown. If whole branches pivot as one piece, fit a branch base and a second joint toward the outer foliage of that branch. Use the mesh's occupied vertices to place the pivots on asymmetric plants. Anchor vertices at the stem, blend the branch into the tip over a span, and give the corners of small disconnected leaf cards a common blend to preserve their shape. Verify the tip bones carry nonzero weights after reloading.
+3. Tune trunk and branch `WindResponseScale` on those assets. For a tremble, try shorter `BaseSettlingTimeScale` and `TipSettlingTimeScale` and a lower group `FlutterFrequencyScale`. Set the matching `bOverride...` toggles for the settling and frequency fields. A new joint changes where the plant can bend, so repeat the motion check after reweighting.
+4. Compare one placed instance before and after from the same fixed camera at the same wind speed. Use several frames of a steady breeze, a calm reference, and one mature tree as a control. Measure motion in the crown and lower stem separately. Sample successive frames to distinguish jitter from a sustained lean. Test local contact again at the final settings.
+
 ### Camera-streamed Landscape Grass
 
 `FGrassVariety::GrassMesh` takes a static mesh in UE 5.9.0. A painted batch that uses the same plant can already be rigged while the green or dry carpet near the camera still uses static grass. Inspect each Landscape Grass Type and its varieties separately.
