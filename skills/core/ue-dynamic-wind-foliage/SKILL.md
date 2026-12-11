@@ -62,6 +62,8 @@ In UE 5.9.0, `UGrassInstancedStaticMeshComponent::GetInstanceCount()` can return
 
 ### Weather and gameplay inputs
 
+For excessive motion after a successful rig migration, tune a fixed view live. `DynamicWind.OverrideAmplitude` scales the input to the solver, so 0.1 requests one tenth of the default amplitude. Screen-space displacement also depends on the rig and bend limits. When the crown sway looks right but leaves still vibrate, reduce `DynamicWind.OverrideFlutterFrequencyScaleStart` and `End` for slower flutter, or `DynamicWind.OverrideFlutterAmplitudeScaleStart` and `End` for smaller flutter. Each pair covers the low and high ends of the weather range. Read the values back and inspect motion while both stationary and moving. These overrides are process-wide. Persist them in the project's `[ConsoleVariables]` section when a shared look is intended, or author the corresponding `FDynamicWindParameters` fields per world. Set an override to -1 to return control to those fields.
+
 For a game module that calls the subsystem from C++, add `DynamicWind` to its module dependencies. In the UE 5.9.0 launcher install, `Public/DynamicWindSubsystem.h` includes `DynamicWindLog.h` by name, but Epic ships that file under `Source/DynamicWind/Internal`. If the consumer gets C1083 on that include, add this line in the consuming module's `Build.cs`:
 
 ```csharp
