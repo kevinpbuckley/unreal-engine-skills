@@ -54,6 +54,8 @@ if not unreal.DynamicWindBlueprintLibrary.import_dynamic_wind_skeletal_data_from
 
 For a short projectile pulse, record the actual detonation position, radius, and elapsed game time at each capture. A fast shot can cross a plant between samples. In one fixed-camera test a 130 Pa pulse registered while every sampled tree-depth pixel matched calm. Record that case as an unverified visual response. Test ship contact separately so its longer-lived force cannot mask the result.
 
+For a fast tracer, log the projectile's actual positions on consecutive game frames. Compare their separation with the authored tail length. Where a moving tail skips part of the path, a short-lived radial segment can span just the uncovered distance using those two observed positions. Sample the terminal position on impact too, and anchor the temporary segment to an object that survives the shot. Tune its persistence separately from the impact pressure. Test a clean fly-through and a detonation beside the crown separately.
+
 ### When only bush-sized trees jitter
 
 1. Inspect the source mesh bounds and the scale of a planted instance. A 30 cm woody asset placed at five times its original size looks like a shrub but can receive grass settings from a height-based authoring rule. Identify woody plants by species or authored metadata. Keep the weather settings that already look right on the mature trees.
