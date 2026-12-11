@@ -43,7 +43,24 @@ if not unreal.DynamicWindBlueprintLibrary.import_dynamic_wind_skeletal_data_from
     raise RuntimeError(f"Wind import failed for {mesh.get_path_name()}")
 ```
 
-## Drive weather and local reactions
+## Diagnose and complete a migration
+
+### When a registered plant barely moves
+
+1. Check a reloaded mesh for enabled Dynamic Wind skeletal user data, Nanite, and non-root vertex weights. Check the visible component's transform provider. A force component or a successful mesh import alone proves only that part of the path.
+2. Set `DynamicWind.LogBoneDerivation 1` before registering the mesh. Inspect `Saved/DynamicWind/<mesh>.json` for joint mass, drag area, stiffness, and `used_authored_radius`. Loose foliage cards can enclose a fictitious volume when the analyzer estimates wood. One eight-metre card tree produced a 78,356 kg stem and barely responded to 14 m/s wind.
+3. For each moving joint in a converted rig, supply a structural profile with the JSON import. Measure the joint span in the reference pose and convert centimetres to metres. Give `AuthoredSegmentLengthM` that length, `AuthoredSampleDistancesM` the increasing distances from zero to the segment end, and `AuthoredRadiusSamplesM` matching positive stem or branch radii. Use the woody or stalk cross-section even when the weighted vertices spread across an entire canopy. Re-import and check the new bake. The same test stem then measured 38 kg. Choose profiles per species and mark grasses as ground cover.
+4. Test the rendered result with a fixed camera close to a real instance. Capture only its batch to a scene-depth render target, with temporal AA disabled. Compare two settled calm frames, then apply ambient wind and a local force in separate runs. Count changed silhouette pixels or compare covered-pixel depths in centimetres. Keep the playing camera near the test plant so view-dependent instance promotion runs there. The editor viewport needs real-time redraw for a visual check.
+
+For a short projectile pulse, record the actual detonation position, radius, and elapsed game time at each capture. A fast shot can cross a plant between samples. In one fixed-camera test a 130 Pa pulse registered while every sampled tree-depth pixel matched calm. Record that case as an unverified visual response. Test ship contact separately so its longer-lived force cannot mask the result.
+
+### Camera-streamed Landscape Grass
+
+`FGrassVariety::GrassMesh` takes a static mesh in UE 5.9.0. A painted batch that uses the same plant can already be rigged while the green or dry carpet near the camera still uses static grass. Inspect each Landscape Grass Type and its varieties separately.
+
+In UE 5.9.0, `UGrassInstancedStaticMeshComponent::GetInstanceCount()` can return zero for a visibly populated tile. Landscape supplies a sorted prebuilt render buffer through `AcceptPrebuiltTree`. For a project that mirrors this planting to native Dynamic Wind, use `GetNumRenderInstances()` to detect populated tiles. Hold the instance-data proxy, wait for its pending update on the render thread, and read CPU-backed `FInstanceSceneDataBuffers::GetInstanceToWorld` transforms there. Back on the game thread, recheck the tile's lifetime and count, create its transient instanced skinned counterpart, copy material and cull settings, and hide the source only after successful population. Release the counterpart as the source streams out. Limit concurrent tile work and keep unrelated scatter such as rocks on its original path.
+
+### Weather and gameplay inputs
 
 For a game module that calls the subsystem from C++, add `DynamicWind` to its module dependencies. In the UE 5.9.0 launcher install, `Public/DynamicWindSubsystem.h` includes `DynamicWindLog.h` by name, but Epic ships that file under `Source/DynamicWind/Internal`. If the consumer gets C1083 on that include, add this line in the consuming module's `Build.cs`:
 
@@ -55,6 +72,7 @@ Feed `FDynamicWindParameters` to the world’s `UDynamicWindSubsystem::UpdateWin
 
 * **Wash** — Attach a `UDynamicWindForceComponent` to the moving actor. Its sphere radius is in cm and strength is pressure in Pa. Set the cone's forward axis down the exhaust stream. Call setters when changing strength or basis on a registered component.
 * **Direct contact** — Attach a Dynamic Wind Push Capsule for bodies pushing branches aside.
+* **Passing shots** — A cosmetic force attached to the projectile root can disturb nearby plants along the flight path. Use the impact event separately for the burst. This also works when the foliage collision profile lets the round pass through.
 * **Impact** — Place a radial force at the confirmed world-space impact, select `EventOnly`, set at least two propagation history samples, register, then call `EmitEvent()`. Keep it alive long enough for propagation across its radius. A component owned by a projectile that gets destroyed on impact can disappear before the wave reaches any plants. Dispatch from the existing cosmetic impact path on rendering clients.
 * **Cost** — Mode 1 shares ambient directional tracks and promotes locally affected instances up to a per-mesh budget. Mode 0 gives parametric ambient motion only. The subsystem's debug rings and track counts show promotion and exhaustion. Motion budgets and shadow cost depend on the actual scene.
 
@@ -64,5 +82,7 @@ Feed `FDynamicWindParameters` to the world’s `UDynamicWindSubsystem::UpdateWin
 * `Engine/Plugins/Experimental/DynamicWind/Source/DynamicWindEditor/Private/DynamicWindBlueprintLibrary.h` defines the JSON import entry points.
 * `Engine/Source/Runtime/Engine/Classes/Components/InstancedSkinnedMeshComponent.h` defines batch insertion, custom data and transform-provider assignment.
 * `Engine/Source/Developer/SkeletalMeshUtilitiesCommon/Private/StaticToSkeletalMeshConverter.cpp` shows the initial binding of every vertex to the chosen bone.
+* `Engine/Plugins/Experimental/DynamicWind/Source/DynamicWindEditor/Public/DynamicWindImportData.h` defines the per-joint structural profile fields. `Engine/Plugins/Experimental/DynamicWind/Source/DynamicWind/Private/DynamicWindMeshAnalyzer.cpp` applies the profile during the mass bake.
+* `Engine/Source/Runtime/Foliage/Private/InstancedGrass.cpp` shows how Landscape Grass accepts prebuilt tile data. `Engine/Source/Runtime/Engine/Public/InstanceDataSceneProxy.h` defines the synchronized transform buffer accessors.
 
 [Epic's UE 5.9 Dynamic Wind guide](https://dev.epicgames.com/documentation/unreal-engine/dynamic-wind-for-nanite-foliage-in-unreal-engine)
