@@ -45,6 +45,12 @@ if not unreal.DynamicWindBlueprintLibrary.import_dynamic_wind_skeletal_data_from
 
 ## Drive weather and local reactions
 
+For a game module that calls the subsystem from C++, add `DynamicWind` to its module dependencies. In the UE 5.9.0 launcher install, `Public/DynamicWindSubsystem.h` includes `DynamicWindLog.h` by name, but Epic ships that file under `Source/DynamicWind/Internal`. If the consumer gets C1083 on that include, add this line in the consuming module's `Build.cs`:
+
+```csharp
+PrivateIncludePaths.Add(System.IO.Path.Combine(GetModuleDirectory("DynamicWind"), "Internal"));
+```
+
 Feed `FDynamicWindParameters` to the world’s `UDynamicWindSubsystem::UpdateWindParameters`. Direction points downwind in world coordinates. Speed is in m/s. A project using a separate weather system supplies that system's values explicitly.
 
 * **Wash** — Attach a `UDynamicWindForceComponent` to the moving actor. Its sphere radius is in cm and strength is pressure in Pa. Set the cone's forward axis down the exhaust stream. Call setters when changing strength or basis on a registered component.
