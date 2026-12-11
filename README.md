@@ -119,6 +119,7 @@ Status: ✅ built · 🟡 planned. (Planned skills are tracked as tasks and buil
 ### World building
 - ✅ `ue-levels-and-world-partition` — levels, World Partition, data layers, streaming
 - ✅ `ue-landscape-and-foliage` — landscape, foliage, PCG
+- ✅ `ue-dynamic-wind-foliage` — UE 5.9 skeletal foliage, weather, ship wash, direct contact and impact events
 - ✅ `ue-auto-landscape-materials` — painted and generated terrain layers, slope and height masks, projection
 - ✅ `ue-landscape-rvt-and-grass` — runtime virtual textures, ground blending, and material-driven grass
 - ✅ `ue-lighting-and-lumen` — lighting, Lumen GI/reflections

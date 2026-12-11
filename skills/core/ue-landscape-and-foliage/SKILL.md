@@ -17,6 +17,8 @@ metadata:
 
 # Landscape & foliage
 
+For UE 5.9 force-driven vegetation, skinned plant instances, ship wash and push capsules, use `ue-dynamic-wind-foliage`.
+
 For automatic terrain shading, use `ue-auto-landscape-materials`. For runtime virtual textures and material-driven grass, use `ue-landscape-rvt-and-grass`.
 
 Three complementary systems cover terrain and environment population:
