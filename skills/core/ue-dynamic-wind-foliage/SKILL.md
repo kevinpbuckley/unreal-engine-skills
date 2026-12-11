@@ -69,6 +69,8 @@ For grass made of disconnected blade cards, traverse connected vertices in the s
 
 For a multi-level rollout, inventory each shipping map's placements, material overrides and reuse of the same source meshes. A leaf-off alder can use the same skeleton with different materials in two levels. Preserve an existing underwater material that samples a ship or projectile interaction field unless a water-specific comparison justifies replacing it.
 
+For mixed underwater planting, inspect the material actually bound to each component, including individually placed static mesh actors. A material can read the live interaction field without “interactive” in its name. Check its dependencies against the ocean actor's exact render target and parameter collection. When an older plant has only ambient sway, try a copy of its material that adds the existing field to the original world position offset. Set the root and height from that species' mesh bounds. Compare the original and candidate on the same transform in the same frame, with shaders warm. Base color and silhouette should agree in a clear field and after recovery. During a representative local push, look for tip movement with the foot anchored before applying the override to the other placements.
+
 ### Camera-streamed Landscape Grass
 
 `FGrassVariety::GrassMesh` takes a static mesh in UE 5.9.0. A painted batch that uses the same plant can already be rigged while the green or dry carpet near the camera still uses static grass. Inspect each Landscape Grass Type and its varieties separately.
