@@ -250,25 +250,25 @@ and show custom editor widgets in Details panels.
 ## References & source material
 
 Engine source (UE 5.9, `Engine/Source/Runtime/GameplayTags/`):
-- `Classes/GameplayTagContainer.h` — `FGameplayTag`:41, `RequestGameplayTag`:57,
-  `MatchesTag`:91, `MatchesTagExact`:100, `MatchesAny`:126, `GetSingleTagContainer`:144;
-  `FGameplayTagContainer`:247, `HasTag`:299, `HasTagExact`:316, `HasAny`:333,
-  `HasAnyExact`:356, `HasAll`:379, `HasAllExact`:402, `AddTag`:494, `RemoveTag`:520,
-  `AppendTags`:472, `MatchesQuery`:464; `FGameplayTagQuery`:737, `Matches`:803,
-  `BuildQuery`:815, `MakeQuery_MatchAnyTags`:854, `MakeQuery_MatchAllTags`:855,
-  `MakeQuery_MatchNoTags`:856; `FGameplayTagQueryExpression`:865.
-- `Classes/GameplayTagsManager.h` — `UGameplayTagsManager`:336, `Get()`:344,
-  `RequestGameplayTag`:375, `RequestGameplayTagContainer`:365,
-  `AddNativeGameplayTag`:403, `RequestGameplayTagParents`:446,
-  `RequestGameplayTagChildren`:467, `DoneAddingNativeTags`:412.
-- `Public/NativeGameplayTags.h` — `UE_DECLARE_GAMEPLAY_TAG_EXTERN`:31,
-  `UE_DEFINE_GAMEPLAY_TAG_COMMENT`:36, `UE_DEFINE_GAMEPLAY_TAG`:41,
-  `UE_DEFINE_GAMEPLAY_TAG_STATIC`:46; `FNativeGameplayTag`:58.
-- `Classes/GameplayTagAssetInterface.h` — `IGameplayTagAssetInterface`:19,
-  `GetOwnedGameplayTags`:28, `HasMatchingGameplayTag`:38,
-  `HasAllMatchingGameplayTags`:48, `HasAnyMatchingGameplayTags`:58.
-- `Classes/GameplayTagsSettings.h` — `UGameplayTagsSettings`:103, `FastReplication`:129,
-  `GameplayTagTableList`:145.
+- `Classes/GameplayTagContainer.h` — `FGameplayTag`:42, `RequestGameplayTag`:58,
+  `MatchesTag`:92, `MatchesTagExact`:101, `MatchesAny`:127, `GetSingleTagContainer`:145;
+  `FGameplayTagContainer`:248, `HasTag`:300, `HasTagExact`:317, `HasAny`:334,
+  `HasAnyExact`:357, `HasAll`:380, `HasAllExact`:403, `AddTag`:495, `RemoveTag`:521,
+  `AppendTags`:473, `MatchesQuery`:465; `FGameplayTagQuery`:738, `Matches`:804,
+  `BuildQuery`:816, `MakeQuery_MatchAnyTags`:855, `MakeQuery_MatchAllTags`:856,
+  `MakeQuery_MatchNoTags`:857; `FGameplayTagQueryExpression`:866.
+- `Classes/GameplayTagsManager.h` — `UGameplayTagsManager`:337, `Get()`:345,
+  `RequestGameplayTag`:376, `RequestGameplayTagContainer`:366,
+  `AddNativeGameplayTag`:404, `RequestGameplayTagParents`:447,
+  `RequestGameplayTagChildren`:468, `DoneAddingNativeTags`:413.
+- `Public/NativeGameplayTags.h` — `UE_DECLARE_GAMEPLAY_TAG_EXTERN`:32,
+  `UE_DEFINE_GAMEPLAY_TAG_COMMENT`:37, `UE_DEFINE_GAMEPLAY_TAG`:42,
+  `UE_DEFINE_GAMEPLAY_TAG_STATIC`:47; `FNativeGameplayTag`:59.
+- `Classes/GameplayTagAssetInterface.h` — `IGameplayTagAssetInterface`:20,
+  `GetOwnedGameplayTags`:29, `HasMatchingGameplayTag`:39,
+  `HasAllMatchingGameplayTags`:49, `HasAnyMatchingGameplayTags`:59.
+- `Classes/GameplayTagsSettings.h` — `UGameplayTagsSettings`:104, `FastReplication`:130,
+  `GameplayTagTableList`:146.
 
 Official docs (UE 5.8):
 - Gameplay Tags — <https://dev.epicgames.com/documentation/unreal-engine/using-gameplay-tags-in-unreal-engine>

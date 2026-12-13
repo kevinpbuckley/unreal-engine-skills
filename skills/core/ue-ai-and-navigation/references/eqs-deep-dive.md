@@ -75,7 +75,7 @@ override `RunTest`.
 
 void AMyAIController::RequestCoverPosition()
 {
-    FEnvQueryRequest Request(CoverQuery, GetPawn()); // EnvQueryManager.h:80
+    FEnvQueryRequest Request(CoverQuery, GetPawn()); // EnvQueryManager.h:81
     // Optional: override named parameters
     Request.SetFloatParam(TEXT("MinDistFromEnemy"), 500.f);
 
@@ -99,14 +99,14 @@ For **synchronous** queries (use sparingly — blocks the game thread):
 ```cpp
 TSharedPtr<FEnvQueryResult> Result =
     UEnvQueryManager::GetCurrent(GetWorld())
-        ->RunInstantQuery(Request, EEnvQueryRunMode::SingleResult); // EnvQueryManager.h:238
+        ->RunInstantQuery(Request, EEnvQueryRunMode::SingleResult); // EnvQueryManager.h:240
 ```
 
 To get the `UEnvQueryManager`:
 ```cpp
 UEnvQueryManager* EQSManager = UEnvQueryManager::GetCurrent(GetWorld());
 ```
-`UEnvQueryManager` is declared at `EnvQueryManager.h`:207.
+`UEnvQueryManager` is declared at `EnvQueryManager.h`:209.
 
 ## Running EQS from a Behavior Tree task
 
@@ -151,5 +151,5 @@ EQS requires explicit opt-in:
 ## Version notes
 
 EQS is stable across UE4 and UE5. The `FEnvQueryRequest` templated `Execute` API
-(EnvQueryManager.h:96-106) has been present since UE 4.14. `EEnvQueryRunMode` values are
+(EnvQueryManager.h:97-107) has been present since UE 4.14. `EEnvQueryRunMode` values are
 unchanged across UE5.

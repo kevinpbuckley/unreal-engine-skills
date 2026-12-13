@@ -131,7 +131,7 @@ OnLoaded.BindUObject(this, &AMyGameMode::HandleLoadComplete);
 UGameplayStatics::AsyncLoadGameFromSlot(TEXT("Slot0"), 0, OnLoaded);
 ```
 
-Both delegates are declared in `Kismet/GameplayStatics.h`:43-47.
+Both delegates are declared in `Kismet/GameplayStatics.h`:44-48.
 
 ## Serializing actor state (UPROPERTY(SaveGame) + FMemoryWriter)
 
@@ -268,12 +268,12 @@ void UMySaveGame::MigrateAfterLoad()
 Engine source (UE 5.9, under `Engine/Source/`):
 - `Runtime/Engine/Classes/GameFramework/SaveGame.h` — `USaveGame` (abstract, `Blueprintable`);
   `ULocalPlayerSaveGame` with versioning hooks:47-226.
-- `Runtime/Engine/Classes/Kismet/GameplayStatics.h` — `CreateSaveGameObject`:1073,
-  `SaveGameToMemory`:1083, `SaveDataToSlot`:1092, `AsyncSaveGameToSlot`:1104,
-  `SaveGameToSlot`:1116, `DoesSaveGameExist`:1124, `LoadGameFromMemory`:1131,
-  `LoadDataFromSlot`:1140, `AsyncLoadGameFromSlot`:1151, `LoadGameFromSlot`:1160,
-  `DeleteGameInSlot`:1180. Delegates `FAsyncSaveGameToSlotDelegate` /
-  `FAsyncLoadGameFromSlotDelegate`:43-47.
+- `Runtime/Engine/Classes/Kismet/GameplayStatics.h` — `CreateSaveGameObject`:1074,
+  `SaveGameToMemory`:1084, `SaveDataToSlot`:1093, `AsyncSaveGameToSlot`:1105,
+  `SaveGameToSlot`:1117, `DoesSaveGameExist`:1125, `LoadGameFromMemory`:1132,
+  `LoadDataFromSlot`:1141, `AsyncLoadGameFromSlot`:1152, `LoadGameFromSlot`:1161,
+  `DeleteGameInSlot`:1181. Delegates `FAsyncSaveGameToSlotDelegate` /
+  `FAsyncLoadGameFromSlotDelegate`:44-48.
 - `Runtime/Engine/Public/SaveGameSystem.h` — `ISaveGameSystem` interface: `SaveGame`,
   `LoadGame`, `DeleteGame`, `DoesSaveGameExist`, async variants; `FGenericSaveGameSystem`
   (writes `Saved/SaveGames/<Name>.sav`).
@@ -285,7 +285,7 @@ Engine source (UE 5.9, under `Engine/Source/`):
   `FObjectAndNameAsStringProxyArchive`: serializes `UObject*` and `FName` as strings; wrap
   around `FMemoryWriter`/`FMemoryReader` for actor state capture.
 - `Runtime/Core/Public/Serialization/MemoryWriter.h` — `FMemoryWriter` (32-bit index):100-106.
-- `Runtime/Core/Public/Serialization/MemoryReader.h` — `FMemoryReader`:16-69.
+- `Runtime/Core/Public/Serialization/MemoryReader.h` — `FMemoryReader`:17-70.
 
 Official docs (UE 5.8, verified live):
 - Saving and Loading Your Game —

@@ -165,17 +165,17 @@ Engine source (UE 5.9, line numbers re-mapped from 5.8 — all paths under `Engi
   slot to principal class.
 - `MetaHumanDefaultPipeline/Private/MetaHumanDefaultPipelineBase.cpp`:16-150 — slot spec and
   multiple selection.
-- `MetaHumanDefaultEditorPipeline/Private/Item/MetaHumanGroomEditorPipeline.cpp`:232-362 —
+- `MetaHumanDefaultEditorPipeline/Private/Item/MetaHumanGroomEditorPipeline.cpp`:233-363 —
   Production: duplicate binding and groom, set target, RBF bake (272-330), clear source,
-  `Build()`; 365-425 — preview: duplicate binding, set target, eyelash `MatchingSection` reset,
-  `Build()`; 466 — missing-groom error.
+  `Build()`; 366-426 — preview: duplicate binding, set target, eyelash `MatchingSection` reset,
+  `Build()`; 467 — missing-groom error.
 - `MetaHumanCharacterEditor/Private/MetaHumanCharacterEditorMode.cpp`:129-150 — tools
   deactivated in the rigged state.
-- `MetaHumanCharacterEditor/Private/MetaHumanCharacterEditorSubsystem.cpp`:6683 — "Always Use
+- `MetaHumanCharacterEditor/Private/MetaHumanCharacterEditorSubsystem.cpp`:6696 — "Always Use
   Hair Cards" calls `SetUseCards`.
 - `MetaHumanDefaultPipeline/Public/Item/MetaHumanDefaultGroomPipeline.h`:21-27 — material
   parameters; 113-122 — pipeline options (`SlotTarget`, `SlotNames`, `BakedGroomTexture`).
-- `MetaHumanCharacterPalette/Public/MetaHumanWardrobeItem.h`:61-82 — `PrincipalAsset`,
+- `MetaHumanCharacterPalette/Public/MetaHumanWardrobeItem.h`:62-83 — `PrincipalAsset`,
   thumbnail fields, `Pipeline`.
 - `MetaHumanCharacterPalette/Public/EditorOnlyAssetReference.h` — `FEditorOnlyAssetReference`.
 - `MetaHumanCharacterEditor/Private/Verification/MetaHumanCharacterTypesVerification.cpp`:79-131
@@ -186,12 +186,12 @@ Engine source (UE 5.9, line numbers re-mapped from 5.8 — all paths under `Engi
   non-recursive folder monitoring.
 
 Hair Strands:
-- `Engine/Plugins/Runtime/HairStrands/Source/HairStrandsCore/Private/GroomComponent.cpp`:2731-2734 —
-  Strands LODs become Cards when cards are forced or strands are disabled; 3800-3828 —
+- `Engine/Plugins/Runtime/HairStrands/Source/HairStrandsCore/Private/GroomComponent.cpp`:2732-2735 —
+  Strands LODs become Cards when cards are forced or strands are disabled; 3801-3829 —
   `AttachmentName` bone attachment.
-- `Engine/Plugins/Runtime/HairStrands/Source/HairStrandsCore/Private/GroomManager.cpp`:2368-2379 —
+- `Engine/Plugins/Runtime/HairStrands/Source/HairStrandsCore/Private/GroomManager.cpp`:2380-2391 —
   the same fallback at LOD selection (`ConvertLODGeometryType`).
-- `Engine/Plugins/Runtime/HairStrands/Source/HairStrandsCore/Private/GroomBindingAsset.cpp`:1864-1882 —
+- `Engine/Plugins/Runtime/HairStrands/Source/HairStrandsCore/Private/GroomBindingAsset.cpp`:1885-1903 —
   `SetGroom`.
 
 MetaHuman SDK:

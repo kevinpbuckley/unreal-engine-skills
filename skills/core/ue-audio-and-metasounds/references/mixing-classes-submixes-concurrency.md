@@ -99,7 +99,7 @@ AudioComp->SetAudioBusSendPostEffect(MasterBus, 1.0f);
 ```
 
 `EAudioBusChannels` defines channel counts: Mono, Stereo, Quad, 5.1, 7.1
-(`AudioBus.h`:12–21).
+(`AudioBus.h`:13–22).
 
 Audio buses are used extensively with MetaSounds: a MetaSound graph node can read
 from an audio bus, enabling runtime sidechaining and audio analysis inside the DSP
@@ -111,7 +111,7 @@ graph.
 the same concurrency asset) play simultaneously. Create one asset and reference it
 from multiple `USoundBase` assets, or assign it directly on the component.
 
-Key fields in `FSoundConcurrencySettings` (`SoundConcurrency.h`:74):
+Key fields in `FSoundConcurrencySettings` (`SoundConcurrency.h`:75):
 
 | Field | Type | Purpose |
 |---|---|---|
@@ -124,7 +124,7 @@ Key fields in `FSoundConcurrencySettings` (`SoundConcurrency.h`:74):
 
 ### Steal rules (EMaxConcurrentResolutionRule)
 
-Declared in `SoundConcurrency.h`:31–57:
+Declared in `SoundConcurrency.h`:32–57:
 
 | Rule | Behaviour |
 |---|---|
@@ -181,5 +181,5 @@ Official doc: <https://dev.epicgames.com/documentation/unreal-engine/audio-modul
   is the modern approach for dynamic mixing.
 - `EMaxConcurrentResolutionRule::StopQuietest` was added later in UE4's lifecycle
   and is fully supported in UE5.
-- `bEnableMaxCountPlatformScaling` (`SoundConcurrency.h`:104) enables platform-scaled
+- `bEnableMaxCountPlatformScaling` (`SoundConcurrency.h`:105) enables platform-scaled
   `MaxCount` tables — useful for lower-end mobile targets.

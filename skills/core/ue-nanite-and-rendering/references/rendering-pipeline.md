@@ -47,7 +47,7 @@ The key objects:
   thread frame.
 - **`FViewInfo`** — per-view data (projection, frustum, visibility) computed during
   `InitViews`. One `FViewInfo` per active camera/scene capture.
-- **`FGPUScene`** (`GPUScene.h`:218) — GPU-resident buffer of `FPrimitiveUniformShaderParameters`
+- **`FGPUScene`** (`GPUScene.h`:219) — GPU-resident buffer of `FPrimitiveUniformShaderParameters`
   and per-instance data. Updated by queued `FScenePreUpdateChangeSet` / `FScenePostUpdateChangeSet`
   at the render thread frame boundary.
 
@@ -57,7 +57,7 @@ into `FGPUScene`. The primitive is not GPU-visible until the next frame's `FGPUS
 
 ## FPostProcessSettings interaction with the pipeline
 
-`FPostProcessSettings` (`Scene.h`:715) fields are blended across all active Post Process
+`FPostProcessSettings` (`Scene.h`:716) fields are blended across all active Post Process
 Volumes and the camera. Each field has a paired `bOverride_<FieldName>` bit. When not
 overridden, the project default from `RendererSettings.h` applies (e.g.,
 `bDefaultFeatureBloom`, `bDefaultFeatureMotionBlur`).
@@ -81,7 +81,7 @@ pre-TSR view size.
 TSR renders the 3D scene at `r.ScreenPercentage / 100` of the output resolution. The
 temporal history accumulates sub-pixel jitter across frames, recovering near-native sharpness.
 
-`ITemporalUpscaler` (`TemporalUpscaler.h`:12) is the plugin interface for third-party
+`ITemporalUpscaler` (`TemporalUpscaler.h`:13) is the plugin interface for third-party
 upscalers. DLSS 3, FSR 2+, and XeSS register implementations at engine startup and are
 automatically used when the user selects them in project settings. From a C++ perspective,
 the active upscaler is transparent to rendering code.

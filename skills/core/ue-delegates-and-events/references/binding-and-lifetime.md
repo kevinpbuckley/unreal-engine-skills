@@ -13,13 +13,13 @@ multicast (`TMulticastDelegate`). Source: `DelegateSignatureImpl.inl`.
 | Form | Object type | Weak ref? | Safe if object dies? | Lines |
 |---|---|---|---|---|
 | `BindStatic` / `AddStatic` | global/static fn | — | yes (no object) | — |
-| `BindUObject` / `AddUObject` | `UObject` subclass | yes (`TWeakObjectPtr`) | skipped if GC'd | 288 / 1020 |
-| `BindSP` / `AddSP` | `TSharedRef`/`TSharedPtr` | yes (`TWeakPtr`) | skipped if expired | 191 / 895 |
-| `BindWeakLambda` / `AddWeakLambda` | `UObject` subclass | yes (weak UObject) | lambda not called | 163 / 853 |
-| `BindSPLambda` / `AddSPLambda` | shared-ptr object | yes (weak SP) | lambda not called | 148 / 838 |
-| `BindLambda` / `AddLambda` | any (functor) | **no** | **crash if capture dead** | 138 / 823 |
-| `BindRaw` / `AddRaw` | any raw ptr | **no** | **crash if object dead** | 175 / 870 |
-| `BindUFunction` / `AddUFunction` | `UObject` by FName | yes | skipped if GC'd | 271 / 997 |
+| `BindUObject` / `AddUObject` | `UObject` subclass | yes (`TWeakObjectPtr`) | skipped if GC'd | 289 / 1021 |
+| `BindSP` / `AddSP` | `TSharedRef`/`TSharedPtr` | yes (`TWeakPtr`) | skipped if expired | 192 / 896 |
+| `BindWeakLambda` / `AddWeakLambda` | `UObject` subclass | yes (weak UObject) | lambda not called | 164 / 854 |
+| `BindSPLambda` / `AddSPLambda` | shared-ptr object | yes (weak SP) | lambda not called | 149 / 839 |
+| `BindLambda` / `AddLambda` | any (functor) | **no** | **crash if capture dead** | 139 / 824 |
+| `BindRaw` / `AddRaw` | any raw ptr | **no** | **crash if object dead** | 176 / 871 |
+| `BindUFunction` / `AddUFunction` | `UObject` by FName | yes | skipped if GC'd | 272 / 998 |
 
 All weak-ref forms call `ExecuteIfBound`-style logic internally — the binding is
 silently skipped rather than crashing when the referent no longer exists.

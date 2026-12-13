@@ -36,15 +36,15 @@ void UGA_Spell::ActivateAbility(const FGameplayAbilitySpecHandle Handle,
 ```
 
 Key signatures (`GameplayAbility.h`):
-- `ActivateAbility`:574 — `(Handle, ActorInfo, ActivationInfo, TriggerEventData)`
-- `CommitAbility`:336 — returns bool; applies cost + cooldown
-- `EndAbility`:604 — `(Handle, ActorInfo, ActivationInfo, bReplicateEnd, bWasCancelled)`
-- `CanActivateAbility`:263
-- `CancelAbility`:299
+- `ActivateAbility`:575 — `(Handle, ActorInfo, ActivationInfo, TriggerEventData)`
+- `CommitAbility`:337 — returns bool; applies cost + cooldown
+- `EndAbility`:605 — `(Handle, ActorInfo, ActivationInfo, bReplicateEnd, bWasCancelled)`
+- `CanActivateAbility`:264
+- `CancelAbility`:300
 
 ## FGameplayAbilitySpec
 
-`FGameplayAbilitySpec` (`GameplayAbilitySpec.h:168`) describes a granted ability:
+`FGameplayAbilitySpec` (`GameplayAbilitySpec.h:169`) describes a granted ability:
 
 | Field | Purpose |
 |---|---|
@@ -70,7 +70,7 @@ Configured via `InstancingPolicy` (`UPROPERTY(EditDefaultsOnly)`) on the ability
 For multiplayer abilities that need replicated variables or RPCs inside the ability, use
 `InstancedPerActor` with `ReplicationPolicy` set to replicate.
 
-`EGameplayAbilityInstancingPolicy` defined in `Abilities/GameplayAbilityTypes.h:38`.
+`EGameplayAbilityInstancingPolicy` defined in `Abilities/GameplayAbilityTypes.h:39`.
 
 ## Net execution policy
 
@@ -83,7 +83,7 @@ Configured via `NetExecutionPolicy` (`UPROPERTY(EditDefaultsOnly)`):
 | `ServerInitiated` | Server triggers, propagates to clients; client sees a delay |
 | `ServerOnly` | Runs only on server; cosmetic output replicates normally |
 
-`EGameplayAbilityNetExecutionPolicy` defined in `Abilities/GameplayAbilityTypes.h:60`.
+`EGameplayAbilityNetExecutionPolicy` defined in `Abilities/GameplayAbilityTypes.h:61`.
 
 ## Tag gating
 
@@ -92,7 +92,7 @@ Ability tag containers control which abilities block or cancel each other. These
 
 | Property | Effect |
 |---|---|
-| `AbilityTags` | This ability's identity tags — deprecated in 5.5 (`UE_DEPRECATED_FORGAME(5.5, ...)`, `GameplayAbility.h:474`); read via `GetAssetTags()`, set defaults via `SetAssetTags(...)` in the constructor only |
+| `AbilityTags` | This ability's identity tags — deprecated in 5.5 (`UE_DEPRECATED_FORGAME(5.5, ...)`, `GameplayAbility.h:475`); read via `GetAssetTags()`, set defaults via `SetAssetTags(...)` in the constructor only |
 | `CancelAbilitiesWithTag` | Cancels currently executing abilities with matching tags |
 | `BlockAbilitiesWithTag` | Prevents activation of abilities with matching tags while active |
 | `ActivationOwnedTags` | Granted to the ASC owner while this ability is active |

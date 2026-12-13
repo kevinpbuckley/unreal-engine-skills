@@ -50,10 +50,10 @@ for (int32 i = Points.Num() - 1; i >= 0; --i)
 The default `FDefaultAllocator` heap-allocates. For performance-critical small arrays:
 
 - `TArray<T, TInlineAllocator<N>>` — first N elements on the stack, spills to heap.
-  `TInlineAllocator` is defined at `Containers/ContainerAllocationPolicies.h`:1328.
+  `TInlineAllocator` is defined at `Containers/ContainerAllocationPolicies.h`:1329.
 - `TArray<T, TFixedAllocator<N>>` — fixed capacity, no heap fallback; asserts if exceeded.
-  Defined at `Containers/ContainerAllocationPolicies.h`:1530.
-- `TStaticArray<T, N>` (`Containers/StaticArray.h`:25) — fixed-size, stack-only, no
+  Defined at `Containers/ContainerAllocationPolicies.h`:1531.
+- `TStaticArray<T, N>` (`Containers/StaticArray.h`:26) — fixed-size, stack-only, no
   `TArray` API; prefer for truly fixed-size data.
 
 ```cpp
@@ -138,7 +138,7 @@ A `TSet<T>` requires `GetTypeHash` and `operator==` for `T`.
 
 ## TQueue
 
-`TQueue<T>` (`Containers/Queue.h`:47) is a lock-free, singly-linked FIFO queue — thread-safe
+`TQueue<T>` (`Containers/Queue.h`:48) is a lock-free, singly-linked FIFO queue — thread-safe
 for single-producer / single-consumer (SPSC) or multiple-producer / single-consumer (MPSC).
 
 ```cpp

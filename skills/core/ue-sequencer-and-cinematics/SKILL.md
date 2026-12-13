@@ -112,8 +112,8 @@ Key player methods (all on `UMovieSceneSequencePlayer`, base of `ULevelSequenceP
 | `SetPlayRate(float)` | Negative for reverse |
 | `GetCurrentTime()` | Returns `FQualifiedFrameTime` |
 
-Source: `Runtime/MovieScene/Public/MovieSceneSequencePlayer.h` — `Play`:194, `PlayLooping`:209,
-`Stop`:221, `Pause`:213, `SetPlaybackPosition`:345, `OnFinished`:427.
+Source: `Runtime/MovieScene/Public/MovieSceneSequencePlayer.h` — `Play`:195, `PlayLooping`:210,
+`Stop`:222, `Pause`:214, `SetPlaybackPosition`:346, `OnFinished`:428.
 
 ## Bindings — possessables vs spawnables
 
@@ -143,7 +143,7 @@ PlacedSeqActor->SetBindingByTag(
 ```
 
 `SetBinding` / `SetBindingByTag` / `AddBinding` / `ResetBindings` are all on
-`ALevelSequenceActor` (`LevelSequenceActor.h`:178–238). They write into the actor's
+`ALevelSequenceActor` (`LevelSequenceActor.h`:179–239). They write into the actor's
 `UMovieSceneBindingOverrides` object without modifying the sequence asset.
 
 Full binding and track internals: [references/tracks-and-bindings.md](references/tracks-and-bindings.md).
@@ -212,7 +212,7 @@ and `sequence_player` / `current_focal_length` as properties rather than getter/
 - For interactive moments (player can still move), skip disabling input and use the sequence
   only for cameras or specific actors.
 - Networked cinematics: trigger the sequence on every client via an RPC/replicated event.
-  `ALevelSequenceActor` has `bReplicatePlayback` (`LevelSequenceActor.h`:117) but Sequencer
+  `ALevelSequenceActor` has `bReplicatePlayback` (`LevelSequenceActor.h`:118) but Sequencer
   playback itself is not automatically synchronised — coordinate timing explicitly.
   See `ue-networking-and-replication`.
 
@@ -234,7 +234,7 @@ and `sequence_player` / `current_focal_length` as properties rather than getter/
   (Sequencer's Create Camera, Python `add_spawnable_from_instance`) are custom bindings, so
   `UMovieScene::FindSpawnable(Guid)->GetObjectTemplate()` finds nothing. Use
   `MovieSceneHelpers::GetObjectTemplate(Sequence, Guid, SharedPlaybackState)`
-  (`MovieSceneCommonHelpers.h`:263), and read runtime components from the spawned actor, not
+  (`MovieSceneCommonHelpers.h`:264), and read runtime components from the spawned actor, not
   the template: [references/tracks-and-bindings.md](references/tracks-and-bindings.md#reading-a-spawnables-template-in-55).
 - **Completion mode** — by default Sequencer restores animated properties on stop. Set
   `EMovieSceneCompletionModeOverride::ForceKeepState` via `Player->SetCompletionModeOverride`
@@ -243,7 +243,7 @@ and `sequence_player` / `current_focal_length` as properties rather than getter/
 ## Version notes
 
 - `ALevelSequenceActor::SequencePlayer` is deprecated in 5.4; always use `GetSequencePlayer()`
-  (`LevelSequenceActor.h`:153).
+  (`LevelSequenceActor.h`:154).
 - The `FGuid FindBindingFromObject(UObject*, UObject*)` overload is deprecated in 5.5; use the
   `SharedPlaybackState` variant.
 - Spawnables are custom bindings since 5.5 (old data is converted on load): read templates through
@@ -255,21 +255,21 @@ and `sequence_player` / `current_focal_length` as properties rather than getter/
 
 Engine source (UE 5.9, under `Engine/Source/Runtime/`):
 - `LevelSequence/Public/LevelSequence.h` — `ULevelSequence`, `MovieScene`, `DirectorClass`.
-- `LevelSequence/Public/LevelSequenceActor.h` — `ALevelSequenceActor`, `GetSequencePlayer`:153,
-  `SetBinding`:178, `SetBindingByTag`:190, `FindNamedBinding`:244, `bReplicatePlayback`:117.
+- `LevelSequence/Public/LevelSequenceActor.h` — `ALevelSequenceActor`, `GetSequencePlayer`:154,
+  `SetBinding`:179, `SetBindingByTag`:191, `FindNamedBinding`:245, `bReplicatePlayback`:118.
 - `LevelSequence/Public/LevelSequencePlayer.h` — `ULevelSequencePlayer`,
-  `CreateLevelSequencePlayer`:106, `OnCameraCut`:110, `GetActiveCameraComponent`:114.
-- `LevelSequence/Public/LevelSequenceDirector.h` — `ULevelSequenceDirector`, `Player`:131,
-  `GetBoundObjects`:65, `GetBoundActor`:95.
-- `MovieScene/Public/MovieSceneSequencePlayer.h` — `Play`:194, `PlayLooping`:209, `Stop`:221,
-  `Pause`:213, `SetPlaybackPosition`:345, `OnFinished`:427, `OnStop`:419, `OnPlay`:411.
+  `CreateLevelSequencePlayer`:107, `OnCameraCut`:111, `GetActiveCameraComponent`:115.
+- `LevelSequence/Public/LevelSequenceDirector.h` — `ULevelSequenceDirector`, `Player`:132,
+  `GetBoundObjects`:66, `GetBoundActor`:96.
+- `MovieScene/Public/MovieSceneSequencePlayer.h` — `Play`:195, `PlayLooping`:210, `Stop`:222,
+  `Pause`:214, `SetPlaybackPosition`:346, `OnFinished`:428, `OnStop`:420, `OnPlay`:412.
 - `MovieScene/Public/MovieSceneSequencePlaybackSettings.h` — `FMovieSceneSequencePlaybackSettings`.
 - `MovieScene/Public/MovieScene.h` — `UMovieScene` (tracks/sections/bindings model).
-- `MovieScene/Public/MovieSceneCommonHelpers.h` — `MovieSceneHelpers::GetObjectTemplate`:263,
-  `SetObjectTemplate`:268, `CreateTransientSharedPlaybackState`:295.
-- `CinematicCamera/Public/CineCameraComponent.h` — `UCineCameraComponent`, `CurrentFocalLength`:66,
-  `CurrentAperture`:70, `Filmback`:38, `FocusSettings`:52.
-- `CinematicCamera/Public/CineCameraActor.h` — `ACineCameraActor`, `GetCineCameraComponent`:90.
+- `MovieScene/Public/MovieSceneCommonHelpers.h` — `MovieSceneHelpers::GetObjectTemplate`:264,
+  `SetObjectTemplate`:269, `CreateTransientSharedPlaybackState`:296.
+- `CinematicCamera/Public/CineCameraComponent.h` — `UCineCameraComponent`, `CurrentFocalLength`:67,
+  `CurrentAperture`:71, `Filmback`:39, `FocusSettings`:53.
+- `CinematicCamera/Public/CineCameraActor.h` — `ACineCameraActor`, `GetCineCameraComponent`:91.
 
 Plugin source (UE 5.9):
 - `Engine/Plugins/MovieScene/MovieRenderPipeline/Source/MovieRenderPipelineCore/Public/MoviePipelineQueue.h`

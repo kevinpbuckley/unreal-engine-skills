@@ -34,7 +34,7 @@ void UMySubsystem::Initialize(FSubsystemCollectionBase& Collection)
 }
 ```
 
-`InitializeDependency` (`SubsystemCollection.h`:53, template form :60) initializes the named
+`InitializeDependency` (`SubsystemCollection.h`:54, template form :61) initializes the named
 class immediately if not already done, then returns its pointer. It only works within the same
 collection — world and game-instance subsystems cannot declare dependencies on each other.
 Circular dependency cycles are detected at runtime and result in an assertion failure.
@@ -63,7 +63,7 @@ manager actor's `BeginPlay`.
 
 ## Collection internals
 
-`FSubsystemCollectionBase` (`SubsystemCollection.h`:16) is the generic collection host. It
+`FSubsystemCollectionBase` (`SubsystemCollection.h`:17) is the generic collection host. It
 holds a `TMap<UClass*, USubsystem*>` internally. Each owner type (`UGameInstance`, `UWorld`,
 `ULocalPlayer`, `UEngine`) owns one typed `FSubsystemCollection<TBaseType>` or
 `FObjectSubsystemCollection<TBaseType>` member.
@@ -81,21 +81,21 @@ not permitted and is checked in debug builds.
 
 ```cpp
 // GameInstance:
-TSubsystem* S = GI->GetSubsystem<TSubsystem>();                           // GameInstance.h:440
-TSubsystem* S = UGameInstance::GetSubsystem<TSubsystem>(GI);             // :450 (null-safe static)
+TSubsystem* S = GI->GetSubsystem<TSubsystem>();                           // GameInstance.h:444
+TSubsystem* S = UGameInstance::GetSubsystem<TSubsystem>(GI);             // :454 (null-safe static)
 
 // World:
-TSubsystem* S = World->GetSubsystem<TSubsystem>();                        // World.h:4313
-TSubsystem& S = *World->GetSubsystemChecked<TSubsystem>();                // :4321 (asserts on null)
-TSubsystem* S = UWorld::GetSubsystem<TSubsystem>(World);                  // :4331 (null-safe static)
+TSubsystem* S = World->GetSubsystem<TSubsystem>();                        // World.h:4314
+TSubsystem& S = *World->GetSubsystemChecked<TSubsystem>();                // :4322 (asserts on null)
+TSubsystem* S = UWorld::GetSubsystem<TSubsystem>(World);                  // :4332 (null-safe static)
 
 // Local player:
-TSubsystem* S = LP->GetSubsystem<TSubsystem>();                           // LocalPlayer.h:365
+TSubsystem* S = LP->GetSubsystem<TSubsystem>();                           // LocalPlayer.h:366
 TSubsystem* S = ULocalPlayer::GetSubsystem<TSubsystem>(LP);              // :375 (null-safe static)
-TSubsystem* S = ULocalPlayer::GetSubsystemFromController<TSubsystem>(PC);// :389
+TSubsystem* S = ULocalPlayer::GetSubsystemFromController<TSubsystem>(PC);// :390
 
 // Engine:
-TSubsystem* S = GEngine->GetEngineSubsystem<TSubsystem>();                // Engine.h:3837
+TSubsystem* S = GEngine->GetEngineSubsystem<TSubsystem>();                // Engine.h:3838
 ```
 
 ### Multiple implementations (interface pattern)
@@ -111,7 +111,7 @@ This is niche; the common case is a single concrete class per slot.
 
 ### Blueprint access
 
-`USubsystemBlueprintLibrary` (`SubsystemBlueprintLibrary.h`:15) provides Blueprint-internal
+`USubsystemBlueprintLibrary` (`SubsystemBlueprintLibrary.h`:16) provides Blueprint-internal
 getters that power the auto-context getter nodes in the Blueprint graph. You never call these
 directly from C++; they are the backing implementation for the Blueprint nodes. Mark subsystem
 functions `UFUNCTION(BlueprintCallable)` to expose them; no extra registration is needed.

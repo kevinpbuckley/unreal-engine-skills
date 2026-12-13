@@ -24,10 +24,10 @@ an `FPCGContext` (containing input `UPCGData` collections) and produces outputs.
 
 | Type | Path | Notes |
 |---|---|---|
-| `UPCGComponent` | `PCGComponent.h`:112 | Runs a graph; attached to any actor |
-| `UPCGGraph` | `PCGGraph.h`:356 | Editable graph asset (nodes + edges) |
-| `UPCGGraphInterface` | `PCGGraph.h`:183 | Abstract; `UPCGGraph` and `UPCGGraphInstance` both implement |
-| `UPCGGraphInstance` | `PCGGraph.h`:931 | Graph + local parameter overrides |
+| `UPCGComponent` | `PCGComponent.h`:113 | Runs a graph; attached to any actor |
+| `UPCGGraph` | `PCGGraph.h`:357 | Editable graph asset (nodes + edges) |
+| `UPCGGraphInterface` | `PCGGraph.h`:184 | Abstract; `UPCGGraph` and `UPCGGraphInstance` both implement |
+| `UPCGGraphInstance` | `PCGGraph.h`:932 | Graph + local parameter overrides |
 | `UPCGNode` | `PCGNode.h` | A node in the graph; has a `UPCGSettings` |
 | `UPCGSettings` | `PCGSettings.h` | Defines node type, properties, pin descriptors |
 | `UPCGElement` | `PCGElement.h` | Stateless executor; `Execute(FPCGContext*)` produces outputs |
@@ -54,7 +54,7 @@ PCGComp->OnPCGGraphGeneratedExternal.AddDynamic(this, &AMyActor::OnPCGGenerated)
 PCGComp->OnPCGGraphCleanedExternal.AddDynamic(this, &AMyActor::OnPCGCleaned);
 ```
 
-**Generation trigger** (`EPCGComponentGenerationTrigger`, `PCGComponent.h`:77):
+**Generation trigger** (`EPCGComponentGenerationTrigger`, `PCGComponent.h`:78):
 
 | Enum | When generation runs |
 |---|---|
@@ -190,11 +190,11 @@ managed resources to a new standalone actor.
 ## Key source paths (UE 5.9)
 
 All under `Engine/Plugins/PCG/Source/PCG/Public/`:
-- `PCGComponent.h`:112 — `UPCGComponent`; `Generate`:253, `Cleanup`:257,
-  `GenerateLocal`:221, `CleanupLocal`:232, `NotifyPropertiesChangedFromBlueprint`:264,
-  `GenerationTrigger`:327, `bIsComponentPartitioned`:324,
-  `OnPCGGraphGeneratedExternal`:393, `OnPCGGraphCleanedExternal`:396.
-- `PCGGraph.h`:356 — `UPCGGraph`; `:183` — `UPCGGraphInterface`; `:931` — `UPCGGraphInstance`.
+- `PCGComponent.h`:113 — `UPCGComponent`; `Generate`:254, `Cleanup`:258,
+  `GenerateLocal`:222, `CleanupLocal`:233, `NotifyPropertiesChangedFromBlueprint`:265,
+  `GenerationTrigger`:328, `bIsComponentPartitioned`:325,
+  `OnPCGGraphGeneratedExternal`:394, `OnPCGGraphCleanedExternal`:397.
+- `PCGGraph.h`:357 — `UPCGGraph`; `:184` — `UPCGGraphInterface`; `:932` — `UPCGGraphInstance`.
 - `PCGSettings.h` — `UPCGSettings` (node settings base).
 - `PCGElement.h` — `UPCGElement`, `FSimplePCGElement`.
 - `PCGContext.h` — `FPCGContext` (input/output data collections).

@@ -8,7 +8,7 @@ doc.
 
 ## Channel taxonomy
 
-`ECollisionChannel` (declared `EngineTypes.h`:1103) has two categories:
+`ECollisionChannel` (declared `EngineTypes.h`:1104) has two categories:
 
 **Object channels** — what a component *is*:
 
@@ -34,12 +34,12 @@ Settings → Collision you assign human-readable names (e.g. `Interactable`) and
 response. At C++ level they remain `ECC_GameTraceChannel1`, etc. Use
 `UEngineTypes::ConvertToCollisionChannel(ETraceTypeQuery)` and
 `UEngineTypes::ConvertToObjectType(ECollisionChannel)` to convert between Blueprint-facing
-enums and the runtime enum (`EngineTypes.h`:4115–4121).
+enums and the runtime enum (`EngineTypes.h`:4116–4122).
 
 ## FCollisionResponseContainer
 
 Each component stores its per-channel responses in an `FCollisionResponseContainer`
-(`EngineTypes.h`:1451). The struct lays out one `TEnumAsByte<ECollisionResponse>` per built-in
+(`EngineTypes.h`:1452). The struct lays out one `TEnumAsByte<ECollisionResponse>` per built-in
 channel as named fields (`WorldStatic`, `Pawn`, `Visibility`, etc.) plus unnamed slots for
 custom channels. Read/write via the named methods on `UPrimitiveComponent` rather than
 directly to keep the bookkeeping in sync.
@@ -53,7 +53,7 @@ MyComp->SetCollisionResponseToChannels(Responses);
 ```
 
 `FCollisionResponseContainer::SetResponse(ECollisionChannel, ECollisionResponse)` is declared
-at `EngineTypes.h`:1759.
+at `EngineTypes.h`:1760.
 
 ## Collision presets (profiles)
 
@@ -101,13 +101,13 @@ All on `UPrimitiveComponent` (`PrimitiveComponent.h`):
 
 | Method | Line | Purpose |
 |---|---|---|
-| `SetCollisionEnabled(Type)` | 2034 | Enable/disable query/physics participation |
-| `SetCollisionObjectType(Channel)` | 2055 | What this component is |
-| `SetCollisionProfileName(Name)` | 2044 | Apply a named preset |
-| `SetCollisionResponseToChannel(Ch, Resp)` | 2952 | Set one channel's response |
-| `SetCollisionResponseToAllChannels(Resp)` | 2960 | Set all channels at once |
-| `SetCollisionResponseToChannels(Container)` | 2967 | Bulk-set from a container |
-| `SetGenerateOverlapEvents(bool)` | 418 | Enable/disable overlap callbacks |
+| `SetCollisionEnabled(Type)` | 2035 | Enable/disable query/physics participation |
+| `SetCollisionObjectType(Channel)` | 2056 | What this component is |
+| `SetCollisionProfileName(Name)` | 2045 | Apply a named preset |
+| `SetCollisionResponseToChannel(Ch, Resp)` | 2953 | Set one channel's response |
+| `SetCollisionResponseToAllChannels(Resp)` | 2961 | Set all channels at once |
+| `SetCollisionResponseToChannels(Container)` | 2968 | Bulk-set from a container |
+| `SetGenerateOverlapEvents(bool)` | 419 | Enable/disable overlap callbacks |
 
 ## Interaction rules (summarized)
 

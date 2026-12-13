@@ -63,8 +63,8 @@ except listed).
 `EStreamingSourcePriority` (`Highest`=0 … `Lowest`=255): when cells have multiple sources,
 the highest priority wins for target state and block-on-slow decisions.
 
-Source: `Runtime/Engine/Public/WorldPartition/WorldPartitionStreamingSource.h`:341
-(`FWorldPartitionStreamingSource`), :328 (`EStreamingSourcePriority`).
+Source: `Runtime/Engine/Public/WorldPartition/WorldPartitionStreamingSource.h`:342
+(`FWorldPartitionStreamingSource`), :329 (`EStreamingSourcePriority`).
 
 ## Cell target states
 
@@ -80,7 +80,7 @@ Set on the component via `TargetState` or on a per-source basis via
 
 By default World Partition does not stream on dedicated servers (all actors are loaded).
 This is configurable per-level with `EWorldPartitionServerStreamingMode`
-(`WorldPartition.h`:72):
+(`WorldPartition.h`:73):
 - `ProjectDefault` — uses `wp.Runtime.EnableServerStreaming` CVar.
 - `Disabled` / `Enabled` / `EnabledInPIE`.
 

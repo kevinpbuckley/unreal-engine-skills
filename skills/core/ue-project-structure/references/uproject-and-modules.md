@@ -44,7 +44,7 @@ obtained:
 - **Perforce/Git branch of engine+project** — an empty string. The engine is found by
   walking up the directory hierarchy.
 
-Source: `ProjectDescriptor.h:76` (comment on `FString EngineAssociation`).
+Source: `ProjectDescriptor.h:77` (comment on `FString EngineAssociation`).
 
 ## Module descriptors (`FModuleDescriptor`)
 

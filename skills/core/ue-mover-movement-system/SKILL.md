@@ -51,11 +51,11 @@ ProduceInput  →  SimulationTick  →  FinalizeFrame
 
 - **`FMoverInputCmdContext`** — what the player/AI *wants* this frame. A
   `FMoverDataCollection` of typed structs; the default set is
-  `FCharacterDefaultInputs` (`MoverDataModelTypes.h:34`).
+  `FCharacterDefaultInputs` (`MoverDataModelTypes.h:35`).
 - **`FMoverSyncState`** (`MoverSimulationTypes.h:228`) — the authoritative,
   replicated, rollback-able state: current mode name, active layered
   moves/modifiers, and a data collection holding `FMoverDefaultSyncState`
-  (`MoverDataModelTypes.h:148` — location, orientation, velocity, movement base).
+  (`MoverDataModelTypes.h:149` — location, orientation, velocity, movement base).
 - The active **movement mode** and any **layered moves** each generate an
   `FProposedMove` (`MoveLibrary/MovementUtilsTypes.h`); a **movement mixer**
   combines them by `EMoveMixMode` and priority; the mode's `SimulationTick`
@@ -67,7 +67,7 @@ Three rules follow:
    setters. Queue things instead: `QueueNextMode`, `QueueLayeredMove`,
    `QueueInstantMovementEffect`, `QueueMovementModifier`. Mover warns when an
    external system moves the actor (`bWarnOnExternalMovement`,
-   `MoverComponent.h:933`).
+   `MoverComponent.h:1170`).
 2. **All gameplay influence enters through the input cmd or queued objects**, so
    the simulation can replay them identically during a network rollback.
 3. **`ProduceInput` runs only on the locally-controlled instance** and is *not*
@@ -89,7 +89,7 @@ PublicDependencyModuleNames.AddRange(new string[] { "Mover" });
 
 ## Minimal Mover pawn (C++)
 
-`UCharacterMoverComponent` (`DefaultMovementSet/CharacterMoverComponent.h:28`)
+`UCharacterMoverComponent` (`DefaultMovementSet/CharacterMoverComponent.h:30`)
 extends `UMoverComponent` with character defaults: Walking/Falling/Flying modes
 pre-registered, `StartingMovementMode = Falling`, jump + stance (crouch)
 handling. The plain `UMoverComponent` starts with **no** modes.
@@ -171,9 +171,9 @@ Wiring notes:
 
 - If the **owning actor** implements `IMoverInputProducerInterface`, the
   MoverComponent auto-registers it as its `InputProducer` at BeginPlay
-  (`MoverComponent.cpp:291-301`). Actor components implementing the interface
+  (`MoverComponent.cpp:420-430`). Actor components implementing the interface
   are also gathered when `bGatherInputFromAllInputProducerComponents` is true
-  (`MoverComponent.h:232`).
+  (`MoverComponent.h:241`).
 - `ProduceInput` is a `BlueprintNativeEvent` — override
   `ProduceInput_Implementation` in C++ or the *Produce Input* event in BP.
 - Bind Enhanced Input actions normally in `SetupPlayerInputComponent`; the
@@ -186,13 +186,13 @@ Wiring notes:
 
 ## Movement modes
 
-Modes are instanced `UBaseMovementMode` objects (`MovementMode.h:40`) keyed by
-`FName` in `UMoverComponent::MovementModes` (`MoverComponent.h:209`). Default
-names live in `DefaultModeNames` (`MoverSimulationTypes.h:25-31`):
+Modes are instanced `UBaseMovementMode` objects (`MovementMode.h:41`) keyed by
+`FName` in `UMoverComponent::MovementModes` (`MoverComponent.h:211`). Default
+names live in `DefaultModeNames` (`MoverSimulationTypes.h:29-35`):
 
 | Name | Default class | Notes |
 |------|---------------|-------|
-| `Walking` | `UWalkingMode` (`DefaultMovementSet/Modes/WalkingMode.h:34`) | ground movement, floor checks, based movement |
+| `Walking` | `UWalkingMode` (`DefaultMovementSet/Modes/WalkingMode.h:35`) | ground movement, floor checks, based movement |
 | `Falling` | `UFallingMode` (`Modes/FallingMode.h`) | airborne + gravity; default starting mode of `UCharacterMoverComponent` |
 | `Flying` | `UFlyingMode` (`Modes/FlyingMode.h`) | free 3D movement |
 | `Swimming` | `USwimmingMode` (`Modes/SwimmingMode.h`) | requires Water plugin volumes; not registered by default |
@@ -202,10 +202,10 @@ Changing modes:
 
 ```cpp
 // From game code (applies at the start of the next sim frame):
-MoverComp->QueueNextMode(DefaultModeNames::Flying);          // MoverComponent.h:414
+MoverComp->QueueNextMode(DefaultModeNames::Flying);          // MoverComponent.h:488
 
 // From input (the default character modes honor this):
-Inputs.SuggestedMovementMode = DefaultModeNames::Flying;     // MoverDataModelTypes.h:66
+Inputs.SuggestedMovementMode = DefaultModeNames::Flying;     // MoverDataModelTypes.h:67
 
 // Add/remove modes at runtime:
 MoverComp->AddMovementModeFromClass(TEXT("Gliding"), UMyGlidingMode::StaticClass());
@@ -213,10 +213,10 @@ MoverComp->RemoveMovementMode(TEXT("Gliding"));
 ```
 
 React to changes via the `OnMovementModeChanged` delegate
-(`MoverComponent.h:128`). Mode-owned `Transitions` and component-level
-`Transitions` (`MoverComponent.h:217`) evaluate every tick and can switch modes
+(`MoverComponent.h:131`). Mode-owned `Transitions` and component-level
+`Transitions` (`MoverComponent.h:219`) evaluate every tick and can switch modes
 declaratively — a `UBaseMovementModeTransition` returns the target mode name
-from `Evaluate` (`MovementModeTransition.h:65`).
+from `Evaluate` (`MovementModeTransition.h:66`).
 
 Custom mode skeleton (full walkthrough in
 [references/modes-transitions-and-modifiers.md](references/modes-transitions-and-modifiers.md)):
@@ -245,7 +245,7 @@ MoverComponent subclass; never `NewObject` with a random outer.
 
 ## Layered moves (temporary motion: dash, launch, knockback)
 
-Layered moves (`FLayeredMoveBase`, `LayeredMove.h:74`) run *on top of* the
+Layered moves (`FLayeredMoveBase`, `LayeredMove.h:78`) run *on top of* the
 current mode for a duration, each generating a proposed move mixed by
 `MixMode` (`EMoveMixMode`: additive / override velocity / override all) and
 `Priority`. They replicate and participate in rollback.
@@ -257,7 +257,7 @@ TSharedPtr<FLayeredMove_LinearVelocity> Dash = MakeShared<FLayeredMove_LinearVel
 Dash->Velocity   = GetActorForwardVector() * 1200.f;
 Dash->DurationMs = 250.f;                       // 0 = single tick, <0 = until removed
 Dash->MixMode    = EMoveMixMode::OverrideVelocity;
-MoverComp->QueueLayeredMove(Dash);              // MoverComponent.h:314
+MoverComp->QueueLayeredMove(Dash);              // MoverComponent.h:334
 ```
 
 Built-ins in `DefaultMovementSet/LayeredMoves/BasicLayeredMoves.h`:
@@ -266,17 +266,17 @@ Built-ins in `DefaultMovementSet/LayeredMoves/BasicLayeredMoves.h`:
 `FLayeredMove_MoveToDynamic:316`, `FLayeredMove_RadialImpulse:353`; plus
 `FLayeredMove_AnimRootMotion` (`LayeredMoves/AnimRootMotionLayeredMove.h`) for
 montage root motion and `MultiJumpLayeredMove.h`. Cancel by gameplay tag with
-`CancelFeaturesWithTag` (`MoverComponent.h:364`).
+`CancelFeaturesWithTag` (`MoverComponent.h:436`).
 
 5.7 added an instanced flavor — stateless `ULayeredMoveLogic` classes with
 replicated `FLayeredMoveInstancedData` (`LayeredMoveBase.h`), registered via
 `RegisterMove` and activated with `QueueLayeredMoveActivation`
-(`MoverComponent.h:303`). Details and custom-move authoring in
+(`MoverComponent.h:323`). Details and custom-move authoring in
 [references/layered-moves-and-instant-effects.md](references/layered-moves-and-instant-effects.md).
 
 ## Instant movement effects (one-tick state changes)
 
-`FInstantMovementEffect` subtypes (`InstantMovementEffect.h:51`) mutate the
+`FInstantMovementEffect` subtypes (`InstantMovementEffect.h:60`) mutate the
 movement state for exactly one tick — the rollback-safe replacement for
 "just set the actor's location/velocity":
 
@@ -286,7 +286,7 @@ movement state for exactly one tick — the rollback-safe replacement for
 // Teleport (instead of SetActorLocation):
 TSharedPtr<FTeleportEffect> Teleport = MakeShared<FTeleportEffect>();
 Teleport->TargetLocation = Destination;
-MoverComp->QueueInstantMovementEffect(Teleport);   // MoverComponent.h:394
+MoverComp->QueueInstantMovementEffect(Teleport);   // MoverComponent.h:463
 
 // Launch (instead of LaunchCharacter / direct velocity write):
 TSharedPtr<FApplyVelocityEffect> Launch = MakeShared<FApplyVelocityEffect>();
@@ -296,7 +296,7 @@ MoverComp->QueueInstantMovementEffect(Launch);
 
 Built-ins: `FTeleportEffect:15`, `FJumpImpulseEffect:67`,
 `FApplyVelocityEffect:96` (in `BasicInstantMovementEffects.h`). For networked
-physics simulations, `ScheduleInstantMovementEffect` (`MoverComponent.h:402`)
+physics simulations, `ScheduleInstantMovementEffect` (`MoverComponent.h:476`)
 delays application so every endpoint applies it on the same frame.
 
 ## Jumping, crouching, state queries
@@ -304,41 +304,41 @@ delays application so every endpoint applies it on the same frame.
 `UCharacterMoverComponent` provides the classic character surface:
 
 ```cpp
-MoverComp->Jump();          // CharacterMoverComponent.h:88 (queues a jump impulse effect)
-MoverComp->CanActorJump();  // :83
+MoverComp->Jump();          // CharacterMoverComponent.h:91 (queues a jump impulse effect)
+MoverComp->CanActorJump();  // :86
 MoverComp->Crouch();        // :95 — applies an FStanceModifier (capsule resize + tag)
-MoverComp->UnCrouch();      // :99
+MoverComp->UnCrouch();      // :102
 MoverComp->IsOnGround(); MoverComp->IsFalling(); MoverComp->IsAirborne();
 MoverComp->IsCrouching(); MoverComp->IsSwimming(); MoverComp->IsSlopeSliding();
 ```
 
 The default character inputs also drive jumping (`bIsJumpJustPressed`) when
-`bHandleJump` is set (`CharacterMoverComponent.h:136`). Crouching is a
+`bHandleJump` is set (`CharacterMoverComponent.h:139`). Crouching is a
 **movement modifier** (`FStanceModifier`,
-`DefaultMovementSet/MovementModifiers/StanceModifier.h:30`) — see the modes
+`DefaultMovementSet/MovementModifiers/StanceModifier.h:31`) — see the modes
 reference for modifier authoring.
 
 General queries on any `UMoverComponent`:
 
 ```cpp
-FVector Vel   = MoverComp->GetVelocity();           // MoverComponent.h:526
-FVector Wish  = MoverComp->GetMovementIntent();     // :530
-FName   Mode  = MoverComp->GetMovementModeName();   // :548
+FVector Vel   = MoverComp->GetVelocity();           // MoverComponent.h:605
+FVector Wish  = MoverComp->GetMovementIntent();     // :617
+FName   Mode  = MoverComp->GetMovementModeName();   // :635
 
 // Full state snapshot:
 const FMoverDefaultSyncState* State =
     MoverComp->GetSyncState().SyncStateCollection.FindDataByType<FMoverDefaultSyncState>();
 
-// State tags (MoverTypes.h:15-25): Mover_IsOnGround, Mover_IsInAir, Mover_IsFalling...
-bool bGrounded = MoverComp->HasGameplayTag(Mover_IsOnGround, true);  // MoverComponent.h:704
+// State tags (MoverTypes.h:17-27): Mover_IsOnGround, Mover_IsInAir, Mover_IsFalling...
+bool bGrounded = MoverComp->HasGameplayTag(Mover_IsOnGround, true);  // MoverComponent.h:892
 
 // Floor under the actor:
 FHitResult Floor;
-if (MoverComp->TryGetFloorCheckHitResult(Floor)) { /* ... */ }       // :590
+if (MoverComp->TryGetFloorCheckHitResult(Floor)) { /* ... */ }       // :714
 ```
 
 Prediction sampling for anim/motion matching: `GetPredictedTrajectory`
-(`MoverComponent.h:544`).
+(`MoverComponent.h:631`).
 
 ## Tuning speeds & shared settings
 
@@ -363,16 +363,16 @@ if (UCommonLegacyMovementSettings* Settings =
 
 The MoverComponent doesn't tick itself; a **backend liaison**
 (`Backends/MoverBackendLiaison.h:24`, chosen by `BackendClass`,
-`MoverComponent.h:206`) drives ProduceInput/SimulationTick/FinalizeFrame:
+`MoverComponent.h:208`) drives ProduceInput/SimulationTick/FinalizeFrame:
 
 | Backend | Class | Use for |
 |---------|-------|---------|
-| Network Prediction (default) | `UMoverNetworkPredictionLiaisonComponent` (`Backends/MoverNetworkPredictionLiaison.h:29`) | kinematic characters with client prediction + rollback |
+| Network Prediction (default) | `UMoverNetworkPredictionLiaisonComponent` (`Backends/MoverNetworkPredictionLiaison.h:30`) | kinematic characters with client prediction + rollback |
 | Chaos networked physics | `UChaosMoverBackendComponent` (ChaosMover plugin, `ChaosMover/Backends/ChaosMoverBackend.h:28`) | physics-driven movement (`UChaosCharacterMoverComponent` + `Chaos*` modes) |
-| Standalone | `UMoverStandaloneLiaisonComponent` (`Backends/MoverStandaloneLiaison.h:100`) | single-player / no networking, lowest overhead |
+| Standalone | `UMoverStandaloneLiaisonComponent` (`Backends/MoverStandaloneLiaison.h:127`) | single-player / no networking, lowest overhead |
 
 Rollbacks re-simulate forward from a corrected state; `OnPostSimulationRollback`
-(`MoverComponent.h:124`) fires so gameplay/VFX can react. Custom replicated
+(`MoverComponent.h:127`) fires so gameplay/VFX can react. Custom replicated
 movement state = your own `FMoverDataStructBase` (`MoverTypes.h:203`) added to
 the input/sync collections (the Mover analog of CMC's `FSavedMove` flags). Full
 detail — backend setup, custom state data, smoothing, reconciliation — in
@@ -410,18 +410,18 @@ detail — backend setup, custom state data, smoothing, reconciliation — in
   tick, `< 0` runs until removed/`IsFinished` — a common source of
   "my dash never ends".
 - **`PreferredMode` of a layered move applies only when the move starts**, not
-  continuously (`LayeredMove.h:60-70` comment). Mid-move mode changes need an
+  continuously (`LayeredMove.h:64-74` comment). Mid-move mode changes need an
   instant effect or `QueueNextMode`.
 - **Don't cache `GetSyncState()` references across frames** — it's
   double-buffered per tick.
 - **Async simulation**: modes/transitions with `bSupportsAsync` may run off the
-  game thread (`MovementMode.h:121`) — no actor/world access in
+  game thread (`MovementMode.h:127`) — no actor/world access in
   `GenerateMove`/`SimulationTick` there; cache via the sim blackboard
-  (`GetSimBlackboard`, `MoverComponent.h:594`).
+  (`GetSimBlackboard`, `MoverComponent.h:718`).
 - **ProduceInput edge flags**: clear "just pressed" booleans after authoring a
   frame, or a single press repeats on every subsequent frame.
 - **5.6+ renames**: `OnActivate`/`OnDeactivate`/`OnGenerateMove`/
-  `OnSimulationTick` are dead (`MovementMode.h:136-143`); override
+  `OnSimulationTick` are dead (`MovementMode.h:142-149`); override
   `Activate`/`Deactivate` and the `_Implementation` variants instead. Expect
   further churn while Experimental — pin exact signatures against your engine's
   headers.

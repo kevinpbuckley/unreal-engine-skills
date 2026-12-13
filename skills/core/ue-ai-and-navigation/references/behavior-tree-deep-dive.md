@@ -15,7 +15,7 @@ up to the composite parent.
 - `Looped` (default) — restarts from the root automatically after the tree finishes.
 - `SingleRun` — stops when the tree returns a result once.
 
-`UBehaviorTreeComponent::StartTree` and `RestartTree` are at `BehaviorTreeComponent.h`:137 /
+`UBehaviorTreeComponent::StartTree` and `RestartTree` are at `BehaviorTreeComponent.h`:138 /
 146. `StopTree` accepts `EBTStopMode::Safe` (finishes the running task first) or `Forced`
 (aborts immediately).
 
@@ -74,7 +74,7 @@ constructor. Instanced nodes carry a small per-AI memory cost.
 2. `TickTask` — called each tick if `bNotifyTick` is set (use `INIT_TASK_NODE_NOTIFY_FLAGS()`
    macro from `BTTaskNode.h` in the constructor to auto-detect overrides).
 3. `FinishLatentTask(OwnerComp, Result)` — call from any context (timer, delegate) to
-   conclude an in-progress task. `BTTaskNode.h`:80.
+   conclude an in-progress task. `BTTaskNode.h`:81.
 4. `AbortTask` — called when a decorator abort interrupts this task. Return `Aborted` for
    immediate cleanup or `InProgress` if cleanup is asynchronous; then call
    `FinishLatentAbort`.
@@ -84,7 +84,7 @@ constructor. Instanced nodes carry a small per-AI memory cost.
 ## Decorators and abort modes
 
 Decorators override `CalculateRawConditionValue(OwnerComp, NodeMemory) const` to return a
-`bool`. Set `FlowAbortMode` (property in `BTDecorator.h`:98) to control re-evaluation:
+`bool`. Set `FlowAbortMode` (property in `BTDecorator.h`:99) to control re-evaluation:
 
 | `EBTFlowAbortMode` | Meaning |
 |---|---|
@@ -98,7 +98,7 @@ re-evaluation only when the condition changes, reducing overhead.
 
 ## Services
 
-Services (`UBTService`, `BTService.h`:34) run on a branch tick interval:
+Services (`UBTService`, `BTService.h`:35) run on a branch tick interval:
 - `Interval` and `RandomDeviation` properties (lines 52-57) control how often `TickNode` is
   called. Set them in the constructor.
 - `OnBecomeRelevant` — fired when the branch becomes active.
@@ -128,7 +128,7 @@ protected:
 
 Register a callback that fires whenever a specific key changes:
 ```cpp
-FBlackboard::FKey KeyID = BB->GetKeyID(TEXT("bCanSeePlayer")); // BlackboardComponent.h:58
+FBlackboard::FKey KeyID = BB->GetKeyID(TEXT("bCanSeePlayer")); // BlackboardComponent.h:59
 FDelegateHandle Handle = BB->RegisterObserver(KeyID, this,
     FOnBlackboardChangeNotification::CreateUObject(
         this, &AMyCtrl::OnCanSeePlayerChanged));               // BlackboardComponent.h:73

@@ -15,29 +15,29 @@ file-private tags. Grounded in UE 5.8
 | `UE_DEFINE_GAMEPLAY_TAG_STATIC(Name, "a.b.c")` | `.cpp` | `static` — file-private, no header declaration |
 
 A `static_assert` inside each `DEFINE` macro rejects use in `.h` files at compile time
-(`NativeGameplayTags.h`:36, :41, :46). This is intentional: duplicate definitions across
+(`NativeGameplayTags.h`:37, :42, :47). This is intentional: duplicate definitions across
 translation units would cause ODR violations or double-registration.
 
 ## FNativeGameplayTag
 
 `FNativeGameplayTag` is a non-copyable RAII wrapper (`FNoncopyable`) declared at
-`NativeGameplayTags.h`:58. Its constructor takes `PluginName`, `ModuleName`, `TagName`
+`NativeGameplayTags.h`:59. Its constructor takes `PluginName`, `ModuleName`, `TagName`
 (as `FName`), `TagDevComment` (`FString`), and a private token
 `ENativeGameplayTagToken::PRIVATE_USE_MACRO_INSTEAD` — the token prevents construction
 outside the macros.
 
 On construction it calls `UGameplayTagsManager::AddNativeGameplayTag(this)` (the private
-overload at `GameplayTagsManager.h`:407) to register the tag pointer.  
+overload at `GameplayTagsManager.h`:408) to register the tag pointer.  
 On destruction it calls `RemoveNativeGameplayTag(this)`, so if a plugin module is
 unloaded the tag is safely removed from the dictionary.
 
-The `operator FGameplayTag() const` implicit conversion (`:67`) makes `FNativeGameplayTag`
+The `operator FGameplayTag() const` implicit conversion (`:68`) makes `FNativeGameplayTag`
 usable everywhere an `FGameplayTag` is expected without calling `.GetTag()`.
 
 ## Registration timing
 
 Native tags register at **static initialization time** — before `main()` runs and before
-any `UObject` exists. The tag dictionary lock (`DoneAddingNativeTags`, `GameplayTagsManager.h`:412)
+any `UObject` exists. The tag dictionary lock (`DoneAddingNativeTags`, `GameplayTagsManager.h`:413)
 is called during engine startup after all module constructors have run. After that point,
 adding new native tags is unsafe.
 
@@ -57,7 +57,7 @@ UGameplayTagsManager::Get().CallOrRegister_OnDoneAddingNativeTagsDelegate(
 );
 ```
 
-`CallOrRegister_OnDoneAddingNativeTagsDelegate` is at `GameplayTagsManager.h`:429.
+`CallOrRegister_OnDoneAddingNativeTagsDelegate` is at `GameplayTagsManager.h`:430.
 
 ## Sharing tags across modules
 
@@ -87,7 +87,7 @@ Other modules include `MyModuleTags.h` and list `MyModule` in their `PublicDepen
 ## File-private tags
 
 `UE_DEFINE_GAMEPLAY_TAG_STATIC` declares the `FNativeGameplayTag` as `static`, making it
-internal to the translation unit (`:46`). Use it for implementation-detail tags that no
+internal to the translation unit (`:47`). Use it for implementation-detail tags that no
 other file needs:
 
 ```cpp
@@ -121,6 +121,6 @@ automatically, so you can pass `TAG_State_Stunned` (a `FNativeGameplayTag`) dire
 
 All four macros and `FNativeGameplayTag` are stable across UE5. The `static_assert`
 blocking header-file definitions has been present since the macros were introduced.
-`UE_INCLUDE_NATIVE_GAMEPLAYTAG_METADATA` (`NativeGameplayTags.h`:49) controls whether
+`UE_INCLUDE_NATIVE_GAMEPLAYTAG_METADATA` (`NativeGameplayTags.h`:50) controls whether
 plugin/module name metadata is stored; it is enabled in Editor non-Shipping builds and
 disabled in Shipping to reduce memory.

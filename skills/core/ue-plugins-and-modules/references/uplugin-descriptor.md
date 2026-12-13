@@ -1,7 +1,7 @@
 # `.uplugin` Descriptor Reference
 
 Full field reference for the `.uplugin` JSON descriptor. Grounded in UE 5.8
-`Runtime/Projects/Public/PluginDescriptor.h` (`FPluginDescriptor`:38) and the official
+`Runtime/Projects/Public/PluginDescriptor.h` (`FPluginDescriptor`:39) and the official
 [Plugins in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/plugins-in-unreal-engine)
 doc. See [../SKILL.md](../SKILL.md) for the plugin overview and common patterns.
 
@@ -16,31 +16,31 @@ example `FPluginDescriptor::bCanContainContent` becomes `"CanContainContent"` in
 
 ## Top-level fields
 
-Fields map to `FPluginDescriptor` in `Runtime/Projects/Public/PluginDescriptor.h`:38.
+Fields map to `FPluginDescriptor` in `Runtime/Projects/Public/PluginDescriptor.h`:39.
 
 | JSON key | C++ field | Type | Notes |
 |---|---|---|---|
 | `FileVersion` | — | int | Required. Use `3`. |
-| `Version` | `Version`:43 | int | Must increase with every release. Not shown in UI. |
-| `VersionName` | `VersionName`:47 | string | Human-readable version ("1.0", "2.3.1"). |
-| `FriendlyName` | `FriendlyName`:50 | string | Display name in the Plugin Browser. |
-| `Description` | `Description`:53 | string | Short description shown in Plugin Browser. |
-| `Category` | `Category`:56 | string | Browser category (e.g. "Gameplay", "FX"). |
-| `CreatedBy` | `CreatedBy`:59 | string | Author name; optional, shown in UI. |
-| `CreatedByURL` | `CreatedByURL`:62 | string | Author URL; optional. |
-| `DocsURL` | `DocsURL`:65 | string | Documentation URL; optional. |
-| `MarketplaceURL` | `MarketplaceURL`:68 | string | Marketplace URL embedded in projects. |
-| `SupportURL` | `SupportURL`:71 | string | Support URL or email; optional. |
-| `EngineVersion` | `EngineVersion`:74 | string | Compatible engine version; optional. |
-| `EnabledByDefault` | `EnabledByDefault`:124 (`EPluginEnabledByDefault`:28) | bool/omit | `true`/`false`; omit for `Unspecified` (user decides). |
-| `CanContainContent` | `bCanContainContent`:127 | bool | Must be `true` to mount the `Content/` folder. |
-| `IsBetaVersion` | `bIsBetaVersion`:133 | bool | Shows a "Beta" badge in Plugin Browser. |
-| `IsExperimentalVersion` | `bIsExperimentalVersion`:136 | bool | Shows "Experimental" badge. |
-| `Installed` | `bInstalled`:139 | bool | `true` for installed (Marketplace) plugins. |
-| `ExplicitlyLoaded` | `bExplicitlyLoaded`:154 | bool | Plugin won't load automatically; must call `MountExplicitlyLoadedPlugin`. |
-| `SupportedTargetPlatforms` | `SupportedTargetPlatforms`:81 | string[] | Limits which platforms stage this plugin. |
-| `Modules` | `Modules`:90 (`TArray<FModuleDescriptor>`) | object[] | Code modules; see below. |
-| `Plugins` | `Plugins`:174 (`TArray<FPluginReferenceDescriptor>`) | object[] | Dependency plugins; see below. |
+| `Version` | `Version`:44 | int | Must increase with every release. Not shown in UI. |
+| `VersionName` | `VersionName`:48 | string | Human-readable version ("1.0", "2.3.1"). |
+| `FriendlyName` | `FriendlyName`:51 | string | Display name in the Plugin Browser. |
+| `Description` | `Description`:54 | string | Short description shown in Plugin Browser. |
+| `Category` | `Category`:57 | string | Browser category (e.g. "Gameplay", "FX"). |
+| `CreatedBy` | `CreatedBy`:60 | string | Author name; optional, shown in UI. |
+| `CreatedByURL` | `CreatedByURL`:63 | string | Author URL; optional. |
+| `DocsURL` | `DocsURL`:66 | string | Documentation URL; optional. |
+| `MarketplaceURL` | `MarketplaceURL`:69 | string | Marketplace URL embedded in projects. |
+| `SupportURL` | `SupportURL`:72 | string | Support URL or email; optional. |
+| `EngineVersion` | `EngineVersion`:75 | string | Compatible engine version; optional. |
+| `EnabledByDefault` | `EnabledByDefault`:125 (`EPluginEnabledByDefault`:29) | bool/omit | `true`/`false`; omit for `Unspecified` (user decides). |
+| `CanContainContent` | `bCanContainContent`:128 | bool | Must be `true` to mount the `Content/` folder. |
+| `IsBetaVersion` | `bIsBetaVersion`:134 | bool | Shows a "Beta" badge in Plugin Browser. |
+| `IsExperimentalVersion` | `bIsExperimentalVersion`:137 | bool | Shows "Experimental" badge. |
+| `Installed` | `bInstalled`:140 | bool | `true` for installed (Marketplace) plugins. |
+| `ExplicitlyLoaded` | `bExplicitlyLoaded`:155 | bool | Plugin won't load automatically; must call `MountExplicitlyLoadedPlugin`. |
+| `SupportedTargetPlatforms` | `SupportedTargetPlatforms`:82 | string[] | Limits which platforms stage this plugin. |
+| `Modules` | `Modules`:91 (`TArray<FModuleDescriptor>`) | object[] | Code modules; see below. |
+| `Plugins` | `Plugins`:175 (`TArray<FPluginReferenceDescriptor>`) | object[] | Dependency plugins; see below. |
 
 Rarely-needed fields: `ParentPluginName` (extending another plugin), `bNoCode` (content-only
 enforcement), `bIsSealed` (prevents other plugins depending on this one),
@@ -51,7 +51,7 @@ enforcement), `bIsSealed` (prevents other plugins depending on this one),
 ## Module descriptor (`FModuleDescriptor`)
 
 Each entry in `"Modules"` corresponds to `FModuleDescriptor`
-(`Runtime/Projects/Public/ModuleDescriptor.h`:154).
+(`Runtime/Projects/Public/ModuleDescriptor.h`:155).
 
 ```json
 {
@@ -63,16 +63,16 @@ Each entry in `"Modules"` corresponds to `FModuleDescriptor`
 
 | Field | C++ member | Notes |
 |---|---|---|
-| `Name` | `Name`:157 (`FName`) | Must match the `.Build.cs` file name (and the DLL name). |
-| `Type` | `Type`:160 (`EHostType::Type`) | Which targets load this module. See `EHostType` table below. |
-| `LoadingPhase` | `LoadingPhase`:163 (`ELoadingPhase::Type`) | When to load relative to engine startup. See `ELoadingPhase` table below. |
-| `PlatformAllowList` | `PlatformAllowList`:166 | Load only on listed platforms (empty = all). |
-| `PlatformDenyList` | `PlatformDenyList`:169 | Skip listed platforms. |
-| `TargetAllowList` | `TargetAllowList`:178 | Load only for listed `EBuildTargetType` values. |
-| `TargetDenyList` | `TargetDenyList`:181 | Skip listed target types. |
-| `AdditionalDependencies` | `AdditionalDependencies`:202 | Extra link-time dependencies for UBT. |
+| `Name` | `Name`:158 (`FName`) | Must match the `.Build.cs` file name (and the DLL name). |
+| `Type` | `Type`:161 (`EHostType::Type`) | Which targets load this module. See `EHostType` table below. |
+| `LoadingPhase` | `LoadingPhase`:164 (`ELoadingPhase::Type`) | When to load relative to engine startup. See `ELoadingPhase` table below. |
+| `PlatformAllowList` | `PlatformAllowList`:167 | Load only on listed platforms (empty = all). |
+| `PlatformDenyList` | `PlatformDenyList`:170 | Skip listed platforms. |
+| `TargetAllowList` | `TargetAllowList`:179 | Load only for listed `EBuildTargetType` values. |
+| `TargetDenyList` | `TargetDenyList`:182 | Skip listed target types. |
+| `AdditionalDependencies` | `AdditionalDependencies`:203 | Extra link-time dependencies for UBT. |
 
-### `EHostType` values (`ModuleDescriptor.h`:82)
+### `EHostType` values (`ModuleDescriptor.h`:83)
 
 | Value | When loaded |
 |---|---|
@@ -91,7 +91,7 @@ Each entry in `"Modules"` corresponds to `FModuleDescriptor`
 | `ClientOnly` | All targets except dedicated servers |
 | `ClientOnlyNoCommandlet` | Client targets, not commandlets |
 
-### `ELoadingPhase` values (`ModuleDescriptor.h`:24)
+### `ELoadingPhase` values (`ModuleDescriptor.h`:25)
 
 | Value | When |
 |---|---|
@@ -109,7 +109,7 @@ Each entry in `"Modules"` corresponds to `FModuleDescriptor`
 ## Plugin reference descriptor (`FPluginReferenceDescriptor`)
 
 Each entry in `"Plugins"` corresponds to `FPluginReferenceDescriptor`
-(`Runtime/Projects/Public/PluginReferenceDescriptor.h`:26):
+(`Runtime/Projects/Public/PluginReferenceDescriptor.h`:27):
 
 ```json
 {
@@ -120,14 +120,14 @@ Each entry in `"Plugins"` corresponds to `FPluginReferenceDescriptor`
 
 | Field | C++ member | Notes |
 |---|---|---|
-| `Name` | `Name`:29 | Internal name of the dependency plugin. |
-| `Enabled` | `bEnabled`:32 | Must be `true` to activate the dependency. |
-| `Optional` | `bOptional`:35 | If `true`, the plugin silently ignores the dependency being absent. |
-| `PlatformAllowList` | `PlatformAllowList`:50 | Enable on listed platforms only. |
-| `PlatformDenyList` | `PlatformDenyList`:53 | Disable on listed platforms. |
-| `TargetAllowList` | `TargetAllowList`:62 | Enable for listed `EBuildTargetType` values only. |
-| `TargetDenyList` | `TargetDenyList`:65 | Disable for listed target types. |
-| `RequestedVersion` | `RequestedVersion`:74 | Pin a specific plugin `Version` integer. |
+| `Name` | `Name`:30 | Internal name of the dependency plugin. |
+| `Enabled` | `bEnabled`:33 | Must be `true` to activate the dependency. |
+| `Optional` | `bOptional`:36 | If `true`, the plugin silently ignores the dependency being absent. |
+| `PlatformAllowList` | `PlatformAllowList`:51 | Enable on listed platforms only. |
+| `PlatformDenyList` | `PlatformDenyList`:54 | Disable on listed platforms. |
+| `TargetAllowList` | `TargetAllowList`:63 | Enable for listed `EBuildTargetType` values only. |
+| `TargetDenyList` | `TargetDenyList`:66 | Disable for listed target types. |
+| `RequestedVersion` | `RequestedVersion`:75 | Pin a specific plugin `Version` integer. |
 
 ## Complete example
 
@@ -158,8 +158,8 @@ A plugin with a runtime module, an editor module, and plugin content, depending 
 
 ## Source references
 
-- `Runtime/Projects/Public/PluginDescriptor.h` — `FPluginDescriptor`:38
-- `Runtime/Projects/Public/ModuleDescriptor.h` — `FModuleDescriptor`:154, `EHostType`:82,
-  `ELoadingPhase`:24
-- `Runtime/Projects/Public/PluginReferenceDescriptor.h` — `FPluginReferenceDescriptor`:26
+- `Runtime/Projects/Public/PluginDescriptor.h` — `FPluginDescriptor`:39
+- `Runtime/Projects/Public/ModuleDescriptor.h` — `FModuleDescriptor`:155, `EHostType`:83,
+  `ELoadingPhase`:25
+- `Runtime/Projects/Public/PluginReferenceDescriptor.h` — `FPluginReferenceDescriptor`:27
 - Official doc: <https://dev.epicgames.com/documentation/unreal-engine/plugins-in-unreal-engine>

@@ -147,7 +147,7 @@ Fog depth and god rays come from `UExponentialHeightFogComponent`
 ## Post Process Volume and exposure
 
 `APostProcessVolume` (`Engine/PostProcessVolume.h`) hosts `FPostProcessSettings`
-(`Engine/Scene.h:715`). Set `bUnbound = true` for a global volume; bounded volumes
+(`Engine/Scene.h:716`). Set `bUnbound = true` for a global volume; bounded volumes
 blend by distance (Priority and BlendRadius fields).
 
 Exposure settings in `FPostProcessSettings`:
@@ -165,7 +165,7 @@ Color grading and tone curve live alongside exposure in the same struct; see
 
 ## Reflection captures (legacy / spec fill)
 
-`UReflectionCaptureComponent` (`Components/ReflectionCaptureComponent.h:30`) and its
+`UReflectionCaptureComponent` (`Components/ReflectionCaptureComponent.h:31`) and its
 concrete subclasses (`USphereReflectionCaptureComponent`,
 `UBoxReflectionCaptureComponent`) provide cubemap IBL for surfaces with low roughness
 in areas where Lumen reflections have insufficient quality (e.g., enclosed interiors or
@@ -242,33 +242,33 @@ On `ULocalLightComponent`:
 ## References & source material
 
 Engine source (UE 5.9, under `Engine/Source/Runtime/Engine/Classes/`):
-- `Components/LightComponentBase.h` — `ULightComponentBase`:15; `Intensity`:37,
-  `LightColor`:44, `CastShadows`:58, `IndirectLightingIntensity`:116,
-  `SetCastShadows()`:146, `GetLightColor()`:150.
-- `Components/LightComponent.h` — `ULightComponent`:48; `Temperature`:57,
-  `ShadowBias`:113, `ShadowSlopeBias`:123, `ContactShadowLength`:131,
-  `bAllowMegaLights`:171, `LightFunctionMaterial`:208, `IESTexture`:222,
-  `SetIntensity()`:289, `SetLightColor()`:299, `SetTemperature()`:306.
-- `Components/LocalLightComponent.h` — `ULocalLightComponent`:18;
-  `IntensityUnits`:28, `AttenuationRadius`:46, `SetAttenuationRadius()`:53.
-- `Components/PointLightComponent.h` — `UPointLightComponent`:19;
-  `SourceRadius`:45, `SourceLength`:59, `SetSourceRadius()`:71.
-- `Components/SpotLightComponent.h` — `USpotLightComponent`:17;
-  `InnerConeAngle`:23, `OuterConeAngle`:27.
-- `Components/RectLightComponent.h` — `URectLightComponent`:24;
-  `SourceWidth`:33, `SourceHeight`:40, `BarnDoorAngle`:46, `BarnDoorLength`:52.
-- `Components/SkyLightComponent.h` — `USkyLightComponent`:116;
-  `bRealTimeCapture`:123, `SourceType`:127, `RecaptureSky()`:319.
-- `Components/DirectionalLightComponent.h` — `UDirectionalLightComponent`:18;
-  `DynamicShadowDistanceMovableLight`:59, `DynamicShadowCascades`:73,
-  `bAtmosphereSunLight`:164.
-- `Components/ReflectionCaptureComponent.h` — `UReflectionCaptureComponent`:30.
-- `Engine/PostProcessVolume.h` — `APostProcessVolume`:22; `bUnbound`:51.
-- `Engine/Scene.h` — `FPostProcessSettings`:715; `AutoExposureMethod`:1495,
-  `AutoExposureBias`:1937, `AutoExposureMinBrightness`:1998,
-  `AutoExposureMaxBrightness`:2006, `LumenSceneLightingQuality`:1787,
-  `LumenFinalGatherQuality`:1803, `LumenMaxTraceDistance`:1815,
-  `LumenReflectionQuality`:1850.
+- `Components/LightComponentBase.h` — `ULightComponentBase`:16; `Intensity`:38,
+  `LightColor`:45, `CastShadows`:59, `IndirectLightingIntensity`:117,
+  `SetCastShadows()`:147, `GetLightColor()`:151.
+- `Components/LightComponent.h` — `ULightComponent`:49; `Temperature`:58,
+  `ShadowBias`:114, `ShadowSlopeBias`:124, `ContactShadowLength`:132,
+  `bAllowMegaLights`:172, `LightFunctionMaterial`:209, `IESTexture`:223,
+  `SetIntensity()`:290, `SetLightColor()`:300, `SetTemperature()`:307.
+- `Components/LocalLightComponent.h` — `ULocalLightComponent`:19;
+  `IntensityUnits`:29, `AttenuationRadius`:47, `SetAttenuationRadius()`:54.
+- `Components/PointLightComponent.h` — `UPointLightComponent`:20;
+  `SourceRadius`:46, `SourceLength`:60, `SetSourceRadius()`:72.
+- `Components/SpotLightComponent.h` — `USpotLightComponent`:18;
+  `InnerConeAngle`:24, `OuterConeAngle`:28.
+- `Components/RectLightComponent.h` — `URectLightComponent`:25;
+  `SourceWidth`:34, `SourceHeight`:41, `BarnDoorAngle`:47, `BarnDoorLength`:53.
+- `Components/SkyLightComponent.h` — `USkyLightComponent`:117;
+  `bRealTimeCapture`:124, `SourceType`:128, `RecaptureSky()`:320.
+- `Components/DirectionalLightComponent.h` — `UDirectionalLightComponent`:19;
+  `DynamicShadowDistanceMovableLight`:60, `DynamicShadowCascades`:74,
+  `bAtmosphereSunLight`:165.
+- `Components/ReflectionCaptureComponent.h` — `UReflectionCaptureComponent`:31.
+- `Engine/PostProcessVolume.h` — `APostProcessVolume`:23; `bUnbound`:52.
+- `Engine/Scene.h` — `FPostProcessSettings`:716; `AutoExposureMethod`:1496,
+  `AutoExposureBias`:1938, `AutoExposureMinBrightness`:1999,
+  `AutoExposureMaxBrightness`:2007, `LumenSceneLightingQuality`:1788,
+  `LumenFinalGatherQuality`:1804, `LumenMaxTraceDistance`:1816,
+  `LumenReflectionQuality`:1851.
 
 Official docs (UE 5.8):
 - Light Types and Their Mobility —

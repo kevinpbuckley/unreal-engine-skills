@@ -263,15 +263,15 @@ FOnHealthDepleted OnHealthDepleted;
 ## References & source material
 
 Engine source (UE 5.9, under `Engine/Source/`):
-- `Runtime/CoreUObject/Public/UObject/ObjectMacros.h` — `UF::BlueprintImplementableEvent`:992,
-  `UF::BlueprintNativeEvent`:997, `UF::BlueprintPure`:1026, `UF::BlueprintCallable`:1029;
-  `UP::EditAnywhere`:1158, `UP::EditDefaultsOnly`:1164, `UP::BlueprintReadOnly`:1176,
-  `UP::BlueprintReadWrite`:1182, `UP::BlueprintAssignable`:1146;
-  meta `AllowPrivateAccess`:1351, `ExposeOnSpawn`:1434;
-  `UC::Blueprintable`:850, `UC::BlueprintType`:844.
-- `Runtime/Engine/Classes/Kismet/BlueprintFunctionLibrary.h` — `UBlueprintFunctionLibrary`:15.
+- `Runtime/CoreUObject/Public/UObject/ObjectMacros.h` — `UF::BlueprintImplementableEvent`:993,
+  `UF::BlueprintNativeEvent`:998, `UF::BlueprintPure`:1027, `UF::BlueprintCallable`:1030;
+  `UP::EditAnywhere`:1159, `UP::EditDefaultsOnly`:1165, `UP::BlueprintReadOnly`:1177,
+  `UP::BlueprintReadWrite`:1183, `UP::BlueprintAssignable`:1147;
+  meta `AllowPrivateAccess`:1352, `ExposeOnSpawn`:1435;
+  `UC::Blueprintable`:851, `UC::BlueprintType`:845.
+- `Runtime/Engine/Classes/Kismet/BlueprintFunctionLibrary.h` — `UBlueprintFunctionLibrary`:16.
 - `Runtime/Engine/Classes/Kismet/GameplayStatics.h` — canonical large BP function library.
-- `Runtime/CoreUObject/Public/UObject/Interface.h` — `UInterface`:18, `IInterface`:24.
+- `Runtime/CoreUObject/Public/UObject/Interface.h` — `UInterface`:19, `IInterface`:25.
 
 Official docs (UE 5.8):
 - UFunctions — <https://dev.epicgames.com/documentation/unreal-engine/ufunctions-in-unreal-engine>

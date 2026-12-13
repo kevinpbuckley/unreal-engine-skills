@@ -8,13 +8,13 @@ release semantics. Grounded in UE 5.8
 ## Overview
 
 `FStreamableManager` is a non-UObject struct (`struct FStreamableManager : public FGCObject`,
-`StreamableManager.h`:733) that drives all on-demand loading. It maintains an internal map from
+`StreamableManager.h`:734) that drives all on-demand loading. It maintains an internal map from
 `FSoftObjectPath` to `FStreamable` tracking records, dispatches `FlushAsyncLoading`-backed
 requests, and keeps loaded assets in memory via `FStreamableHandle` until the handle is released.
 
 `UAssetManager` owns one instance and exposes it via the static accessor:
 ```cpp
-FStreamableManager& SM = UAssetManager::GetStreamableManager();  // AssetManager.h:105
+FStreamableManager& SM = UAssetManager::GetStreamableManager();  // AssetManager.h:106
 ```
 You may also construct your own `FStreamableManager` in a global singleton for projects that
 do not use `UAssetManager` (e.g. a `GameSingletonClassName` object in `DefaultEngine.ini`).
@@ -44,7 +44,7 @@ void AMyActor::OnLoaded()
 }
 ```
 
-`RequestAsyncLoad` (`StreamableManager.h`:758) accepts:
+`RequestAsyncLoad` (`StreamableManager.h`:759) accepts:
 - A single `FSoftObjectPath`, an array, or any container convertible to `TArray<FSoftObjectPath>`.
 - An optional `FStreamableDelegate` or lambda (called on completion or next tick if already loaded).
 - An optional `TAsyncLoadPriority` (default `0`; `AsyncLoadHighPriority = 100` is available).
@@ -79,7 +79,7 @@ TSharedPtr<FStreamableHandle> Combined =
 Combined->BindCompleteDelegate(
     FStreamableDelegate::CreateUObject(this, &AMyActor::OnAllLoaded));
 ```
-`CreateCombinedHandle` (`StreamableManager.h`:851) creates a parent handle that waits for all
+`CreateCombinedHandle` (`StreamableManager.h`:852) creates a parent handle that waits for all
 children. Child handles remain individually cancellable.
 
 ## Synchronous load
@@ -91,7 +91,7 @@ UObject* Asset = UAssetManager::GetStreamableManager().LoadSynchronous(
 ```
 Or the typed convenience wrapper on `TSoftObjectPtr<T>`:
 ```cpp
-UStaticMesh* M = MeshSoftPtr.LoadSynchronous();   // SoftObjectPtr.h:409
+UStaticMesh* M = MeshSoftPtr.LoadSynchronous();   // SoftObjectPtr.h:410
 ```
 Both are fine during level load or initial startup; never call in `Tick` or response to input.
 
@@ -105,7 +105,7 @@ A handle has three states:
 | Active + complete | Assets are resident; handle keeps them in memory |
 | Released / destroyed | Handle is inactive; manager drops its GC reference to the assets |
 
-Key methods on `FStreamableHandle` (`StreamableManager.h`:196):
+Key methods on `FStreamableHandle` (`StreamableManager.h`:197):
 
 | Method | Purpose |
 |---|---|
@@ -128,7 +128,7 @@ in-memory object) the asset stays resident regardless.
 
 ```cpp
 // Load at high priority (jumps the queue):
-FStreamableManager::AsyncLoadHighPriority  // = 100  (StreamableManager.h:738)
+FStreamableManager::AsyncLoadHighPriority  // = 100  (StreamableManager.h:739)
 // Default priority:
 FStreamableManager::DefaultAsyncLoadPriority  // = 0
 ```

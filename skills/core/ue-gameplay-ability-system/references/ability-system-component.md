@@ -15,7 +15,7 @@
 
 ## Implementing IAbilitySystemInterface
 
-Any actor that participates in GAS must implement `IAbilitySystemInterface` (`AbilitySystemInterface.h:25`)
+Any actor that participates in GAS must implement `IAbilitySystemInterface` (`AbilitySystemInterface.h:26`)
 so that other systems can find its ASC via `UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent`:
 
 ```cpp
@@ -67,7 +67,7 @@ void AMyCharacter::OnRep_PlayerState()
 }
 ```
 
-`InitAbilityActorInfo` signature (`AbilitySystemComponent.h:1523`):
+`InitAbilityActorInfo` signature (`AbilitySystemComponent.h:1524`):
 ```
 virtual void InitAbilityActorInfo(AActor* InOwnerActor, AActor* InAvatarActor);
 ```
@@ -91,7 +91,7 @@ AttributeSet = CreateDefaultSubobject<UMyAttributeSet>(TEXT("AttributeSet"));
 ## Replication mode
 
 Set via `ASC->SetReplicationMode(Mode)` before the first replication frame. Defined in
-`AbilitySystemComponent.h:81`:
+`AbilitySystemComponent.h:82`:
 
 | Mode | Use when |
 |---|---|
@@ -117,7 +117,7 @@ AbilitySystemComponent->SetRemoveAbilityOnEnd(Handle);   // remove when ability 
 AbilitySystemComponent->ClearAllAbilities();             // remove everything
 ```
 
-`GiveAbility` signature (`AbilitySystemComponent.h:949`):
+`GiveAbility` signature (`AbilitySystemComponent.h:950`):
 ```
 FGameplayAbilitySpecHandle GiveAbility(const FGameplayAbilitySpec& AbilitySpec);
 ```

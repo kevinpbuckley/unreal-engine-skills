@@ -22,8 +22,8 @@ The `Target` parameter exposes platform, configuration, and target-type queries 
 
 | Property | Line | Purpose |
 |---|---|---|
-| `PublicDependencyModuleNames` | 1286 | Types from these modules appear in your public headers. Consumers of your module inherit these includes automatically. |
-| `PrivateDependencyModuleNames` | 1297 | Used only in `.cpp`/private headers. Not inherited by consuming modules. Prefer private to keep the public API surface lean. |
+| `PublicDependencyModuleNames` | 1293 | Types from these modules appear in your public headers. Consumers of your module inherit these includes automatically. |
+| `PrivateDependencyModuleNames` | 1304 | Used only in `.cpp`/private headers. Not inherited by consuming modules. Prefer private to keep the public API surface lean. |
 | `PublicIncludePathModuleNames` | (ModuleRules.cs) | Adds include paths from another module without linking — for forward-declaration-only includes. |
 | `PrivateIncludePathModuleNames` | (ModuleRules.cs) | Same as above, private scope. |
 | `DynamicallyLoadedModuleNames` | (ModuleRules.cs) | Modules this module may load at runtime via `FModuleManager`; not linked at compile time. |
@@ -96,7 +96,7 @@ Key properties:
 ## Module type
 
 `Type = ModuleType.CPlusPlus` (default) or `ModuleType.External` (third-party without source).
-Set in `ModuleRules.cs`:127. For plugin-hosted external modules, set this in your plugin's
+Set in `ModuleRules.cs`:128. For plugin-hosted external modules, set this in your plugin's
 `Build.cs` rather than its descriptor; the descriptor's `"Type"` is the host type, not the
 module type.
 
@@ -131,11 +131,11 @@ rather than shipping separate files.
 
 ## Source references
 
-- `ModuleRules.cs`:122 — `public partial class ModuleRules`
-- `ModuleRules.cs`:127 — `public enum ModuleType`
-- `ModuleRules.cs`:212 — `public enum PCHUsageMode`
-- `ModuleRules.cs`:1286 — `PublicDependencyModuleNames`
-- `ModuleRules.cs`:1297 — `PrivateDependencyModuleNames`
+- `ModuleRules.cs`:123 — `public partial class ModuleRules`
+- `ModuleRules.cs`:128 — `public enum ModuleType`
+- `ModuleRules.cs`:213 — `public enum PCHUsageMode`
+- `ModuleRules.cs`:1293 — `PublicDependencyModuleNames`
+- `ModuleRules.cs`:1304 — `PrivateDependencyModuleNames`
 
 All paths under:
 `C:\Program Files\Epic Games\UE_5.9\Engine\Source\Programs\UnrealBuildTool\Configuration\Rules\`

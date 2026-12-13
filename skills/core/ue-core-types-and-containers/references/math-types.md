@@ -11,13 +11,13 @@ All primary math types are now `double`-precision in UE5. The type aliases live 
 
 | Alias | Underlying type | Precision |
 |---|---|---|
-| `FVector` | `UE::Math::TVector<double>` (`:47`) | double |
-| `FVector2D` | `UE::Math::TVector2<double>` (`:48`) | double |
-| `FVector4` | `UE::Math::TVector4<double>` (`:49`) | double |
-| `FQuat` | `UE::Math::TQuat<double>` (`:50`) | double |
-| `FMatrix` | `UE::Math::TMatrix<double>` (`:51`) | double |
-| `FTransform` | `UE::Math::TTransform<double>` (`:53`) | double |
-| `FRotator` | `UE::Math::TRotator<double>` (`:57`) | double |
+| `FVector` | `UE::Math::TVector<double>` (`:48`) | double |
+| `FVector2D` | `UE::Math::TVector2<double>` (`:49`) | double |
+| `FVector4` | `UE::Math::TVector4<double>` (`:50`) | double |
+| `FQuat` | `UE::Math::TQuat<double>` (`:51`) | double |
+| `FMatrix` | `UE::Math::TMatrix<double>` (`:52`) | double |
+| `FTransform` | `UE::Math::TTransform<double>` (`:54`) | double |
+| `FRotator` | `UE::Math::TRotator<double>` (`:58`) | double |
 
 Float variants — `FVector3f`, `FQuat4f`, `FTransform3f` etc. — exist for rendering and
 physics data that must remain 32-bit. Do **not** store gameplay world positions in `float`
@@ -27,7 +27,7 @@ variants; do not auto-assign them to `double` variants without an explicit conve
 
 ## FVector
 
-`FVector` is `TVector<double>` (`Math/Vector.h`:50). Components are `double X, Y, Z`.
+`FVector` is `TVector<double>` (`Math/Vector.h`:51). Components are `double X, Y, Z`.
 
 ```cpp
 FVector Origin(0.0, 0.0, 0.0);
@@ -82,7 +82,7 @@ composing rotations in gameplay code.
 
 ## FQuat
 
-`FQuat` is `TQuat<double>` (`Math/Quat.h`:38). It represents a rotation without gimbal lock
+`FQuat` is `TQuat<double>` (`Math/Quat.h`:39). It represents a rotation without gimbal lock
 and is the right type for composing / interpolating rotations.
 
 ```cpp
@@ -109,7 +109,7 @@ left-to-right: `A * B` applies A first, then B.
 
 ## FTransform
 
-`FTransform` is `TTransform<double>` (`Math/TransformVectorized.h`:61). It stores rotation
+`FTransform` is `TTransform<double>` (`Math/TransformVectorized.h`:62). It stores rotation
 as an aligned `FQuat`, translation as `FVector`, and scale as `FVector`. It is the full
 object-to-world mapping used by actors and scene components.
 

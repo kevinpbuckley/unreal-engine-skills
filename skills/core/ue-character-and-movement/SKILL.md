@@ -33,7 +33,7 @@ NPCs; use a plain `APawn` or `UFloatingPawnMovement` for vehicles/drones.
 
 ## What ACharacter gives you
 
-Built-in components declared in `Character.h:350-360` (`ACharacter : public APawn`):
+Built-in components declared in `Character.h:351-361` (`ACharacter : public APawn`):
 
 - **`UCapsuleComponent`** — root collision capsule; CMC assumes vertical alignment.
   Access via `GetCapsuleComponent()`.
@@ -45,7 +45,7 @@ Built-in components declared in `Character.h:350-360` (`ACharacter : public APaw
 The class hierarchy for movement is:
 `UMovementComponent` → `UNavMovementComponent` → `UPawnMovementComponent` →
 `UCharacterMovementComponent`. `UPawnMovementComponent` owns `AddInputVector`/
-`ConsumeInputVector`; `APawn::AddMovementInput` (`Pawn.h:499`) accumulates
+`ConsumeInputVector`; `APawn::AddMovementInput` (`Pawn.h:500`) accumulates
 input for CMC to consume each tick.
 
 ## Typical third-person character
@@ -81,11 +81,11 @@ AMyCharacter::AMyCharacter()
 
     // Third-person: face movement direction, ignore controller yaw on actor
     bUseControllerRotationYaw   = false;
-    GetCharacterMovement()->bOrientRotationToMovement = true;   // CMC.h:446
-    GetCharacterMovement()->RotationRate = FRotator(0.f, 540.f, 0.f); // CMC.h:410
-    GetCharacterMovement()->MaxWalkSpeed = 500.f;               // CMC.h:275
-    GetCharacterMovement()->JumpZVelocity = 450.f;              // CMC.h:164
-    GetCharacterMovement()->GravityScale  = 1.0f;               // CMC.h:156
+    GetCharacterMovement()->bOrientRotationToMovement = true;   // CMC.h:447
+    GetCharacterMovement()->RotationRate = FRotator(0.f, 540.f, 0.f); // CMC.h:411
+    GetCharacterMovement()->MaxWalkSpeed = 500.f;               // CMC.h:276
+    GetCharacterMovement()->JumpZVelocity = 450.f;              // CMC.h:165
+    GetCharacterMovement()->GravityScale  = 1.0f;               // CMC.h:157
 }
 ```
 
@@ -112,8 +112,8 @@ void AMyCharacter::Look(const FInputActionValue& Value)
 }
 ```
 
-`AddMovementInput` (`Pawn.h:499`) accumulates a pending vector that CMC
-reads and clears each tick via `ConsumeInputVector` (`PawnMovementComponent.h:86`).
+`AddMovementInput` (`Pawn.h:500`) accumulates a pending vector that CMC
+reads and clears each tick via `ConsumeInputVector` (`PawnMovementComponent.h:87`).
 Never bypass this with `SetActorLocation` on a networked character — it breaks
 prediction.
 
@@ -124,48 +124,48 @@ drives movement via `AddMovementInput` internally.
 
 ```cpp
 // In SetupPlayerInputComponent or IA_ binding:
-Jump();       // ACharacter::Jump() — Character.h:828; sets bPressedJump
-StopJumping(); // Character.h:837; clears hold force
+Jump();       // ACharacter::Jump() — Character.h:829; sets bPressedJump
+StopJumping(); // Character.h:838; clears hold force
 
 // Multi-jump: set on the character
-JumpMaxCount = 2;        // Character.h:740 — double-jump
-JumpMaxHoldTime = 0.3f;  // Character.h:731 — hold for extra height
+JumpMaxCount = 2;        // Character.h:741 — double-jump
+JumpMaxHoldTime = 0.3f;  // Character.h:732 — hold for extra height
 ```
 
 Crouch requires one flag before calling `Crouch()`:
 ```cpp
 // In constructor or BeginPlay:
 GetCharacterMovement()->GetNavAgentPropertiesRef().bCanCrouch = true;
-// NavigationTypes.h:387 (FNavAgentProperties::bCanCrouch)
+// NavigationTypes.h:388 (FNavAgentProperties::bCanCrouch)
 
 // Then in input binding:
-Crouch();    // Character.h:988
-UnCrouch();  // Character.h:997
+Crouch();    // Character.h:989
+UnCrouch();  // Character.h:998
 ```
 
 Without `bCanCrouch = true`, `Crouch()` does nothing silently.
 
 ## Movement modes
 
-CMC tracks state in `MovementMode` (`CMC.h:230`, `TEnumAsByte<EMovementMode>`):
+CMC tracks state in `MovementMode` (`CMC.h:231`, `TEnumAsByte<EMovementMode>`):
 
 | Mode | Enum | Physics function |
 |------|------|-----------------|
-| Walking | `MOVE_Walking` | `PhysWalking` (`CMC.h:2003`) |
-| Falling | `MOVE_Falling` | `PhysFalling` (`CMC.h:1671`) |
-| Swimming | `MOVE_Swimming` | `PhysSwimming` (`CMC.h:2012`) |
-| Flying | `MOVE_Flying` | `PhysFlying` (`CMC.h:2009`) |
-| Custom | `MOVE_Custom` | `PhysCustom` (`CMC.h:2015`) — override this |
+| Walking | `MOVE_Walking` | `PhysWalking` (`CMC.h:2004`) |
+| Falling | `MOVE_Falling` | `PhysFalling` (`CMC.h:1672`) |
+| Swimming | `MOVE_Swimming` | `PhysSwimming` (`CMC.h:2013`) |
+| Flying | `MOVE_Flying` | `PhysFlying` (`CMC.h:2010`) |
+| Custom | `MOVE_Custom` | `PhysCustom` (`CMC.h:2016`) — override this |
 
 Switch modes at runtime:
 ```cpp
-GetCharacterMovement()->SetMovementMode(MOVE_Flying);  // CMC.h:1276
+GetCharacterMovement()->SetMovementMode(MOVE_Flying);  // CMC.h:1277
 // Revert to default land/water mode:
-GetCharacterMovement()->SetDefaultMovementMode();      // CMC.h:1881
+GetCharacterMovement()->SetDefaultMovementMode();      // CMC.h:1882
 ```
 
-`OnMovementModeChanged` fires on both the CMC (`CMC.h:1298`) and the Character
-(`Character.h:1041`) — override either to react (e.g. turn on `bNotifyApex` when
+`OnMovementModeChanged` fires on both the CMC (`CMC.h:1299`) and the Character
+(`Character.h:1042`) — override either to react (e.g. turn on `bNotifyApex` when
 entering `MOVE_Falling`).
 
 ### Custom movement mode
@@ -201,9 +201,9 @@ Three mutually exclusive intents — pick exactly one:
 
 | Property | Owner | Behavior |
 |----------|-------|----------|
-| `bOrientRotationToMovement` (`CMC.h:446`) | CMC | Rotate actor toward velocity direction. Typical third-person. |
+| `bOrientRotationToMovement` (`CMC.h:447`) | CMC | Rotate actor toward velocity direction. Typical third-person. |
 | `bUseControllerRotationYaw` (APawn) | Character | Actor yaw tracks controller yaw. Typical first-person/strafe. |
-| `bUseControllerDesiredRotation` (`CMC.h:439`) | CMC | Smooth-rotate toward controller rotation; overridden by Orient. |
+| `bUseControllerDesiredRotation` (`CMC.h:440`) | CMC | Smooth-rotate toward controller rotation; overridden by Orient. |
 
 Setting both `bOrientRotationToMovement` and `bUseControllerRotationYaw` causes
 the actor to fight itself every frame — a common bug.
@@ -223,12 +223,12 @@ JumpSource->InstanceName    = FName("MyArcJump");
 JumpSource->Duration        = 0.6f;
 JumpSource->Height          = 200.f;
 JumpSource->bDisableTimeout = false;
-GetCharacterMovement()->ApplyRootMotionSource(JumpSource); // CMC.h:2815
+GetCharacterMovement()->ApplyRootMotionSource(JumpSource); // CMC.h:2816
 ```
 
 Remove by name when done:
 ```cpp
-GetCharacterMovement()->RemoveRootMotionSource(FName("MyArcJump")); // CMC.h:2827
+GetCharacterMovement()->RemoveRootMotionSource(FName("MyArcJump")); // CMC.h:2828
 ```
 
 See [references/root-motion-and-launch.md](references/root-motion-and-launch.md)
@@ -237,17 +237,17 @@ for the full `FRootMotionSource` type catalogue and network considerations.
 ## Networking (free, but mind authority)
 
 CMC implements the full client-prediction + server-reconciliation loop via
-`PerformMovement` (`CMC.h:2299`) and `FSavedMove_Character` (`CMC.h:2988`).
+`PerformMovement` (`CMC.h:2300`) and `FSavedMove_Character` (`CMC.h:2989`).
 Key rules:
 
 - Drive all movement through `AddMovementInput`/`Jump`/`LaunchCharacter` so
   moves are saved and replayed correctly.
 - Adding custom state to prediction requires subclassing `FSavedMove_Character`
   and overriding `GetCompressedFlags`/`SetMoveFor`/`PrepMoveFor`.
-- `NetworkMaxSmoothUpdateDistance` (`CMC.h:839`) controls when CMC teleports vs.
+- `NetworkMaxSmoothUpdateDistance` (`CMC.h:840`) controls when CMC teleports vs.
   interpolates to a correction; increase it if you see snap-corrections on
   simulated proxies.
-- `ReplicatedMovementMode` (`Character.h:703`) replicates the enum to simulated
+- `ReplicatedMovementMode` (`Character.h:704`) replicates the enum to simulated
   proxies so they can transition physics locally.
 
 See [references/networked-movement.md](references/networked-movement.md) for the
@@ -257,16 +257,16 @@ full prediction loop, custom move flags, and RPC flow.
 
 | Property | Line | Purpose |
 |----------|------|---------|
-| `MaxWalkSpeed` | 275 | Top speed on ground |
-| `MaxWalkSpeedCrouched` | 279 | Top speed while crouched |
-| `MaxAcceleration` | 295 | Rate of velocity build-up |
-| `GroundFriction` | 255 | Deceleration friction while grounded |
+| `MaxWalkSpeed` | 276 | Top speed on ground |
+| `MaxWalkSpeedCrouched` | 280 | Top speed while crouched |
+| `MaxAcceleration` | 296 | Rate of velocity build-up |
+| `GroundFriction` | 256 | Deceleration friction while grounded |
 | `BrakingDecelerationWalking` | (see `BrakingDeceleration*`) | Deceleration when no input |
-| `GravityScale` | 156 | Multiplies world gravity |
-| `JumpZVelocity` | 164 | Initial vertical impulse |
-| `AirControl` | 360 | Lateral control while airborne (0–1) |
-| `RotationRate` | 410 | Degrees/sec for orientation modes |
-| `bConstrainToPlane` | (MovementComponent.h:155) | Lock motion to a plane (2-D games) |
+| `GravityScale` | 157 | Multiplies world gravity |
+| `JumpZVelocity` | 165 | Initial vertical impulse |
+| `AirControl` | 361 | Lateral control while airborne (0–1) |
+| `RotationRate` | 411 | Degrees/sec for orientation modes |
+| `bConstrainToPlane` | (MovementComponent.h:156) | Lock motion to a plane (2-D games) |
 
 All lines above refer to `CharacterMovementComponent.h` unless noted.
 
@@ -317,10 +317,10 @@ skill for full Mover setup, modes, layered moves, and backends.
 - `TObjectPtr<T>` for `UPROPERTY` members is the UE5+ idiom; legacy code uses
   raw `T*`, which still compiles.
 - Custom gravity direction (`GravityDirection`, added in UE 5.x) is a
-  `VisibleAnywhere BlueprintReadOnly` property (`CMC.h:201`) — useful for
-  wall-walking. Replicated via `Character.h:575` (`ReplicatedGravityDirection`).
+  `VisibleAnywhere BlueprintReadOnly` property (`CMC.h:202`) — useful for
+  wall-walking. Replicated via `Character.h:576` (`ReplicatedGravityDirection`).
 - `CharacterMovementConstants::AsyncCharacterMovement` CVar enables async CMC
-  updates (`CMC.h:45`); experimental in 5.8 — test with it off first.
+  updates (`CMC.h:46`); experimental in 5.8 — test with it off first.
 - Line numbers in engine headers drift across patch releases; header paths and
   class/function names are stable.
 

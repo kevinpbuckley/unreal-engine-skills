@@ -18,7 +18,7 @@ capability (Jump, Move, Fire, Aim). Key properties:
 | `Triggers[]` | `TArray<UInputTrigger*>` | Action-level triggers (applied after mapping-level triggers) |
 | `Modifiers[]` | `TArray<UInputModifier*>` | Action-level modifiers (applied after mapping-level modifiers) |
 
-Source: `InputAction.h`:84–153 (`ValueType`:116, `AccumulationBehavior`:127).
+Source: `InputAction.h`:85–154 (`ValueType`:117, `AccumulationBehavior`:128).
 
 ### Value types
 
@@ -42,7 +42,7 @@ accumulates their values each tick:
 - `Cumulative`: values are summed. Useful for WASD (W pushes +Y, S pushes −Y; the sum is
   the net direction). Enable on the action asset's `AccumulationBehavior` property.
 
-Source: `InputAction.h`:24 (`EInputActionAccumulationBehavior`), `AccumulationBehavior`:127.
+Source: `InputAction.h`:25 (`EInputActionAccumulationBehavior`), `AccumulationBehavior`:128.
 
 ## UInputMappingContext
 
@@ -55,7 +55,7 @@ by the `DefaultKeyMappings` struct (`FInputMappingContextMappingData`). Avoid wr
 accesses `Mappings` directly; use the asset editor or call `GetMappings()` (which forwards to
 `DefaultKeyMappings.Mappings`).
 
-Source: `InputMappingContext.h`:87–243; `DefaultKeyMappings`:101; deprecated `Mappings`:94.
+Source: `InputMappingContext.h`:88–244; `DefaultKeyMappings`:102; deprecated `Mappings`:95.
 
 ### Per-mapping modifier and trigger order
 
@@ -91,8 +91,8 @@ Subsys->RemoveMappingContext(VehicleIMC);
 bool bActive = Subsys->HasMappingContext(VehicleIMC);
 ```
 
-Source: `EnhancedInputSubsystemInterface.h`:265–274 (`AddMappingContext`, `RemoveMappingContext`);
-`HasMappingContext`:368.
+Source: `EnhancedInputSubsystemInterface.h`:266–275 (`AddMappingContext`, `RemoveMappingContext`);
+`HasMappingContext`:369.
 
 ### FModifyContextOptions
 
@@ -110,7 +110,7 @@ Subsys->AddMappingContext(IMC, Priority, Opts);
 keys when a new context is added — important to avoid jump firing immediately when entering a
 vehicle that maps jump to the same key as a vehicle action.
 
-Source: `EnhancedInputSubsystemInterface.h`:47–100.
+Source: `EnhancedInputSubsystemInterface.h`:48–101.
 
 ### Context switching pattern (on-foot ↔ vehicle)
 
@@ -135,7 +135,7 @@ the `FEnhancedActionKeyMapping` (set `SettingBehavior = OverrideSettings`) or on
 `UEnhancedInputDeveloperSettings::bEnableUserSettings`) manages per-user remapping and
 persistence.
 
-Source: `EnhancedActionKeyMapping.h`:134–146; `InputAction.h`:153.
+Source: `EnhancedActionKeyMapping.h`:134–146; `InputAction.h`:154.
 
 ## FInputActionInstance
 
@@ -154,4 +154,4 @@ void AMyClass::OnAction(const FInputActionInstance& Instance)
 }
 ```
 
-Source: `InputAction.h`:207–280 (`FInputActionInstance` member functions).
+Source: `InputAction.h`:208–281 (`FInputActionInstance` member functions).

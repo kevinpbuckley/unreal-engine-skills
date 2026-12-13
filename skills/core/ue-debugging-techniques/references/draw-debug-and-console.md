@@ -69,8 +69,8 @@ if (GEngine)
 ```
 
 Source: `Runtime/Engine/Classes/Engine/Engine.h` — `AddOnScreenDebugMessage` (uint64 key):2197,
-`AddOnScreenDebugMessage` (int32 key):2200, `ClearOnScreenDebugMessages`:2206,
-`RemoveOnScreenDebugMessage`:2209.
+`AddOnScreenDebugMessage` (int32 key):2200, `ClearOnScreenDebugMessages`:2207,
+`RemoveOnScreenDebugMessage`:2210.
 
 Key rules:
 - `Key = INDEX_NONE` appends a new entry every call — suitable for one-shot events, not for

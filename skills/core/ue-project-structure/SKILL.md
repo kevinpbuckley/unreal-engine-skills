@@ -101,11 +101,11 @@ Wrong `EngineAssociation` is the most common cause of "opens with the wrong engi
 Update it with the launcher or by running
 `UnrealVersionSelector.exe /switchversion MyGame.uproject`.
 
-Source: `ProjectDescriptor.h:76` (comment on `FString EngineAssociation`).
+Source: `ProjectDescriptor.h:77` (comment on `FString EngineAssociation`).
 
 ### Modules array
 
-Each entry is `FModuleDescriptor` (`Runtime/Projects/Public/ModuleDescriptor.h:154`).
+Each entry is `FModuleDescriptor` (`Runtime/Projects/Public/ModuleDescriptor.h:155`).
 Key fields: `Name`, `Type` (`EHostType::Type`), `LoadingPhase` (`ELoadingPhase::Type`).
 
 Common `Type` values: `Runtime` (game + editor + server), `Editor` (editor-only tools),
@@ -138,7 +138,7 @@ Every C++ project needs exactly one **primary game module**. It is declared with
 IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultModuleImpl, MyGame, "MyGame");
 ```
 
-- Macro defined at `Runtime/Core/Public/Modules/ModuleManager.h:1114`.
+- Macro defined at `Runtime/Core/Public/Modules/ModuleManager.h:1115`.
 - Use `FDefaultModuleImpl` unless you need `StartupModule`/`ShutdownModule` hooks.
 - All additional modules in the project use `IMPLEMENT_MODULE` (not the primary variant).
 
@@ -168,7 +168,7 @@ GlobalDefaultGameMode=/Script/MyGame.MyGameMode
 ```
 
 `UGameMapsSettings` is declared in
-`Runtime/EngineSettings/Classes/GameMapsSettings.h:101` with
+`Runtime/EngineSettings/Classes/GameMapsSettings.h:102` with
 `UCLASS(config=Engine, defaultconfig)`.
 
 ### Config array operators
@@ -203,7 +203,7 @@ The CDO is populated automatically from `DefaultGame.ini`; access it with
 
 ### Reading config in C++ (GConfig)
 
-`GConfig` (`extern FConfigCacheIni* GConfig;` — `CoreGlobals.h:96`) holds the merged
+`GConfig` (`extern FConfigCacheIni* GConfig;` — `CoreGlobals.h:97`) holds the merged
 cache for all categories. Use the typed getters for arbitrary keys:
 
 ```cpp
@@ -282,24 +282,24 @@ text-merge). Full `.gitignore` and `.gitattributes` patterns:
 
 Engine source (UE 5.9, under `Engine/Source/`):
 - `Runtime/Projects/Public/ProjectDescriptor.h` — `FProjectDescriptor` struct:42,
-  `EngineAssociation`:76, `Modules`:85, `Plugins`:88.
-- `Runtime/Projects/Public/ModuleDescriptor.h` — `FModuleDescriptor`:154,
-  `EHostType::Type`:82, `ELoadingPhase::Type`:26.
+  `EngineAssociation`:77, `Modules`:86, `Plugins`:89.
+- `Runtime/Projects/Public/ModuleDescriptor.h` — `FModuleDescriptor`:155,
+  `EHostType::Type`:83, `ELoadingPhase::Type`:27.
 - `Runtime/Projects/Public/PluginReferenceDescriptor.h` — plugin enable/disable
   descriptor used in `"Plugins"` array.
-- `Runtime/Core/Public/Modules/ModuleManager.h` — `IMPLEMENT_PRIMARY_GAME_MODULE`:1114,
-  `IMPLEMENT_GAME_MODULE`:998, `IMPLEMENT_MODULE`:960.
-- `Runtime/Core/Public/Misc/ConfigCacheIni.h` — `FConfigCacheIni`:1264, `GetInt`:1514,
-  `LoadGlobalIniFile`:1870.
+- `Runtime/Core/Public/Modules/ModuleManager.h` — `IMPLEMENT_PRIMARY_GAME_MODULE`:1115,
+  `IMPLEMENT_GAME_MODULE`:999, `IMPLEMENT_MODULE`:961.
+- `Runtime/Core/Public/Misc/ConfigCacheIni.h` — `FConfigCacheIni`:1265, `GetInt`:1515,
+  `LoadGlobalIniFile`:1871.
 - `Runtime/Core/Public/Misc/ConfigHierarchy.h` — `GConfigLayers[]` inline array
   defining the full hierarchy layer order.
-- `Runtime/Core/Public/CoreGlobals.h` — `extern FConfigCacheIni* GConfig`:96,
+- `Runtime/Core/Public/CoreGlobals.h` — `extern FConfigCacheIni* GConfig`:97,
   `GEngineIni`, `GGameIni` globals.
-- `Runtime/Core/Public/Misc/Paths.h` — `FPaths::ProjectDir()`:262,
-  `FPaths::ProjectContentDir()`:281, `FPaths::ProjectConfigDir()`:288,
-  `FPaths::ProjectSavedDir()`:295.
-- `Runtime/EngineSettings/Classes/GameMapsSettings.h` — `UGameMapsSettings`:101,
-  `GameDefaultMap`:209, `GlobalDefaultGameMode`:217.
+- `Runtime/Core/Public/Misc/Paths.h` — `FPaths::ProjectDir()`:263,
+  `FPaths::ProjectContentDir()`:282, `FPaths::ProjectConfigDir()`:289,
+  `FPaths::ProjectSavedDir()`:296.
+- `Runtime/EngineSettings/Classes/GameMapsSettings.h` — `UGameMapsSettings`:102,
+  `GameDefaultMap`:210, `GlobalDefaultGameMode`:218.
 
 Official docs (UE 5.8, verified live):
 - Unreal Engine Directory Structure —

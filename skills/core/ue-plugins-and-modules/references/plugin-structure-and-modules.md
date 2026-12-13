@@ -193,10 +193,10 @@ module (`Runtime/Core/Public/Modules/ModuleInterface.h`):
 
 | Hook | Line | When called |
 |---|---|---|
-| `StartupModule()` | 50 | Module DLL loaded and module object constructed |
-| `ShutdownModule()` | 80 | Module about to be destroyed (reverse startup order) |
-| `SupportsDynamicReloading()` | 89 | Return `false` to prevent hot-reload of this module |
-| `PostLoadCallback()` | 69 | After a hot-reload of this module |
+| `StartupModule()` | 51 | Module DLL loaded and module object constructed |
+| `ShutdownModule()` | 81 | Module about to be destroyed (reverse startup order) |
+| `SupportsDynamicReloading()` | 90 | Return `false` to prevent hot-reload of this module |
+| `PostLoadCallback()` | 70 | After a hot-reload of this module |
 
 Plugin modules are loaded per the `LoadingPhase` in their `.uplugin` descriptor. The order
 within the same phase is not guaranteed between modules from different plugins. Use
@@ -232,11 +232,11 @@ dependent module will get an "unresolved external symbol" link error.
 
 ## Source references
 
-- `Runtime/Projects/Public/PluginDescriptor.h` — `FPluginDescriptor`:38
-- `Runtime/Projects/Public/ModuleDescriptor.h` — `FModuleDescriptor`:154, `EHostType`:82
+- `Runtime/Projects/Public/PluginDescriptor.h` — `FPluginDescriptor`:39
+- `Runtime/Projects/Public/ModuleDescriptor.h` — `FModuleDescriptor`:155, `EHostType`:83
 - `Runtime/Core/Public/Modules/ModuleInterface.h` — `IModuleInterface`, all hooks
-- `Runtime/Core/Public/Modules/ModuleManager.h` — `IMPLEMENT_MODULE`:960,
-  `FDefaultModuleImpl`:898
+- `Runtime/Core/Public/Modules/ModuleManager.h` — `IMPLEMENT_MODULE`:961,
+  `FDefaultModuleImpl`:899
 - Example: `C:\Program Files\Epic Games\UE_5.9\Engine\Plugins\FX\Niagara\Niagara.uplugin`
   (multi-module plugin with Runtime, UncookedOnly, and Editor modules)
 - Official doc: <https://dev.epicgames.com/documentation/unreal-engine/plugins-in-unreal-engine>

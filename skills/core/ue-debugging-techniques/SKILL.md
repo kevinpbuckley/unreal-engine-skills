@@ -52,7 +52,7 @@ check(GetWorld() != nullptr);
 checkf(Health >= 0.f, TEXT("Health underflowed to %.1f on %s"), Health, *GetName());
 ```
 
-Source: `Runtime/Core/Public/Misc/AssertionMacros.h` — `check`:229, `checkf`:259, `ensure`
+Source: `Runtime/Core/Public/Misc/AssertionMacros.h` — `check`:230, `checkf`:260, `ensure`
 block begins at line 368 with `DO_ENSURE` guard; `ensure` fires once per call-site per session,
 `ensureAlways` fires every time.
 
@@ -98,10 +98,10 @@ Key parameters shared by most functions:
 All functions are guarded by `#if ENABLE_DRAW_DEBUG` (which evaluates to false in Shipping),
 so they are automatically stripped from release builds — no manual `#if` guards needed.
 
-Source: `Runtime/Engine/Public/DrawDebugHelpers.h` — `DrawDebugLine`:22, `DrawDebugPoint`:24,
-`DrawDebugSphere`:45, `DrawDebugBox`:28, `DrawDebugCapsule`:57, `DrawDebugString`:52,
-`DrawDebugDirectionalArrow`:26, `DrawDebugCone`:49, `DrawDebugCylinder`:47,
-`DrawDebugCapsule`:57, `DrawDebugSolidBox`:68, `FlushPersistentDebugLines`:20.
+Source: `Runtime/Engine/Public/DrawDebugHelpers.h` — `DrawDebugLine`:23, `DrawDebugPoint`:25,
+`DrawDebugSphere`:46, `DrawDebugBox`:29, `DrawDebugCapsule`:58, `DrawDebugString`:53,
+`DrawDebugDirectionalArrow`:27, `DrawDebugCone`:50, `DrawDebugCylinder`:48,
+`DrawDebugCapsule`:58, `DrawDebugSolidBox`:69, `FlushPersistentDebugLines`:21.
 
 Full shape catalog and persistent-line patterns:
 [references/draw-debug-and-console.md](references/draw-debug-and-console.md).
@@ -128,8 +128,8 @@ appends a new line every call — useful for single-shot notifications, noisy if
 `GEngine->ClearOnScreenDebugMessages()` removes all messages at once.
 
 Source: `Runtime/Engine/Classes/Engine/Engine.h` — `AddOnScreenDebugMessage` (uint64 key):2197,
-`AddOnScreenDebugMessage` (int32 key):2200, `ClearOnScreenDebugMessages`:2206,
-`RemoveOnScreenDebugMessage`:2209.
+`AddOnScreenDebugMessage` (int32 key):2200, `ClearOnScreenDebugMessages`:2207,
+`RemoveOnScreenDebugMessage`:2210.
 
 ## Visual Logger (events over time)
 
@@ -167,8 +167,8 @@ when the Visual Logger is inactive. `UE_VLOG_UELOG` emits to both the Visual Log
 standard output log simultaneously.
 
 Source: `Runtime/Engine/Public/VisualLogger/VisualLogger.h` — macro block starts at line 71;
-`FVisualLogger` class at line 294; `SetIsRecording`:844, `IsRecording` (static inline):838,
-`SetIsRecordingToFile`:998, `FVisualLogger::Get()`:830.
+`FVisualLogger` class at line 294; `SetIsRecording`:845, `IsRecording` (static inline):838,
+`SetIsRecordingToFile`:999, `FVisualLogger::Get()`:831.
 
 Full macro catalog, redirection, and file recording:
 [references/visual-logger.md](references/visual-logger.md).
@@ -236,9 +236,9 @@ automatically before your custom draw code runs.
 with it. Add `SetupGameplayDebuggerSupport(Target)` to your `Build.cs` to link correctly.
 
 Source: `Runtime/GameplayDebugger/Public/GameplayDebugger.h` — `IGameplayDebugger` interface,
-`RegisterCategory`:78, `UnregisterCategory`:79, `NotifyCategoriesChanged`:80.
-`Runtime/GameplayDebugger/Public/GameplayDebuggerCategory.h` — `FGameplayDebuggerCategory`:48,
-`CollectData`:56, `DrawData`:59, `AddTextLine`:68, `AddShape`:71.
+`RegisterCategory`:79, `UnregisterCategory`:80, `NotifyCategoriesChanged`:81.
+`Runtime/GameplayDebugger/Public/GameplayDebuggerCategory.h` — `FGameplayDebuggerCategory`:49,
+`CollectData`:57, `DrawData`:60, `AddTextLine`:69, `AddShape`:72.
 
 Full custom-category walkthrough:
 [references/gameplay-debugger.md](references/gameplay-debugger.md).
@@ -306,8 +306,8 @@ void ToggleMyDebugVis()
 }
 ```
 
-Source: `Runtime/Engine/Classes/GameFramework/CheatManager.h` — `UCheatManager`:98,
-`UFUNCTION(exec)` cheat examples: `FreezeFrame`:160, `Fly`:172, `God`:184, `Slomo`:188.
+Source: `Runtime/Engine/Classes/GameFramework/CheatManager.h` — `UCheatManager`:102,
+`UFUNCTION(exec)` cheat examples: `FreezeFrame`:164, `Fly`:176, `God`:188, `Slomo`:192.
 
 Full stat commands, cvar authoring, and `displayall`:
 [references/draw-debug-and-console.md](references/draw-debug-and-console.md).
@@ -348,23 +348,23 @@ Perf regression (fps/ms)        → ue-profiling-and-optimization
 ## References & source material
 
 Engine source (UE 5.9, under `Engine/Source/`):
-- `Runtime/Engine/Public/DrawDebugHelpers.h` — `DrawDebugLine`:22, `DrawDebugPoint`:24,
-  `DrawDebugSphere`:45, `DrawDebugBox`:28, `DrawDebugCapsule`:57, `DrawDebugString`:52,
-  `DrawDebugDirectionalArrow`:26, `DrawDebugCone`:49, `DrawDebugSolidBox`:68;
+- `Runtime/Engine/Public/DrawDebugHelpers.h` — `DrawDebugLine`:23, `DrawDebugPoint`:25,
+  `DrawDebugSphere`:46, `DrawDebugBox`:29, `DrawDebugCapsule`:58, `DrawDebugString`:53,
+  `DrawDebugDirectionalArrow`:27, `DrawDebugCone`:50, `DrawDebugSolidBox`:69;
   `ENABLE_DRAW_DEBUG` macro:14.
 - `Runtime/Engine/Classes/Engine/Engine.h` — `AddOnScreenDebugMessage` (uint64):2197,
-  `AddOnScreenDebugMessage` (int32):2200, `ClearOnScreenDebugMessages`:2206,
-  `RemoveOnScreenDebugMessage`:2209.
+  `AddOnScreenDebugMessage` (int32):2200, `ClearOnScreenDebugMessages`:2207,
+  `RemoveOnScreenDebugMessage`:2210.
 - `Runtime/Engine/Public/VisualLogger/VisualLogger.h` — `UE_VLOG` macro:71,
-  `UE_VLOG_LOCATION`:104, `UE_VLOG_SEGMENT`:98, `UE_VLOG_SPHERE`:113, `UE_VLOG_UELOG`:74;
-  `FVisualLogger`:294, `SetIsRecording`:844, `IsRecording`:838, `FVisualLogger::Get()`:830.
-- `Runtime/GameplayDebugger/Public/GameplayDebugger.h` — `IGameplayDebugger`:50,
-  `RegisterCategory`:78, `UnregisterCategory`:79, `NotifyCategoriesChanged`:80.
-- `Runtime/GameplayDebugger/Public/GameplayDebuggerCategory.h` — `FGameplayDebuggerCategory`:48,
-  `CollectData`:56, `DrawData`:59, `AddTextLine`:68, `AddShape`:71.
-- `Runtime/Core/Public/Misc/AssertionMacros.h` — `check`:229, `checkf`:259,
+  `UE_VLOG_LOCATION`:105, `UE_VLOG_SEGMENT`:99, `UE_VLOG_SPHERE`:114, `UE_VLOG_UELOG`:75;
+  `FVisualLogger`:295, `SetIsRecording`:845, `IsRecording`:839, `FVisualLogger::Get()`:831.
+- `Runtime/GameplayDebugger/Public/GameplayDebugger.h` — `IGameplayDebugger`:51,
+  `RegisterCategory`:79, `UnregisterCategory`:80, `NotifyCategoriesChanged`:81.
+- `Runtime/GameplayDebugger/Public/GameplayDebuggerCategory.h` — `FGameplayDebuggerCategory`:49,
+  `CollectData`:57, `DrawData`:60, `AddTextLine`:69, `AddShape`:72.
+- `Runtime/Core/Public/Misc/AssertionMacros.h` — `check`:230, `checkf`:260,
   `ensure` block:368 (see also `ue-logging-and-assertions`).
-- `Runtime/Engine/Classes/GameFramework/CheatManager.h` — `UCheatManager`:98,
+- `Runtime/Engine/Classes/GameFramework/CheatManager.h` — `UCheatManager`:102,
   example `UFUNCTION(exec)` cheat bodies:160–217.
 
 Official docs (UE 5.8):

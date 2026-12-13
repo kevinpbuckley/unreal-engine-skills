@@ -52,7 +52,7 @@ EIC->BindAction(JumpAction, ETriggerEvent::Started, this, &AMyActor::OnJump);
 ```
 
 Delegate signature: `FEnhancedInputActionHandlerSignature` (no parameters).
-Source: `EnhancedInputComponent.h`:490.
+Source: `EnhancedInputComponent.h`:491.
 
 ### 2. Value handler (most common)
 
@@ -65,7 +65,7 @@ EIC->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AMyActor::OnMove);
 ```
 
 Delegate signature: `FEnhancedInputActionHandlerValueSignature(const FInputActionValue&)`.
-Source: `EnhancedInputComponent.h`:491.
+Source: `EnhancedInputComponent.h`:492.
 
 ### 3. Instance handler (richest — includes timing)
 
@@ -79,7 +79,7 @@ EIC->BindAction(HoldAction, ETriggerEvent::Ongoing, this, &AMyActor::OnHold);
 ```
 
 Delegate signature: `FEnhancedInputActionHandlerInstanceSignature(const FInputActionInstance&)`.
-Source: `EnhancedInputComponent.h`:492.
+Source: `EnhancedInputComponent.h`:493.
 
 ### 4. UFUNCTION / dynamic form (for Blueprint-callable handlers)
 
@@ -90,7 +90,7 @@ EIC->BindAction(Action, ETriggerEvent::Triggered, this, TEXT("MyBlueprintCallabl
 Signature: `DECLARE_DYNAMIC_DELEGATE_FourParams(FEnhancedInputActionHandlerDynamicSignature,
 FInputActionValue, ActionValue, float, ElapsedTime, float, TriggeredTime, const UInputAction*,
 SourceAction)` — the bound UFUNCTION must match this signature.
-Source: `EnhancedInputComponent.h`:33, 497–503.
+Source: `EnhancedInputComponent.h`:34, 497–503.
 
 ### Lambda binding
 
@@ -106,7 +106,7 @@ EIC->BindActionInstanceLambda(HoldAction, ETriggerEvent::Ongoing,
     [](const FInputActionInstance& Inst) { /* use Inst.GetElapsedTime() */ });
 ```
 
-Source: `EnhancedInputComponent.h`:517–546.
+Source: `EnhancedInputComponent.h`:518–547.
 
 ## Removing a binding
 
@@ -124,7 +124,7 @@ EIC->RemoveBindingByHandle(Handle);
 EIC->RemoveBinding(Binding);
 ```
 
-Source: `EnhancedInputComponent.h`:465–475.
+Source: `EnhancedInputComponent.h`:466–476.
 
 ## BindActionValue (polling)
 
@@ -138,7 +138,7 @@ FVector2D Dir = ValueBinding.GetValue().Get<FVector2D>();
 ```
 
 This does not fire a delegate; it just keeps `CurrentValue` updated.
-Source: `EnhancedInputComponent.h`:553–562.
+Source: `EnhancedInputComponent.h`:554–563.
 
 ## Possession / input setup sequence
 
@@ -188,7 +188,7 @@ The world subsystem has its own `UEnhancedPlayerInput` (configured via
 `UEnhancedInputDeveloperSettings::DefaultWorldInputClass`) and processes key events from a
 global `FEnhancedInputWorldProcessor` input preprocessor.
 
-Source: `EnhancedInputSubsystems.h`:108–187 (`UEnhancedInputWorldSubsystem`).
+Source: `EnhancedInputSubsystems.h`:109–188 (`UEnhancedInputWorldSubsystem`).
 
 ## Input injection (testing / debug)
 
@@ -209,7 +209,7 @@ Sub->StopContinuousInputInjectionForAction(MoveAction);
 ```
 
 Console equivalent: `Input.+key Gamepad_Left2D X=0.5 Y=1.0` / `Input.-key Gamepad_Left2D`.
-Source: `EnhancedInputSubsystemInterface.h`:153–237.
+Source: `EnhancedInputSubsystemInterface.h`:154–238.
 
 ## Debug commands
 

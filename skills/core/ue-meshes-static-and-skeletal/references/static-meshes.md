@@ -84,7 +84,7 @@ the `UStaticMesh` asset and are shared across all component instances.
 
 ## Nanite settings
 
-`FMeshNaniteSettings` (declared `Engine/Classes/Engine/EngineTypes.h`:3286):
+`FMeshNaniteSettings` (declared `Engine/Classes/Engine/EngineTypes.h`:3287):
 
 | Field | Type | Meaning |
 |---|---|---|

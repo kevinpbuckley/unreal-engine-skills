@@ -214,19 +214,19 @@ this is PIE debugging only.
 ## References & source material
 
 Engine source (UE 5.9, under `Engine/Source/Runtime/Core/Public/`):
-- `Logging/LogMacros.h` — `UE_LOG`:278, `UE_CLOG`:325, `FMsg::Logf`:62,
-  `FMsg::Logf_Internal`:72.
-- `Logging/LogCategory.h` — `DECLARE_LOG_CATEGORY_EXTERN`:134, `DEFINE_LOG_CATEGORY`:141,
-  `DEFINE_LOG_CATEGORY_STATIC`:151 (moved here from `LogMacros.h` in 5.8).
-- `Logging/LogVerbosity.h` — `ELogVerbosity::Type` enum:16 (`Fatal`:22 through
-  `VeryVerbose`:52, `All`:56, `VerbosityMask`:58).
-- `Logging/LogCategory.h` — `FLogCategoryBase`:21, `FLogCategory<>` template:86,
-  `IsSuppressed`:45, `SetVerbosity`:59.
-- `Logging/StructuredLog.h` — `UE_LOGFMT`:48, `UE_LOGFMT_EX`:66, `UE_LOG_CONTEXT`:145,
-  `FLogRecord`:183, `SerializeForLog`:298.
-- `Misc/AssertionMacros.h` — `check`:229, `verify`:226, `checkf`:259, `verifyf`:256,
-  `checkSlow`:333, `checkNoEntry`:283, `ensure`:461, `ensureMsgf`:462, `ensureAlways`:463,
-  `ensureAlwaysMsgf`:464, `FDebug`:68, `LowLevelFatalError`:591.
+- `Logging/LogMacros.h` — `UE_LOG`:279, `UE_CLOG`:326, `FMsg::Logf`:63,
+  `FMsg::Logf_Internal`:73.
+- `Logging/LogCategory.h` — `DECLARE_LOG_CATEGORY_EXTERN`:135, `DEFINE_LOG_CATEGORY`:142,
+  `DEFINE_LOG_CATEGORY_STATIC`:152 (moved here from `LogMacros.h` in 5.8).
+- `Logging/LogVerbosity.h` — `ELogVerbosity::Type` enum:16 (`Fatal`:23 through
+  `VeryVerbose`:53, `All`:57, `VerbosityMask`:59).
+- `Logging/LogCategory.h` — `FLogCategoryBase`:22, `FLogCategory<>` template:86,
+  `IsSuppressed`:46, `SetVerbosity`:60.
+- `Logging/StructuredLog.h` — `UE_LOGFMT`:49, `UE_LOGFMT_EX`:67, `UE_LOG_CONTEXT`:146,
+  `FLogRecord`:184, `SerializeForLog`:299.
+- `Misc/AssertionMacros.h` — `check`:230, `verify`:227, `checkf`:260, `verifyf`:257,
+  `checkSlow`:334, `checkNoEntry`:284, `ensure`:462, `ensureMsgf`:463, `ensureAlways`:464,
+  `ensureAlwaysMsgf`:465, `FDebug`:69, `LowLevelFatalError`:592.
 
 Official docs (UE 5.8, fetched and confirmed):
 - Logging in Unreal Engine —

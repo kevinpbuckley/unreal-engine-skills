@@ -60,7 +60,7 @@ CCDIK is heavier per iteration than FABRIK; use it only when joint constraints a
 
 ## FAnimNode_IKRig (IK Rig AnimGraph node)
 
-`FAnimNode_IKRig` (`AnimNode_IKRig.h`:22) integrates a full `UIKRigDefinition` solve into
+`FAnimNode_IKRig` (`AnimNode_IKRig.h`:23) integrates a full `UIKRigDefinition` solve into
 the AnimGraph. Unlike the skeletal control nodes above, it supports multiple solvers (FBIK,
 Limb IK, Set Transform) in a single evaluation pass and can read goals from multiple
 `UIKRigComponent` instances on the actor automatically.
@@ -166,14 +166,14 @@ Practical guidance:
 
 ## Source references (UE 5.9)
 
-- `IKRig/Source/IKRig/Public/AnimNodes/AnimNode_IKRig.h`:22 — `FAnimNode_IKRig`.
-- `IKRig/Source/IKRig/Public/AnimNodes/AnimNode_IKRig.h`:97 — `SetProcessorNeedsInitialized()`.
-- `IKRig/Source/IKRig/Public/ActorComponents/IKRigComponent.h`:14 — `UIKRigComponent`.
+- `IKRig/Source/IKRig/Public/AnimNodes/AnimNode_IKRig.h`:23 — `FAnimNode_IKRig`.
+- `IKRig/Source/IKRig/Public/AnimNodes/AnimNode_IKRig.h`:98 — `SetProcessorNeedsInitialized()`.
+- `IKRig/Source/IKRig/Public/ActorComponents/IKRigComponent.h`:15 — `UIKRigComponent`.
 - `IKRig/Source/IKRig/Public/Rig/IKRigDataTypes.h` — `FIKRigGoal`, `EIKRigGoalSpace`,
   `EIKRigGoalTransformSource`.
-- `IKRig/Source/IKRig/Public/Rig/Solvers/IKRigFullBodyIK.h`:15 — `FIKRigFBIKGoalSettings`
+- `IKRig/Source/IKRig/Public/Rig/Solvers/IKRigFullBodyIK.h`:16 — `FIKRigFBIKGoalSettings`
   (StrengthAlpha, PullChainAlpha, PinRotation).
-- `IKRig/Source/IKRig/Public/Rig/Solvers/IKRigLimbSolver.h`:34 — `FIKRigLimbSolver`.
+- `IKRig/Source/IKRig/Public/Rig/Solvers/IKRigLimbSolver.h`:35 — `FIKRigLimbSolver`.
 
 Official docs (UE 5.8):
 - IK Rig in Animation Blueprints — <https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-animation-blueprints-in-unreal-engine>

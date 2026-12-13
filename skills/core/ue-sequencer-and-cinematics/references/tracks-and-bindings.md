@@ -141,7 +141,7 @@ A spawnable created in 5.5 or later is a **custom binding**, not an entry in
 `UMovieScene::Spawnables`. That includes a cine camera made in Sequencer (Create Camera), and
 `MovieSceneSequenceExtensions.add_spawnable_from_instance` / `add_spawnable_from_class` from
 editor Python: they call `ULevelSequence::CreateSpawnable`, which calls
-`MovieSceneHelpers::TryCreateCustomSpawnableBinding` (`LevelSequence/Private/LevelSequence.cpp`:969-991).
+`MovieSceneHelpers::TryCreateCustomSpawnableBinding` (`LevelSequence/Private/LevelSequence.cpp`:970-992).
 So the pre-5.5 pattern returns null for them:
 
 ```cpp
@@ -153,19 +153,19 @@ UObject* Template = Spawnable ? Spawnable->GetObjectTemplate() : nullptr;
 Use `MovieSceneHelpers::GetObjectTemplate`, which handles both kinds of binding. It tries
 `FindSpawnable` first, then the sequence's custom binding (`GetCustomBinding(ObjectId,
 BindingIndex)->AsSpawnable(SharedPlaybackState)->GetObjectTemplate()`,
-`MovieScene/Private/MovieSceneCommonHelpers.cpp`:1038-1063):
+`MovieScene/Private/MovieSceneCommonHelpers.cpp`:1039-1064):
 
 ```cpp
 #include "MovieSceneCommonHelpers.h"   // module MovieScene
 
-// Signature (MovieScene/Public/MovieSceneCommonHelpers.h:263):
+// Signature (MovieScene/Public/MovieSceneCommonHelpers.h:264):
 // static UObject* MovieSceneHelpers::GetObjectTemplate(UMovieSceneSequence* Sequence,
 //     const FGuid& ObjectId, TSharedRef<const UE::MovieScene::FSharedPlaybackState> SharedPlaybackState,
 //     int32 BindingIndex = 0);
 
 // With a player: UMovieSceneSequencePlayer implements IMovieScenePlayer.
 // FindSharedPlaybackState() returns null before the player is initialised;
-// GetSharedPlaybackState() asserts in that case (IMovieScenePlayer.h:373-382).
+// GetSharedPlaybackState() asserts in that case (IMovieScenePlayer.h:374-383).
 TSharedPtr<UE::MovieScene::FSharedPlaybackState> State = Player->FindSharedPlaybackState();
 
 // Without a player (editor tools, validation): a transient state, "use sparingly"
@@ -178,7 +178,7 @@ UObject* Template = MovieSceneHelpers::GetObjectTemplate(Sequence, BindingGuid,
 ```
 
 `SetObjectTemplate`, `SupportsObjectTemplate`, `CopyObjectTemplate`, `IsBoundToSpawnable` and
-`IsBoundToAnySpawnable` have the same shape (`MovieSceneCommonHelpers.h`:232-278). Use them
+`IsBoundToAnySpawnable` have the same shape (`MovieSceneCommonHelpers.h`:233-279). Use them
 instead of `FMovieSceneSpawnable` access.
 
 **A template is not the spawned actor.** It is an archetype stored in the sequence. Its

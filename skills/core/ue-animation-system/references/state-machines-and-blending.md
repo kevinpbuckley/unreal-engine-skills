@@ -8,7 +8,7 @@ inertialization, layered bone blending, and blend spaces. Grounded in UE 5.8
 
 ## State machine structure
 
-An AnimGraph state machine (`FAnimNode_StateMachine`, `AnimNode_StateMachine.h`:119) is a
+An AnimGraph state machine (`FAnimNode_StateMachine`, `AnimNode_StateMachine.h`:120) is a
 graph of **states** and **transitions**. Each state holds its own sub-graph (a blend space,
 a sequence player, or another state machine). Transitions carry a **rule** (a Boolean
 expression or a time condition) evaluated each frame.
@@ -21,7 +21,7 @@ From C++, query the active state (useful for debugging or post-processing):
 const FAnimNode_StateMachine* SM = GetStateMachineInstanceFromName(FName("Locomotion"));
 if (SM)
 {
-    FName CurrentState = SM->GetCurrentStateName();   // AnimNode_StateMachine.h:175
+    FName CurrentState = SM->GetCurrentStateName();   // AnimNode_StateMachine.h:176
     float Weight = SM->GetStateWeight(0);             // index of "Idle" state:255
 }
 ```
@@ -129,10 +129,10 @@ For large numbers of background characters, use the **Animation Sharing** plugin
 
 ## Related
 
-- `AnimNode_StateMachine.h`: `FAnimNode_StateMachine`:119, `GetCurrentStateName`:175,
-  `GetStateWeight`:255.
-- `AnimStateMachineTypes.h`: `UAnimStateMachineTypes`:417.
-- `AnimNode_LayeredBoneBlend.h`: `FAnimNode_LayeredBoneBlend`:21, `BlendMode`:36.
+- `AnimNode_StateMachine.h`: `FAnimNode_StateMachine`:120, `GetCurrentStateName`:176,
+  `GetStateWeight`:256.
+- `AnimStateMachineTypes.h`: `UAnimStateMachineTypes`:418.
+- `AnimNode_LayeredBoneBlend.h`: `FAnimNode_LayeredBoneBlend`:22, `BlendMode`:37.
 - Official doc: [State Machines](https://dev.epicgames.com/documentation/unreal-engine/state-machines-in-unreal-engine)
 - Official doc: [Sync Groups](https://dev.epicgames.com/documentation/unreal-engine/animation-sync-groups-in-unreal-engine)
 - Official doc: [Blend Spaces](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine)

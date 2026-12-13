@@ -69,7 +69,7 @@ engine won't scan into a discovered plugin's own subdirectories.
 ## The `.uplugin` descriptor
 
 The descriptor is JSON and maps to `FPluginDescriptor`
-(`Runtime/Projects/Public/PluginDescriptor.h`:38). A minimal code plugin:
+(`Runtime/Projects/Public/PluginDescriptor.h`:39). A minimal code plugin:
 
 ```json
 {
@@ -96,10 +96,10 @@ Key fields (`FPluginDescriptor` fields, `PluginDescriptor.h`):
 | `FileVersion` | — | Always `3` for current UE. Required. |
 | `Version` | `Version` | Integer; must increase with each release. |
 | `VersionName` | `VersionName` | Human-readable version string shown in UI. |
-| `EnabledByDefault` | `EnabledByDefault` (`EPluginEnabledByDefault`:28) | `true`/`false`/omit (unspecified). |
-| `CanContainContent` | `bCanContainContent`:127 | Must be `true` for the `Content/` folder to mount. |
-| `Modules` | `Modules`:90 — `TArray<FModuleDescriptor>` | Code modules; see below. |
-| `Plugins` | `Plugins`:174 — `TArray<FPluginReferenceDescriptor>` | Other plugins this one depends on. |
+| `EnabledByDefault` | `EnabledByDefault` (`EPluginEnabledByDefault`:29) | `true`/`false`/omit (unspecified). |
+| `CanContainContent` | `bCanContainContent`:128 | Must be `true` for the `Content/` folder to mount. |
+| `Modules` | `Modules`:91 — `TArray<FModuleDescriptor>` | Code modules; see below. |
+| `Plugins` | `Plugins`:175 — `TArray<FPluginReferenceDescriptor>` | Other plugins this one depends on. |
 
 For full field reference see
 [references/uplugin-descriptor.md](references/uplugin-descriptor.md).
@@ -107,9 +107,9 @@ For full field reference see
 ## Module types and loading phases
 
 Each entry in `Modules` maps to `FModuleDescriptor`
-(`Runtime/Projects/Public/ModuleDescriptor.h`:154). The two most important fields:
+(`Runtime/Projects/Public/ModuleDescriptor.h`:155). The two most important fields:
 
-**Type** (`EHostType`, `ModuleDescriptor.h`:82) — controls which targets load the module:
+**Type** (`EHostType`, `ModuleDescriptor.h`:83) — controls which targets load the module:
 
 | Type | Loads in |
 |---|---|
@@ -122,7 +122,7 @@ Each entry in `Modules` maps to `FModuleDescriptor`
 | `ServerOnly` / `ClientOnly` | Dedicated server or client targets |
 | `Program` | Standalone programs only |
 
-**LoadingPhase** (`ELoadingPhase`, `ModuleDescriptor.h`:24) — controls when the module is
+**LoadingPhase** (`ELoadingPhase`, `ModuleDescriptor.h`:25) — controls when the module is
 loaded relative to engine startup. Common choices:
 
 | Phase | When | Use for |
@@ -133,7 +133,7 @@ loaded relative to engine startup. Common choices:
 | `PostEngineInit` | After engine is fully initialized | Systems that need everything available |
 | `None` | Not loaded automatically | Load on demand via `FModuleManager` |
 
-All phases are in `ELoadingPhase::Type` (`ModuleDescriptor.h`:26–59). Cross-reference
+All phases are in `ELoadingPhase::Type` (`ModuleDescriptor.h`:27–60). Cross-reference
 `ue-module-and-build-system` for the build-side implications of each phase.
 
 ## Module C++ wiring
@@ -160,10 +160,10 @@ void FMyFeatureModule::ShutdownModule()
 }
 ```
 
-- `IMPLEMENT_MODULE` is in `Runtime/Core/Public/Modules/ModuleManager.h`:960. It registers
+- `IMPLEMENT_MODULE` is in `Runtime/Core/Public/Modules/ModuleManager.h`:961. It registers
   the module with the `FModuleManager` and installs UE's memory allocator overrides
   (`PER_MODULE_BOILERPLATE`). Every plugin module must have exactly one call.
-- `IModuleInterface::StartupModule()`:50 / `ShutdownModule()`:80 in
+- `IModuleInterface::StartupModule()`:51 / `ShutdownModule()`:81 in
   `Runtime/Core/Public/Modules/ModuleInterface.h`.
 - Use `FDefaultModuleImpl` (no startup logic) or `FDefaultGameModuleImpl` (gameplay module)
   when you don't need custom init. See `ue-module-and-build-system` for these helpers.
@@ -188,7 +188,7 @@ IMPLEMENT_MODULE(FMyFeatureEditorModule, MyFeatureEditor)
 ## Enabling plugins
 
 **In a project:** add to the `.uproject` `Plugins` array or use Edit → Plugins in the editor.
-Each entry is a `FPluginReferenceDescriptor` (`PluginReferenceDescriptor.h`:26):
+Each entry is a `FPluginReferenceDescriptor` (`PluginReferenceDescriptor.h`:27):
 
 ```json
 "Plugins": [
@@ -222,8 +222,8 @@ Assets are referenced as `/SharedAssets/...` in the asset browser. No C++ requir
 
 ## Querying plugins at runtime
 
-`IPluginManager` (`Runtime/Projects/Public/Interfaces/IPluginManager.h`:284) is the singleton
-for querying and mounting plugins. `IPlugin` (`IPluginManager.h`:110) represents one plugin.
+`IPluginManager` (`Runtime/Projects/Public/Interfaces/IPluginManager.h`:285) is the singleton
+for querying and mounting plugins. `IPlugin` (`IPluginManager.h`:111) represents one plugin.
 
 ```cpp
 #include "Interfaces/IPluginManager.h"
@@ -248,11 +248,11 @@ Key `IPluginManager` methods (all pure virtual, `IPluginManager.h`):
 | Method | Line | Notes |
 |---|---|---|
 | `Get()` | 683 | Singleton accessor |
-| `FindPlugin(Name)` | 393 | Find by name; returns null if not discovered |
-| `FindEnabledPlugin(Name)` | 404 | Returns null if not enabled |
-| `GetEnabledPlugins()` | 428 | All enabled plugins |
-| `GetEnabledPluginsWithContent()` | 435 | Enabled plugins that can contain content |
-| `GetDiscoveredPlugins()` | 454 | All discovered plugins (enabled or not) |
+| `FindPlugin(Name)` | 394 | Find by name; returns null if not discovered |
+| `FindEnabledPlugin(Name)` | 405 | Returns null if not enabled |
+| `GetEnabledPlugins()` | 429 | All enabled plugins |
+| `GetEnabledPluginsWithContent()` | 436 | Enabled plugins that can contain content |
+| `GetDiscoveredPlugins()` | 455 | All discovered plugins (enabled or not) |
 
 Key `IPlugin` methods:
 
@@ -297,26 +297,26 @@ For code-level dependencies between modules inside or across plugins, list the m
   your plugin loads at `Default` too, ordering is undefined. Use `PreDefault` for providers.
 - **bExplicitlyLoaded** — plugins with this flag set in the descriptor do not load
   automatically. They must be mounted via `IPluginManager::MountExplicitlyLoadedPlugin`
-  (`IPluginManager.h`:556).
+  (`IPluginManager.h`:557).
 - **Config files not packaged** — plugin config files are not automatically packaged; copy
   them to the project's `Config/` folder before distribution.
 
 ## References & source material
 
 Engine source (UE 5.9, under `C:\Program Files\Epic Games\UE_5.9\Engine\Source\`):
-- `Runtime/Projects/Public/PluginDescriptor.h` — `FPluginDescriptor`:38,
-  `EPluginEnabledByDefault`:28, `Modules` field:90, `bCanContainContent`:127,
+- `Runtime/Projects/Public/PluginDescriptor.h` — `FPluginDescriptor`:39,
+  `EPluginEnabledByDefault`:29, `Modules` field:90, `bCanContainContent`:128,
   `Plugins` field:174.
-- `Runtime/Projects/Public/ModuleDescriptor.h` — `FModuleDescriptor`:154,
+- `Runtime/Projects/Public/ModuleDescriptor.h` — `FModuleDescriptor`:155,
   `EHostType` namespace:82, `ELoadingPhase` namespace:24.
-- `Runtime/Projects/Public/PluginReferenceDescriptor.h` — `FPluginReferenceDescriptor`:26,
-  `bEnabled`:32, `bOptional`:35.
-- `Runtime/Projects/Public/Interfaces/IPluginManager.h` — `IPlugin`:110, `IPluginManager`:284,
-  `FindPlugin`:393, `FindEnabledPlugin`:404, `GetEnabledPlugins`:428,
-  `GetEnabledPluginsWithContent`:435, `GetDiscoveredPlugins`:454, `Get()`:683.
-- `Runtime/Core/Public/Modules/ModuleManager.h` — `IMPLEMENT_MODULE`:960.
-- `Runtime/Core/Public/Modules/ModuleInterface.h` — `IModuleInterface`, `StartupModule`:50,
-  `ShutdownModule`:80.
+- `Runtime/Projects/Public/PluginReferenceDescriptor.h` — `FPluginReferenceDescriptor`:27,
+  `bEnabled`:33, `bOptional`:36.
+- `Runtime/Projects/Public/Interfaces/IPluginManager.h` — `IPlugin`:111, `IPluginManager`:285,
+  `FindPlugin`:394, `FindEnabledPlugin`:405, `GetEnabledPlugins`:429,
+  `GetEnabledPluginsWithContent`:436, `GetDiscoveredPlugins`:455, `Get()`:684.
+- `Runtime/Core/Public/Modules/ModuleManager.h` — `IMPLEMENT_MODULE`:961.
+- `Runtime/Core/Public/Modules/ModuleInterface.h` — `IModuleInterface`, `StartupModule`:51,
+  `ShutdownModule`:81.
 
 Real example descriptor: `C:\Program Files\Epic Games\UE_5.9\Engine\Plugins\FX\Niagara\Niagara.uplugin`
 

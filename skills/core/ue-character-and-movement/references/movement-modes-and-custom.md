@@ -8,8 +8,8 @@ and plane constraints. Grounded in UE 5.8
 ## The EMovementMode state machine
 
 `UCharacterMovementComponent` tracks current behavior in
-`MovementMode` (`CMC.h:230`, `TEnumAsByte<EMovementMode>`), plus
-`CustomMovementMode` (`CMC.h:238`, `uint8`) when the mode is `MOVE_Custom`.
+`MovementMode` (`CMC.h:231`, `TEnumAsByte<EMovementMode>`), plus
+`CustomMovementMode` (`CMC.h:239`, `uint8`) when the mode is `MOVE_Custom`.
 
 ```
 MOVE_None        → used only briefly during initialization / destruction
@@ -21,14 +21,14 @@ MOVE_Flying      → freeform 3D; no gravity unless you set GravityScale > 0
 MOVE_Custom      → your sub-routines, dispatched by CustomMovementMode byte
 ```
 
-Transitions happen via `SetMovementMode(NewMode, NewCustomMode)` (`CMC.h:1276`).
+Transitions happen via `SetMovementMode(NewMode, NewCustomMode)` (`CMC.h:1277`).
 After the internal state changes, `UCharacterMovementComponent::OnMovementModeChanged`
-(`CMC.h:1298`) fires, which calls `ACharacter::OnMovementModeChanged`
-(`Character.h:1041`), which broadcasts `MovementModeChangedDelegate` so Blueprints
+(`CMC.h:1299`) fires, which calls `ACharacter::OnMovementModeChanged`
+(`Character.h:1042`), which broadcasts `MovementModeChangedDelegate` so Blueprints
 can react.
 
-Default starting mode is controlled by `DefaultLandMovementMode` (`CMC.h:895`)
-and `DefaultWaterMovementMode` (`CMC.h:903`).
+Default starting mode is controlled by `DefaultLandMovementMode` (`CMC.h:896`)
+and `DefaultWaterMovementMode` (`CMC.h:904`).
 
 ## Physics sub-routines
 
@@ -36,11 +36,11 @@ Each mode delegates per-tick work to a virtual function:
 
 | Mode | Function | What it does |
 |------|----------|--------------|
-| `MOVE_Walking` | `PhysWalking(float, int32)` `CMC.h:2003` | Floor sweeps, step-up logic, slope walkability |
-| `MOVE_Falling` | `PhysFalling(float, int32)` `CMC.h:1671` | Gravity integration, `AirControl`, landing detection |
-| `MOVE_Flying` | `PhysFlying(float, int32)` `CMC.h:2009` | Friction-only velocity damping, no gravity |
-| `MOVE_Swimming` | `PhysSwimming(float, int32)` `CMC.h:2012` | Buoyancy, water friction, surface detection |
-| `MOVE_Custom` | `PhysCustom(float, int32)` `CMC.h:2015` | **Override this in your subclass** |
+| `MOVE_Walking` | `PhysWalking(float, int32)` `CMC.h:2004` | Floor sweeps, step-up logic, slope walkability |
+| `MOVE_Falling` | `PhysFalling(float, int32)` `CMC.h:1672` | Gravity integration, `AirControl`, landing detection |
+| `MOVE_Flying` | `PhysFlying(float, int32)` `CMC.h:2010` | Friction-only velocity damping, no gravity |
+| `MOVE_Swimming` | `PhysSwimming(float, int32)` `CMC.h:2013` | Buoyancy, water friction, surface detection |
+| `MOVE_Custom` | `PhysCustom(float, int32)` `CMC.h:2016` | **Override this in your subclass** |
 
 The top-level dispatcher (`MoveAlongFloor`/`PerformMovement`) calls the correct
 physX function based on the current mode. Sub-iterations (`int32 Iterations`)
@@ -110,9 +110,9 @@ GetCharacterMovement()->SetMovementMode(MOVE_Custom, /*CustomMode=*/1);
 ## Gravity direction (UE 5.x)
 
 UE 5.x added configurable gravity direction, letting characters walk on walls
-or ceilings. The direction is stored in `GravityDirection` (`CMC.h:201`,
+or ceilings. The direction is stored in `GravityDirection` (`CMC.h:202`,
 `VisibleAnywhere BlueprintReadOnly`) and replicated via
-`ReplicatedGravityDirection` (`Character.h:575`) for simulated proxies.
+`ReplicatedGravityDirection` (`Character.h:576`) for simulated proxies.
 
 ```cpp
 // Set in your character or game mode — world +Y as "down":
@@ -126,12 +126,12 @@ re-mapped into the gravity-relative plane.
 ## Plane constraints (2D-style games)
 
 `UMovementComponent` (the base class) provides:
-- `bConstrainToPlane` (`MovementComponent.h:155`) — enable constraint.
-- `SetPlaneConstraintNormal(FVector)` (`MovementComponent.h:416`) — set the
+- `bConstrainToPlane` (`MovementComponent.h:156`) — enable constraint.
+- `SetPlaneConstraintNormal(FVector)` (`MovementComponent.h:417`) — set the
   normal of the blocking plane (e.g. `FVector::RightVector` for a side-scroller).
 - `SetPlaneConstraintAxisSetting(EPlaneConstraintAxisSetting)` — helper for
   common axis alignments.
-- `SetPlaneConstraintEnabled(bool)` (`MovementComponent.h:428`) — toggle at runtime.
+- `SetPlaneConstraintEnabled(bool)` (`MovementComponent.h:429`) — toggle at runtime.
 
 ```cpp
 // Lock motion to the X-Z plane (side-scroller):
@@ -142,12 +142,12 @@ GetCharacterMovement()->SetPlaneConstraintAxisSetting(
 
 ## Walking sub-details
 
-- **Step height** — `MaxStepHeight` (`CMC.h:160`) is the maximum upward step the
+- **Step height** — `MaxStepHeight` (`CMC.h:161`) is the maximum upward step the
   character can climb without launching. Default 45 cm.
-- **Walkable floor angle** — `WalkableFloorAngle` (`CMC.h:184`, private, set via
+- **Walkable floor angle** — `WalkableFloorAngle` (`CMC.h:185`, private, set via
   `SetWalkableFloorAngle`) controls the maximum slope angle.
 - **Ground friction vs. braking** — when input is present, `GroundFriction`
-  (`CMC.h:255`) damps lateral sliding. When no input, `BrakingDecelerationWalking`
+  (`CMC.h:256`) damps lateral sliding. When no input, `BrakingDecelerationWalking`
   (and `bUseSeparateBrakingFriction`) controls stopping rate.
 - **NavWalking** — `MOVE_NavWalking` projects the character down to the nav mesh
   each tick; useful for NPCs that must stay on the nav surface but can cause
@@ -155,12 +155,12 @@ GetCharacterMovement()->SetPlaneConstraintAxisSetting(
 
 ## Falling sub-details
 
-- `AirControl` (`CMC.h:360`) — fraction of `MaxAcceleration` applied while
+- `AirControl` (`CMC.h:361`) — fraction of `MaxAcceleration` applied while
   airborne, 0 = no control, 1 = full.
-- `AirControlBoostMultiplier`/`AirControlBoostVelocityThreshold` (`CMC.h:367,374`)
+- `AirControlBoostMultiplier`/`AirControlBoostVelocityThreshold` (`CMC.h:368,374`)
   — bonus air control when lateral speed is low (helps prevent sticking to walls).
 - `bNotifyApex` (`CMC.h` internal flag, Character.h exposes `OnReachedJumpApex`
-  delegate `Character.h:927`) — fire an event at jump apex; you must set
+  delegate `Character.h:928`) — fire an event at jump apex; you must set
   `bNotifyApex = true` on the CMC when entering `MOVE_Falling`.
 
 ## Version notes

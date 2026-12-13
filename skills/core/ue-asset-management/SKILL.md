@@ -234,25 +234,25 @@ Add to your `Build.cs` as needed:
 ## References & source material
 
 Engine source (UE 5.9, under `Engine/Source/`):
-- `Runtime/Engine/Classes/Engine/StreamableManager.h` — `FStreamableManager`:733,
-  `FStreamableHandle`:196, `RequestAsyncLoad`:758, `LoadSynchronous`:802,
+- `Runtime/Engine/Classes/Engine/StreamableManager.h` — `FStreamableManager`:734,
+  `FStreamableHandle`:197, `RequestAsyncLoad`:759, `LoadSynchronous`:803,
   `FStreamableDelegate` alias:38.
-- `Runtime/Engine/Classes/Engine/AssetManager.h` — `UAssetManager`:83,
-  `GetStreamableManager()`:105, `LoadPrimaryAsset`:334, `UnloadPrimaryAssets`:368,
-  `ChangeBundleStateForPrimaryAssets`:391.
-- `Runtime/CoreUObject/Public/UObject/SoftObjectPtr.h` — `FSoftObjectPtr`:36,
-  `TSoftObjectPtr`:165, `TSoftClassPtr`:574, `LoadSynchronous`:74/409, `IsValid`:433/700,
-  `IsNull`:465/732, `ToSoftObjectPath`:88/477.
-- `Runtime/CoreUObject/Public/UObject/PrimaryAssetId.h` — `FPrimaryAssetType`:27,
-  `FPrimaryAssetId`:133.
-- `Runtime/Engine/Classes/Engine/DataAsset.h` — `UDataAsset`:17, `UPrimaryDataAsset`:47,
-  `GetPrimaryAssetId`:53.
-- `Runtime/AssetRegistry/Public/AssetRegistry/IAssetRegistry.h` — `GetAssetsByClass`:335,
-  `GetAssets`:363, `GetDependencies`:517, `GetReferencers`:580.
-- `Runtime/AssetRegistry/Public/AssetRegistry/AssetRegistryModule.h` — `FAssetRegistryModule`:26,
-  `Get()`:34.
-- `Runtime/CoreUObject/Public/UObject/ConstructorHelpers.h` — `FObjectFinder`:77,
-  `FClassFinder`:157.
+- `Runtime/Engine/Classes/Engine/AssetManager.h` — `UAssetManager`:84,
+  `GetStreamableManager()`:106, `LoadPrimaryAsset`:335, `UnloadPrimaryAssets`:369,
+  `ChangeBundleStateForPrimaryAssets`:392.
+- `Runtime/CoreUObject/Public/UObject/SoftObjectPtr.h` — `FSoftObjectPtr`:37,
+  `TSoftObjectPtr`:166, `TSoftClassPtr`:575, `LoadSynchronous`:75/409, `IsValid`:434/700,
+  `IsNull`:466/732, `ToSoftObjectPath`:89/477.
+- `Runtime/CoreUObject/Public/UObject/PrimaryAssetId.h` — `FPrimaryAssetType`:28,
+  `FPrimaryAssetId`:134.
+- `Runtime/Engine/Classes/Engine/DataAsset.h` — `UDataAsset`:18, `UPrimaryDataAsset`:48,
+  `GetPrimaryAssetId`:54.
+- `Runtime/AssetRegistry/Public/AssetRegistry/IAssetRegistry.h` — `GetAssetsByClass`:336,
+  `GetAssets`:364, `GetDependencies`:518, `GetReferencers`:581.
+- `Runtime/AssetRegistry/Public/AssetRegistry/AssetRegistryModule.h` — `FAssetRegistryModule`:27,
+  `Get()`:35.
+- `Runtime/CoreUObject/Public/UObject/ConstructorHelpers.h` — `FObjectFinder`:78,
+  `FClassFinder`:158.
 
 Official docs (UE 5.8):
 - Asset Management — <https://dev.epicgames.com/documentation/unreal-engine/asset-management-in-unreal-engine>

@@ -7,7 +7,7 @@ under `Engine/Plugins/Runtime/Metasound/`.
 
 ## UMetaSoundSource class
 
-`UMetaSoundSource` (declared `MetasoundSource.h`:89) extends `USoundWaveProcedural`
+`UMetaSoundSource` (declared `MetasoundSource.h`:90) extends `USoundWaveProcedural`
 and implements `FMetasoundAssetBase` and `IMetaSoundDocumentInterface`. It contains
 a `FMetasoundFrontendDocument` (`RootMetasoundDocument`) that describes the node
 graph. At play time, `CreateSoundGenerator` instantiates a
@@ -16,7 +16,7 @@ graph. At play time, `CreateSoundGenerator` instantiates a
 ## Runtime input parameters
 
 All parameter writes go through `ISoundParameterControllerInterface`
-(`SoundParameterControllerInterface.h`:24), which `UAudioComponent` implements:
+(`SoundParameterControllerInterface.h`:25), which `UAudioComponent` implements:
 
 | Method | Parameter type | Notes |
 |---|---|---|
@@ -28,7 +28,7 @@ All parameter writes go through `ISoundParameterControllerInterface`
 | `SetStringParameter(FName, FString)` | String | Less common; for named variants |
 | `SetObjectParameter(FName, UObject*)` | Object | Arbitrary UObject inputs |
 
-All methods are declared `SoundParameterControllerInterface.h`:32–42.
+All methods are declared `SoundParameterControllerInterface.h`:33–43.
 
 ### Rules for parameter correctness
 
@@ -79,7 +79,7 @@ if (MS)
 }
 ```
 
-`GetGeneratorForAudioComponent` (`MetasoundSource.h`:326) returns a weak pointer —
+`GetGeneratorForAudioComponent` (`MetasoundSource.h`:327) returns a weak pointer —
 the generator is destroyed when the sound stops. Always `Pin()` and check validity.
 
 The `UMetasoundGeneratorHandle` Blueprint wrapper (`MetasoundGeneratorHandle.h`)
@@ -167,7 +167,7 @@ MetaSound graph to have multiple quality tiers selected per platform or device.
 Each page overrides a subset of graph parameters or nodes. Pages are authored in
 the editor and selected via `UMetaSoundSettings::GetQualityNames()`. In C++ the
 active quality page is chosen at `InitResources`/cook time via
-`UMetaSoundSource::QualitySetting` (`MetasoundSource.h`:177).
+`UMetaSoundSource::QualitySetting` (`MetasoundSource.h`:178).
 
 Official doc: <https://dev.epicgames.com/documentation/unreal-engine/metasound-pages-in-unreal-engine>
 
@@ -192,10 +192,10 @@ PrivateDependencyModuleNames.AddRange(new string[] {
 - The Builder API is Beta as of UE 5.8; API stability is not guaranteed between
   minor releases.
 - `OnGeneratorInstanceCreated` and `OnGeneratorInstanceDestroyed` are deprecated
-  in UE 5.6 (`MetasoundSource.h`:338–341). Use `OnGeneratorInstanceInfoCreated`
+  in UE 5.6 (`MetasoundSource.h`:339–342). Use `OnGeneratorInstanceInfoCreated`
   and `OnGeneratorInstanceInfoDestroyed` instead.
 - `UMetaSoundSource::EnableSubmixSendsOnPreview` is deprecated in UE 5.7
-  (`MetasoundSource.h`:317).
+  (`MetasoundSource.h`:318).
 - MetaSound Pages (`MetasoundPages` plugin) reached general availability in UE 5.4.
 - Output watching via `GetGeneratorForAudioComponent` was available from UE 5.0;
   the `UMetasoundGeneratorHandle` Blueprint wrapper was formalized in 5.4.

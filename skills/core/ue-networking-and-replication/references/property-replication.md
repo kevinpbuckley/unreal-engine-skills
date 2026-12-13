@@ -65,7 +65,7 @@ void AMyActor::GetLifetimeReplicatedProps(
 ```
 
 `DOREPLIFETIME(C, V)` expands to `DOREPLIFETIME_WITH_PARAMS(C, V, FDoRepLifetimeParams())`
-(`UnrealNetwork.h`:259). The default `FDoRepLifetimeParams` has `Condition = COND_None`,
+(`UnrealNetwork.h`:260). The default `FDoRepLifetimeParams` has `Condition = COND_None`,
 `RepNotifyCondition = REPNOTIFY_OnChanged`, `bIsPushBased = false`.
 
 ## DOREPLIFETIME macro family
@@ -81,7 +81,7 @@ void AMyActor::GetLifetimeReplicatedProps(
 
 `_FAST` variants build the `FRepPropertyDescriptor` at compile time using generated
 `ENetFields_Private` enum values, eliminating the runtime `FindFieldChecked` call
-(`UnrealNetwork.h`:231–248). Prefer `_FAST` in perf-sensitive classes.
+(`UnrealNetwork.h`:232–249). Prefer `_FAST` in perf-sensitive classes.
 
 ### Disabling an inherited replicated property
 
@@ -119,9 +119,9 @@ subobject created in a C++ constructor).
 
 ## Source references (UE 5.9)
 
-- `Runtime/Engine/Public/Net/UnrealNetwork.h` — `DOREPLIFETIME` :259, `DOREPLIFETIME_WITH_PARAMS`
-  :250, `DOREPLIFETIME_WITH_PARAMS_FAST` :231, `DOREPLIFETIME_CONDITION` :277,
-  `DOREPLIFETIME_CONDITION_NOTIFY` :286, `DISABLE_REPLICATED_PROPERTY` :407,
-  `RESET_REPLIFETIME_CONDITION` :455, `FDoRepLifetimeParams` :134.
-- `Runtime/CoreUObject/Public/UObject/CoreNet.h` — `FLifetimeProperty` :299,
-  `ELifetimeRepNotifyCondition` (via `CoreNetTypes.h`) :39.
+- `Runtime/Engine/Public/Net/UnrealNetwork.h` — `DOREPLIFETIME` :260, `DOREPLIFETIME_WITH_PARAMS`
+  :251, `DOREPLIFETIME_WITH_PARAMS_FAST` :232, `DOREPLIFETIME_CONDITION` :278,
+  `DOREPLIFETIME_CONDITION_NOTIFY` :287, `DISABLE_REPLICATED_PROPERTY` :408,
+  `RESET_REPLIFETIME_CONDITION` :456, `FDoRepLifetimeParams` :135.
+- `Runtime/CoreUObject/Public/UObject/CoreNet.h` — `FLifetimeProperty` :300,
+  `ELifetimeRepNotifyCondition` (via `CoreNetTypes.h`) :40.

@@ -34,14 +34,14 @@ UHT enforces prefixes for reflected types; mismatches are a compile error.
 
 | Prefix | Type | Engine example |
 |---|---|---|
-| `U` | UObject subclass (non-actor) | `UActorComponent` (`Components/ActorComponent.h`:160) |
-| `A` | AActor subclass | `AActor` (`GameFramework/Actor.h`:282) |
-| `F` | Plain struct or non-UObject class | `FAttachmentTransformRules` (`Engine/EngineTypes.h`:75) |
-| `E` | Enum / enum class | `EAttachmentRule` (`Engine/EngineTypes.h`:62) |
-| `I` | Abstract interface class | `IInterface_AssetUserData` (`Interfaces/Interface_AssetUserData.h`:22) |
+| `U` | UObject subclass (non-actor) | `UActorComponent` (`Components/ActorComponent.h`:161) |
+| `A` | AActor subclass | `AActor` (`GameFramework/Actor.h`:283) |
+| `F` | Plain struct or non-UObject class | `FAttachmentTransformRules` (`Engine/EngineTypes.h`:76) |
+| `E` | Enum / enum class | `EAttachmentRule` (`Engine/EngineTypes.h`:63) |
+| `I` | Abstract interface class | `IInterface_AssetUserData` (`Interfaces/Interface_AssetUserData.h`:23) |
 | `T` | Class template | `TArray` (`Containers/Array.h`:767) |
 | `S` | Slate widget | `SWidget`, `SCompoundWidget` |
-| `b` | Boolean variable | `bReplicates` (`GameFramework/Actor.h`:593) |
+| `b` | Boolean variable | `bReplicates` (`GameFramework/Actor.h`:594) |
 
 The word after the prefix is PascalCase. The class name without its prefix must match the
 filename: `AMyPawn` → `MyPawn.h`. Typedefs take the prefix appropriate to their underlying type.
@@ -237,11 +237,11 @@ float MaxHealth = 100.f;
 ## References and source material
 
 Engine source (UE 5.9, under `Engine/Source/`):
-- `Runtime/Engine/Classes/GameFramework/Actor.h`:281–282, 288, 306, 593, 891, 1019, 1024
+- `Runtime/Engine/Classes/GameFramework/Actor.h`:282–283, 288, 306, 593, 891, 1019, 1024
 - `Runtime/Engine/Classes/GameFramework/Character.h`:3, 5, 19, 337–338
-- `Runtime/Engine/Classes/Components/ActorComponent.h`:3, 23, 27–38, 159–162, 177, 340
-- `Runtime/Engine/Classes/Engine/EngineTypes.h`:62, 75
-- `Runtime/Engine/Classes/Interfaces/Interface_AssetUserData.h`:3, 16–22
+- `Runtime/Engine/Classes/Components/ActorComponent.h`:4, 23, 27–38, 159–162, 177, 340
+- `Runtime/Engine/Classes/Engine/EngineTypes.h`:63, 75
+- `Runtime/Engine/Classes/Interfaces/Interface_AssetUserData.h`:4, 16–22
 - `Runtime/CoreUObject/Public/UObject/Object.h`:99–102, 108, 131
 - `Runtime/Core/Public/Containers/Array.h`:738
 - `Runtime/Core/Public/Windows/WindowsPlatform.h`:209–210

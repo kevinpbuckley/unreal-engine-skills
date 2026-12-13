@@ -105,8 +105,8 @@ support it. Place it as the very first non-comment line:
 #include "MyType.generated.h"
 ```
 
-Engine examples: `GameFramework/Actor.h`:3, `GameFramework/Character.h`:3,
-`Components/ActorComponent.h`:3.
+Engine examples: `GameFramework/Actor.h`:4, `GameFramework/Character.h`:3,
+`Components/ActorComponent.h`:4.
 
 ## Include order and IWYU
 
@@ -197,12 +197,12 @@ class MYGAME_API AMyPawn : public APawn
 
 The macro expands to `__declspec(dllexport)` when building the module and
 `__declspec(dllimport)` when consuming it (Windows; other platforms use visibility attributes).
-This is defined per-platform in `Core/Public/Windows/WindowsPlatform.h`:209–210.
+This is defined per-platform in `Core/Public/Windows/WindowsPlatform.h`:214–215.
 
 Without the macro, the linker cannot find the symbol in other modules. Engine examples:
-- `ENGINE_API AActor()` at `GameFramework/Actor.h`:288 (constructor export)
-- `ENGINE_API virtual void GetLifetimeReplicatedProps(...)` at `GameFramework/Actor.h`:306
-- `COREUOBJECT_API UObject()` at `CoreUObject/Public/UObject/Object.h`:108
+- `ENGINE_API AActor()` at `GameFramework/Actor.h`:289 (constructor export)
+- `ENGINE_API virtual void GetLifetimeReplicatedProps(...)` at `GameFramework/Actor.h`:307
+- `COREUOBJECT_API UObject()` at `CoreUObject/Public/UObject/Object.h`:109
 
 Inline functions and template specializations do not need the export macro (they are
 header-only). Only apply the macro to non-inline methods or free functions that must cross
@@ -239,9 +239,9 @@ to eliminate ambiguity.
 ## Source material
 
 Engine source paths verified in UE 5.9:
-- `Runtime/Engine/Classes/GameFramework/Actor.h`:3, 32 — `#pragma once`, `generated.h` last.
+- `Runtime/Engine/Classes/GameFramework/Actor.h`:4, 32 — `#pragma once`, `generated.h` last.
 - `Runtime/Engine/Classes/GameFramework/Character.h`:3, 5, 19 — `CoreMinimal.h` first, `generated.h` last.
-- `Runtime/Engine/Classes/Components/ActorComponent.h`:3, 23, 27–38 — `#pragma once`, `generated.h` last, forward decls.
-- `Runtime/CoreUObject/Public/UObject/Object.h`:108, 131 — `COREUOBJECT_API` export macro.
-- `Runtime/Engine/Classes/GameFramework/Actor.h`:288, 306 — `ENGINE_API` on constructor and virtual.
-- `Runtime/Core/Public/Windows/WindowsPlatform.h`:209–210 — `DLLEXPORT`/`DLLIMPORT` definition.
+- `Runtime/Engine/Classes/Components/ActorComponent.h`:4, 23, 27–38 — `#pragma once`, `generated.h` last, forward decls.
+- `Runtime/CoreUObject/Public/UObject/Object.h`:109, 131 — `COREUOBJECT_API` export macro.
+- `Runtime/Engine/Classes/GameFramework/Actor.h`:289, 307 — `ENGINE_API` on constructor and virtual.
+- `Runtime/Core/Public/Windows/WindowsPlatform.h`:214–215 — `DLLEXPORT`/`DLLIMPORT` definition.

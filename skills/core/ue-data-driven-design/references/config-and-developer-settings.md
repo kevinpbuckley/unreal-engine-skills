@@ -94,7 +94,7 @@ tick or hot paths. `SaveConfig` writes the full set of `Config`-marked propertie
 
 ## UDeveloperSettings
 
-`UDeveloperSettings` (`DeveloperSettings.h`:23, module `DeveloperSettings`) wraps the config
+`UDeveloperSettings` (`DeveloperSettings.h`:24, module `DeveloperSettings`) wraps the config
 UPROPERTY mechanism with automatic Project Settings registration.
 
 ### Setup
@@ -141,10 +141,10 @@ Any `Config`-marked `UPROPERTY` with `EditAnywhere` becomes editable in the pane
 
 ### Key virtual overrides
 
-- `GetContainerName()`:31 — returns `"Project"` or `"Editor"` (default: `"Project"`). Use
+- `GetContainerName()`:32 — returns `"Project"` or `"Editor"` (default: `"Project"`). Use
   `"Editor"` for editor-only settings.
-- `GetCategoryName()`:33 — the sidebar group. Set via `CategoryName` field or override.
-- `GetSectionName()`:35 — the panel entry name. Set via `SectionName` field or override.
+- `GetCategoryName()`:34 — the sidebar group. Set via `CategoryName` field or override.
+- `GetSectionName()`:36 — the panel entry name. Set via `SectionName` field or override.
 
 ### Responding to changes
 
@@ -205,5 +205,5 @@ Without this, the linker cannot find `UDeveloperSettings` or `DEVELOPERSETTINGS_
   part of the `Engine` module, so UE4 projects did not need a separate module dependency.
 - `CategoryName = TEXT("Project")` (rather than `"Game"`) places the entry at the top of the
   Project Settings list alongside engine-level settings — preferred for prominent settings.
-- `SupportsAutoRegistration()`:44 can be overridden to return `false` for settings that need
+- `SupportsAutoRegistration()`:45 can be overridden to return `false` for settings that need
   custom registration (unusual; only needed for multi-instance or plugin-sandboxed settings).

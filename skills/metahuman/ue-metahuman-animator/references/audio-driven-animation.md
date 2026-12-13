@@ -12,30 +12,30 @@ of `USoundWave`s into AnimSequences, and the settings objects behind the Content
 
 ## How audio becomes animation
 
-`FSpeech2Face` (`Speech2Face.h`:20, editor-only) wraps two NNE models — an **audio encoder**
-and an **animation decoder** (`FAudioDrivenAnimationModels`, `AudioDrivenAnimationConfig.h`:13,
-both `FSoftObjectPath` to `UNNEModelData`). `Create()` / `Create(Models)` (`:49`, `:57`) load
+`FSpeech2Face` (`Speech2Face.h`:21, editor-only) wraps two NNE models — an **audio encoder**
+and an **animation decoder** (`FAudioDrivenAnimationModels`, `AudioDrivenAnimationConfig.h`:14,
+both `FSoftObjectPath` to `UNNEModelData`). `Create()` / `Create(Models)` (`:50`, `:58`) load
 the models through the `NNERuntimeORT` module and the `NNERuntimeORTCpu` runtime
-(`Speech2FaceInternal.cpp`:54-68) — CPU inference, no D3D12 requirement, so audio-only works
+(`Speech2FaceInternal.cpp`:55-69) — CPU inference, no D3D12 requirement, so audio-only works
 in a `-nullrhi` commandlet where footage processing cannot.
 
 `GenerateFaceAnimation(AudioParams, OutputFps, bGenerateBlinks, ShouldCancel, OutAnimation, OutHeadAnimation)`
-(`:81`) consumes `FAudioParams` (`:23`: `SpeechRecording` weak `USoundWave`,
+(`:82`) consumes `FAudioParams` (`:24`: `SpeechRecording` weak `USoundWave`,
 `AudioStartOffsetSec`, `bDownmixChannels`, `AudioChannelIndex`) and returns one
 `TMap<FString, float>` of face-board control values per frame plus a separate head-pose
 map. Raw output is produced at 50 fps and resampled nearest-neighbour to `OutputFps`
-(`:72`); the encoder itself runs at `AudioEncoderOutputFps = 100` (`:38`).
-`SetMood` / `SetMoodIntensity` (`:62`, `:67`) steer the decoder.
+(`:73`); the encoder itself runs at `AudioEncoderOutputFps = 100` (`:39`).
+`SetMood` / `SetMoodIntensity` (`:63`, `:68`) steer the decoder.
 
-Inside a Performance the pipeline node is `FSpeechToAnimNode` (`SpeechToAnimNode.h`:15):
+Inside a Performance the pipeline node is `FSpeechToAnimNode` (`SpeechToAnimNode.h`:16):
 `LoadModels()`, `SetMood`, `SetMoodIntensity`, `SetOutputControls`, public fields `Audio`,
 `bDownmixChannels`, `AudioChannelIndex`, `ProcessingStartFrameOffset`, `OffsetSec`,
-`FrameRate`, `bClampTongueInOut`, `bGenerateBlinks` (`:35-42`), and error codes
+`FrameRate`, `bClampTongueInOut`, `bGenerateBlinks` (`:36-43`), and error codes
 `InvalidAudio`, `InvalidChannelIndex`, `FailedToSolveSpeechToAnimation`, `FailedToInitialize`
-(`:44-53`). The same node, in `EAudioProcessingMode::TongueTracking`, supplies the tongue
+(`:45-54`). The same node, in `EAudioProcessingMode::TongueTracking`, supplies the tongue
 solve for footage routes (`bSkipTongueSolve`).
 
-Helpers in `UE::MetaHuman` (`Speech2Face.h`:96-107): `ReplaceHeadGuiControlsWithRaw`,
+Helpers in `UE::MetaHuman` (`Speech2Face.h`:97-108): `ReplaceHeadGuiControlsWithRaw`,
 `GetMouthOnlyRawControls`, `GetHeadPoseTransformFromRawControls` — the last turns the head
 control values into the `FFrameAnimationData::Pose` transform.
 
@@ -44,7 +44,7 @@ control values into the `FFrameAnimationData::Pose` transform.
 ## Moods and output controls
 
 `EAudioDrivenAnimationMood` lives in the shared Audio Driven Animation plugin
-(`Engine/Plugins/Animation/AudioDrivenAnimation/StreamingADA/Source/SpeechAnimationSolver/Public/SpeechAnimationSolverTypes.h`:13):
+(`Engine/Plugins/Animation/AudioDrivenAnimation/StreamingADA/Source/SpeechAnimationSolver/Public/SpeechAnimationSolverTypes.h`:14):
 
 | Enumerator | Value | Display name |
 |---|---|---|
@@ -65,14 +65,14 @@ Python/Blueprint expose the **enumerator** names (`unreal.AudioDrivenAnimationMo
 not the display names; the shipped `process_audio_performance.py` maps its CLI strings to
 `.HAPPY`/`.SAD`, which do not exist on this enum — verify with `dir(unreal.AudioDrivenAnimationMood)`.
 
-`FAudioDrivenAnimationSolveOverrides` (`AudioDrivenAnimationConfig.h`:36): `Mood`
-(default `AutoDetect`, `:41`) and `MoodIntensity` 0..1 (default 1, `:44`; no effect with
+`FAudioDrivenAnimationSolveOverrides` (`AudioDrivenAnimationConfig.h`:37): `Mood`
+(default `AutoDetect`, `:42`) and `MoodIntensity` 0..1 (default 1, `:45`; no effect with
 `Neutral`).
 
-`EAudioDrivenAnimationOutputControls` (`:29`): `FullFace` (default) or `MouthOnly`. Mouth-only
+`EAudioDrivenAnimationOutputControls` (`:30`): `FullFace` (default) or `MouthOnly`. Mouth-only
 restricts the written controls to the lip/jaw set (`GetMouthOnlyRawControls`) so you can
 layer it under hand-keyed brows/eyes; `FFrameAnimationData::AudioProcessingMode` records
-which was used (`FrameAnimationData.h`:24).
+which was used (`FrameAnimationData.h`:25).
 
 ---
 
@@ -82,25 +82,25 @@ Properties active when `InputType == EDataInputType::Audio` (`MetaHumanPerforman
 
 | Property | Line | Notes |
 |---|---|---|
-| `Audio` | 189 | `USoundWave`; set through `SetAudio` (`:507`) |
-| `bRealtimeAudio` | 368 | Use the realtime solver (`FRealtimeSpeechToAnimNode`, streaming ADA) instead of offline Speech2Face |
-| `bDownmixChannels` | 372 | Offline only; mix all channels before solving |
-| `AudioChannelIndex` | 376 | 0..64; used when not downmixing |
-| `bGenerateBlinks` | 380 | Offline only |
-| `AudioDrivenAnimationOutputControls` ("Process Mask") | 383 | Offline only |
-| `AudioDrivenAnimationModels` ("Models", advanced) | 387 | Override encoder/decoder `UNNEModelData` |
-| `AudioDrivenAnimationSolveOverrides` ("Solve Overrides") | 432 | Offline mood + intensity |
-| `RealtimeAudioMood`, `RealtimeAudioMoodIntensity`, `RealtimeAudioLookahead` | 437, 441, 445 | Realtime only; lookahead 80-240 ms trades quality for latency |
-| `HeadMovementMode` | 247 | `ControlRig` or `TransformTrack` to keep the solver's head motion, `Disabled` to drop it |
-| `VisualizationObject` | 234 | Preview mesh or MetaHuman BP; purely visual for audio |
+| `Audio` | 190 | `USoundWave`; set through `SetAudio` (`:507`) |
+| `bRealtimeAudio` | 369 | Use the realtime solver (`FRealtimeSpeechToAnimNode`, streaming ADA) instead of offline Speech2Face |
+| `bDownmixChannels` | 373 | Offline only; mix all channels before solving |
+| `AudioChannelIndex` | 377 | 0..64; used when not downmixing |
+| `bGenerateBlinks` | 381 | Offline only |
+| `AudioDrivenAnimationOutputControls` ("Process Mask") | 384 | Offline only |
+| `AudioDrivenAnimationModels` ("Models", advanced) | 388 | Override encoder/decoder `UNNEModelData` |
+| `AudioDrivenAnimationSolveOverrides` ("Solve Overrides") | 433 | Offline mood + intensity |
+| `RealtimeAudioMood`, `RealtimeAudioMoodIntensity`, `RealtimeAudioLookahead` | 437, 441, 446 | Realtime only; lookahead 80-240 ms trades quality for latency |
+| `HeadMovementMode` | 248 | `ControlRig` or `TransformTrack` to keep the solver's head motion, `Disabled` to drop it |
+| `VisualizationObject` | 235 | Preview mesh or MetaHuman BP; purely visual for audio |
 
-Frame rate: with no footage `GetFrameRate()` returns 30 fps (`MetaHumanPerformance.cpp`:1039),
+Frame rate: with no footage `GetFrameRate()` returns 30 fps (`MetaHumanPerformance.cpp`:1040),
 so an audio performance yields 30 animation frames per second and the AnimSequence is
 exported at that rate. The processing range spans the wave's duration; `SetProcessingRange`
 trims it.
 
 `CanProcess()` for audio only requires `GetAudioForProcessing() != nullptr`
-(`MetaHumanPerformance.cpp`:2549-2554) plus a non-empty range; no Identity, footage, RHI or
+(`MetaHumanPerformance.cpp`:2552-2557) plus a non-empty range; no Identity, footage, RHI or
 authoring-content check. Processing of audio starts the pipeline stage immediately even in
 non-blocking mode (`:1276-1279`); use `SetBlockingProcessing(true)` in scripts.
 
@@ -134,11 +134,11 @@ initialisation as above compiles; use member assignment if you prefer explicitne
 
 `MetaHumanBatchOperation.h` is the engine behind the Content Browser actions on
 `USoundWave` assets. `UMetaHumanBatchOperation::RunProcess(FMetaHumanBatchOperationContext&)`
-(`:83`) is a plain C++ method (not a `UFUNCTION`), editor-only.
+(`:84`) is a plain C++ method (not a `UFUNCTION`), editor-only.
 
-`FMetaHumanBatchOperationContext` (`:31`):
+`FMetaHumanBatchOperationContext` (`:32`):
 - `AssetsToProcess` — `TArray<TWeakObjectPtr<UObject>>` of `USoundWave`s.
-- `BatchStepsFlags` — `EBatchOperationStepsFlags` (`:19`): `SoundWaveToPerformance`,
+- `BatchStepsFlags` — `EBatchOperationStepsFlags` (`:20`): `SoundWaveToPerformance`,
   `ProcessPerformance`, `ExportAnimSequence`, `ExportLevelSequence` (bit flags; `ENUM_CLASS_FLAGS`).
   Omit `SoundWaveToPerformance` to use a transient performance and export only.
 - `PerformanceNameRule`, `ExportedAssetNameRule` — `EditorAnimUtils::FNameDuplicationRule`
@@ -177,18 +177,18 @@ cancel deletes everything it created (`CleanupIfCancelled`). Module: `MetaHumanB
 These `BlueprintType` UObjects are what the batch UI edits and are convenient containers for
 your own tooling:
 
-- `FMetaHumanSpeechProcessingSettings` (`:13`): `bGenerateBlinks`, `bMixAudioChannels`,
+- `FMetaHumanSpeechProcessingSettings` (`:14`): `bGenerateBlinks`, `bMixAudioChannels`,
   `AudioChannelIndex`, `OutputControls` ("Process Mask"), `SolveOverrides`, `bEnableHeadMovement`.
-- `FExportAnimSequenceSettings` (`:43`): `bOverwriteAssets`, `TargetSkeletonOrSkeletalMesh`,
+- `FExportAnimSequenceSettings` (`:44`): `bOverwriteAssets`, `TargetSkeletonOrSkeletalMesh`,
   `CurveInterpolation`, `bRemoveRedundantKeys`.
-- `FExportLevelSequenceSettings` (`:66`): `bOverwriteAssets`, `CurveInterpolation`,
+- `FExportLevelSequenceSettings` (`:67`): `bOverwriteAssets`, `CurveInterpolation`,
   `bRemoveRedundantKeys`, `TargetMetaHumanClass`, `bExportAudioTrack`, `bExportCamera`.
-- `UMetaHumanSpeechToPerformance` (`:101`): `VisualizationMesh` + `ProcessingSettings` +
+- `UMetaHumanSpeechToPerformance` (`:102`): `VisualizationMesh` + `ProcessingSettings` +
   `bOverwriteAssets` — the "Create Performance from Sound Wave" action.
-- `UMetaHumanExportAnimSequenceSettings` (`:120`), `UMetaHumanExportLevelSequenceSettings` (`:147`).
-- `UMetaHumanSpeechToAnimSequenceProcessingSettings` (`:132`): `ProcessingSettings` +
+- `UMetaHumanExportAnimSequenceSettings` (`:121`), `UMetaHumanExportLevelSequenceSettings` (`:148`).
+- `UMetaHumanSpeechToAnimSequenceProcessingSettings` (`:133`): `ProcessingSettings` +
   `ExportSettings` — the "Speech to Anim Sequence" action.
-- `UMetaHumanSpeechToLevelSequenceSettings` (`:158`): `ProcessingSettings` + level-sequence
+- `UMetaHumanSpeechToLevelSequenceSettings` (`:159`): `ProcessingSettings` + level-sequence
   `ExportSettings` — the "Speech to Level Sequence" action.
 
 ### Python batch
@@ -227,21 +227,21 @@ at a time. Save with `unreal.EditorAssetLibrary.save_loaded_asset(anim)` if you 
 ## Source references (UE 5.9)
 
 All paths under `Engine/Plugins/MetaHuman/MetaHumanAnimator/Source/`:
-- `MetaHumanSpeech2Face/Public/Speech2Face.h`:20 — `FSpeech2Face`; `FAudioParams` (23); `AudioEncoderOutputFps` (38); `Create` (49, 57); `SetMood` (62); `SetMoodIntensity` (67); `GenerateFaceAnimation` (81); `UE::MetaHuman` helpers (96-107).
-- `MetaHumanSpeech2Face/Public/AudioDrivenAnimationConfig.h`:13 — `FAudioDrivenAnimationModels`; `EAudioDrivenAnimationOutputControls` (29); `FAudioDrivenAnimationSolveOverrides` (36).
-- `MetaHumanSpeech2Face/Private/Speech2FaceInternal.cpp`:54 — `NNERuntimeORT` module load; `NNERuntimeORTCpu` runtime (60).
-- `MetaHumanPipeline/Public/Nodes/SpeechToAnimNode.h`:15 — `FSpeechToAnimNode`; fields (35-42); `ErrorCode` (44).
-- `MetaHumanBatchProcessor/Public/MetaHumanBatchOperation.h`:19 — `EBatchOperationStepsFlags`; `FMetaHumanBatchOperationContext` (31); `UMetaHumanBatchOperation` (76); `RunProcess` (83).
-- `MetaHumanBatchProcessor/Public/MetaHumanSpeechProcessingSettings.h`:13 — `FMetaHumanSpeechProcessingSettings`; `FExportAnimSequenceSettings` (43); `FExportLevelSequenceSettings` (66); `UMetaHumanSpeechToPerformance` (101); `UMetaHumanExportAnimSequenceSettings` (120); `UMetaHumanSpeechToAnimSequenceProcessingSettings` (132); `UMetaHumanExportLevelSequenceSettings` (147); `UMetaHumanSpeechToLevelSequenceSettings` (158).
-- `MetaHumanPerformance/Public/MetaHumanPerformance.h`:190 — `Audio`; audio parameters (368-387, 432, 444-452); `SetAudio` (525).
-- `MetaHumanPerformance/Private/MetaHumanPerformance.cpp`:1039 — 30 fps default; audio `CanProcess` branch (2549-2554); immediate stage start (1346-1349).
+- `MetaHumanSpeech2Face/Public/Speech2Face.h`:21 — `FSpeech2Face`; `FAudioParams` (23); `AudioEncoderOutputFps` (38); `Create` (49, 57); `SetMood` (62); `SetMoodIntensity` (67); `GenerateFaceAnimation` (81); `UE::MetaHuman` helpers (96-107).
+- `MetaHumanSpeech2Face/Public/AudioDrivenAnimationConfig.h`:14 — `FAudioDrivenAnimationModels`; `EAudioDrivenAnimationOutputControls` (29); `FAudioDrivenAnimationSolveOverrides` (36).
+- `MetaHumanSpeech2Face/Private/Speech2FaceInternal.cpp`:55 — `NNERuntimeORT` module load; `NNERuntimeORTCpu` runtime (60).
+- `MetaHumanPipeline/Public/Nodes/SpeechToAnimNode.h`:16 — `FSpeechToAnimNode`; fields (35-42); `ErrorCode` (44).
+- `MetaHumanBatchProcessor/Public/MetaHumanBatchOperation.h`:20 — `EBatchOperationStepsFlags`; `FMetaHumanBatchOperationContext` (31); `UMetaHumanBatchOperation` (76); `RunProcess` (83).
+- `MetaHumanBatchProcessor/Public/MetaHumanSpeechProcessingSettings.h`:14 — `FMetaHumanSpeechProcessingSettings`; `FExportAnimSequenceSettings` (43); `FExportLevelSequenceSettings` (66); `UMetaHumanSpeechToPerformance` (101); `UMetaHumanExportAnimSequenceSettings` (120); `UMetaHumanSpeechToAnimSequenceProcessingSettings` (132); `UMetaHumanExportLevelSequenceSettings` (147); `UMetaHumanSpeechToLevelSequenceSettings` (158).
+- `MetaHumanPerformance/Public/MetaHumanPerformance.h`:191 — `Audio`; audio parameters (368-387, 432, 444-452); `SetAudio` (525).
+- `MetaHumanPerformance/Private/MetaHumanPerformance.cpp`:1040 — 30 fps default; audio `CanProcess` branch (2549-2554); immediate stage start (1346-1349).
 
 All paths under `Engine/Plugins/MetaHuman/MetaHumanCoreTechLib/Source/`:
-- `MetaHumanCoreTech/Public/AudioDrivenAnimationMood.h`:18 — `SAudioDrivenAnimationMood` (mood picker widget; includes the enum header).
-- `MetaHumanCoreTech/Public/FrameAnimationData.h`:24 — `EAudioProcessingMode`; `FFrameAnimationData` (44).
+- `MetaHumanCoreTech/Public/AudioDrivenAnimationMood.h`:19 — `SAudioDrivenAnimationMood` (mood picker widget; includes the enum header).
+- `MetaHumanCoreTech/Public/FrameAnimationData.h`:25 — `EAudioProcessingMode`; `FFrameAnimationData` (44).
 - `MetaHumanPipelineCore/Public/Nodes/RealtimeSpeechToAnimNode.h` — `FRealtimeSpeechToAnimNode` (realtime solver).
 
 Other engine source (UE 5.9):
-- `Engine/Plugins/Animation/AudioDrivenAnimation/StreamingADA/Source/SpeechAnimationSolver/Public/SpeechAnimationSolverTypes.h`:13 — `EAudioDrivenAnimationMood`.
+- `Engine/Plugins/Animation/AudioDrivenAnimation/StreamingADA/Source/SpeechAnimationSolver/Public/SpeechAnimationSolverTypes.h`:14 — `EAudioDrivenAnimationMood`.
 
 Shipped Python: `Engine/Plugins/MetaHuman/MetaHumanAnimator/Content/Python/process_audio_performance.py`.

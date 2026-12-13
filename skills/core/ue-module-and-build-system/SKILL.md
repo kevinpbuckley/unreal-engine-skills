@@ -151,9 +151,9 @@ IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, MyGame, "MyGame");
 ```
 
 - `FDefaultModuleImpl` — empty `IModuleInterface`; does nothing at startup/shutdown.
-  (`ModuleManager.h`:898)
+  (`ModuleManager.h`:899)
 - `FDefaultGameModuleImpl : FDefaultModuleImpl` — overrides `IsGameModule()` to return `true`.
-  (`ModuleManager.h`:906)
+  (`ModuleManager.h`:907)
 - For startup/shutdown hooks, subclass `IModuleInterface` and override `StartupModule()` /
   `ShutdownModule()`. Use `StartupModule` to load dependent modules with
   `FModuleManager::Get().LoadModuleChecked(TEXT("MyDep"))`.
@@ -196,7 +196,7 @@ See [references/module-cpp-and-phases.md](references/module-cpp-and-phases.md) f
 ]
 ```
 
-**Type** (`ModuleHostType` enum, `ModuleDescriptor.cs`:16):
+**Type** (`ModuleHostType` enum, `ModuleDescriptor.cs`:17):
 
 | Type | Loaded in |
 |---|---|
@@ -209,7 +209,7 @@ See [references/module-cpp-and-phases.md](references/module-cpp-and-phases.md) f
 | `UncookedOnly` | uncooked builds only |
 | `Program` | standalone programs |
 
-**LoadingPhase** (`ModuleLoadingPhase` enum, `ModuleDescriptor.cs`:102):
+**LoadingPhase** (`ModuleLoadingPhase` enum, `ModuleDescriptor.cs`:103):
 
 | Phase | When |
 |---|---|
@@ -275,11 +275,11 @@ Rules:
 
 ## Version notes
 
-- `BuildSettingsVersion.Latest` is `V8` in UE 5.9 (`TargetRules.cs`:189; `V7` was latest in 5.8).
+- `BuildSettingsVersion.Latest` is `V8` in UE 5.9 (`TargetRules.cs`:190; `V7` was latest in 5.8).
   `V8` changes one default: folders named `Tests` at the root of a module or target are no longer
-  compiled (`IncludeTestsFolder = false`, `TargetRules.cs`:184); set `bForceIncludeTestsFolder` on
+  compiled (`IncludeTestsFolder = false`, `TargetRules.cs`:185); set `bForceIncludeTestsFolder` on
   the module, or keep `V7`, if a module's tests live there.
-- `EngineIncludeOrderVersion.Latest` (= `Unreal5_9`) in UE 5.9 (`TargetRules.cs`:260; `Unreal5_8` in 5.8).
+- `EngineIncludeOrderVersion.Latest` (= `Unreal5_9`) in UE 5.9 (`TargetRules.cs`:261; `Unreal5_8` in 5.8).
 - The `bRequiresImplementModule` property (default `true`) in `ModuleRules.cs` enforces the
   `IMPLEMENT_MODULE` macro presence at link time.
 
@@ -295,19 +295,19 @@ Rules:
 Engine source (UE 5.9, under `C:\Program Files\Epic Games\UE_5.9\Engine\Source\`):
 
 **C++ module system (Runtime/Core/Public/Modules/):**
-- `ModuleInterface.h` — `IModuleInterface`: `StartupModule()`:49, `ShutdownModule()`:79,
-  `SupportsDynamicReloading()`:88, `IsGameModule()`:108.
-- `ModuleManager.h` — `FModuleManager`:164, `FDefaultModuleImpl`:898,
-  `FDefaultGameModuleImpl`:906, `IMPLEMENT_MODULE` macro:960,
+- `ModuleInterface.h` — `IModuleInterface`: `StartupModule()`:50, `ShutdownModule()`:79,
+  `SupportsDynamicReloading()`:89, `IsGameModule()`:109.
+- `ModuleManager.h` — `FModuleManager`:165, `FDefaultModuleImpl`:899,
+  `FDefaultGameModuleImpl`:907, `IMPLEMENT_MODULE` macro:960,
   `IMPLEMENT_PRIMARY_GAME_MODULE` macro:1114/1144.
-- `Boilerplate/ModuleBoilerplate.h` — `PER_MODULE_BOILERPLATE`:115 (new/delete overrides,
+- `Boilerplate/ModuleBoilerplate.h` — `PER_MODULE_BOILERPLATE`:116 (new/delete overrides,
   memory wrapper definitions placed in every module).
 
 **UBT C# configuration (Programs/UnrealBuildTool/Configuration/Rules/):**
 - `ModuleRules.cs` — `ModuleRules` class:122, `PCHUsageMode` enum:212,
-  `PublicDependencyModuleNames`:1286, `PrivateDependencyModuleNames`:1297.
+  `PublicDependencyModuleNames`:1293, `PrivateDependencyModuleNames`:1304.
 - `TargetRules.cs` — `TargetType` enum:21, `TargetLinkType` enum:53,
-  `DefaultBuildSettings`:771, `ExtraModuleNames`:2944.
+  `DefaultBuildSettings`:772, `ExtraModuleNames`:2947.
 
 **UBT C# descriptors (Programs/UnrealBuildTool/Configuration/Descriptors/):**
 - `ModuleDescriptor.cs` — `ModuleHostType` enum:16, `ModuleLoadingPhase` enum:102,

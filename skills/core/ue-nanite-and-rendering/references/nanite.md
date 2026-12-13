@@ -15,12 +15,12 @@ At build time, Nanite analyzes each mesh and produces a hierarchical cluster tre
 2. **Hierarchy nodes** (`FPackedHierarchyNode`) — form a BVH over clusters. The GPU
    traverses this hierarchy per frame to select visible clusters at the right LOD.
 3. **Pages** — clusters are packed into streaming pages. Root pages reside in memory at
-   all times (`FResources::RootData`, `NaniteResources.h`:458); the remainder are streamed
-   on demand from the `StreamablePages` bulk store (`:459`).
+   all times (`FResources::RootData`, `NaniteResources.h`:459); the remainder are streamed
+   on demand from the `StreamablePages` bulk store (`:460`).
 4. **Imposter** — a billboard fallback used for very distant instances when even the
    coarsest cluster is too expensive.
 
-`Nanite::FResources` (`NaniteResources.h`:455) is the runtime handle:
+`Nanite::FResources` (`NaniteResources.h`:456) is the runtime handle:
 
 | Field | Meaning |
 |---|---|
@@ -99,7 +99,7 @@ Fallback quality is controlled by `FallbackPercentTriangles` (triangle budget) a
 `FallbackRelativeError` toward 0 (less simplification). For runtime memory savings,
 increase it (more aggressive simplification).
 
-`UStaticMesh::HasNaniteFallbackMesh(EShaderPlatform)` (`StaticMesh.h`:2234) returns
+`UStaticMesh::HasNaniteFallbackMesh(EShaderPlatform)` (`StaticMesh.h`:2235) returns
 `true` if a fallback was built for the given platform.
 
 ## Nanite visualization modes
@@ -126,10 +126,10 @@ On `UStaticMeshComponent` (`StaticMeshComponent.h`):
 
 | Field | Line | Effect |
 |---|---|---|
-| `bDisallowNanite` | :169 | Force fallback for this instance |
-| `bForceNaniteForMasked` | :165 | Allow Nanite even for masked materials when project setting disables it |
-| `WorldPositionOffsetDisableDistance` | :161 | Stop WPO evaluation beyond screen distance (0 = always on) |
-| `bEvaluateWorldPositionOffset` | :179 | Per-instance WPO toggle |
+| `bDisallowNanite` | :170 | Force fallback for this instance |
+| `bForceNaniteForMasked` | :166 | Allow Nanite even for masked materials when project setting disables it |
+| `WorldPositionOffsetDisableDistance` | :162 | Stop WPO evaluation beyond screen distance (0 = always on) |
+| `bEvaluateWorldPositionOffset` | :180 | Per-instance WPO toggle |
 
 ## Common diagnostics
 

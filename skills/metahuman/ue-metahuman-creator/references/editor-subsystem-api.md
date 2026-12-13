@@ -229,7 +229,7 @@ Only one request of each kind per character: `FMetaHumanCharacterEditorCloudRequ
 5. `HasHighResolutionTextures` — "The Character is missing textures, use Download Texture
    Sources to create them before assembling" (assembly needs the animated maps).
 
-`FMetaHumanCharacterEditorBuildParameters` (`Subsystem/MetaHumanCharacterBuild.h`:25):
+`FMetaHumanCharacterEditorBuildParameters` (`Subsystem/MetaHumanCharacterBuild.h`:26):
 `PipelineType` (default `Cinematic`), `PipelineQuality` (default `Cinematic`; only
 Optimized/UEFN read it), `AnimationSystemName`, `AbsoluteBuildPath`, `NameOverride`,
 `CommonFolderPath`, `bEnableWardrobeItemValidation`, `PipelineOverride`
@@ -256,33 +256,33 @@ and `Optional/Body` folders).
 ## Source references (UE 5.9)
 
 Under `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacterEditor/`:
-- `Public/MetaHumanCharacterEditorSubsystem.h`:38 — `EImportErrorCode`.
-- `Public/MetaHumanCharacterEditorSubsystem.h`:56 — `FRemoveRigCommandChange`; 111 — `FAutoRigCommandChange`.
-- `Public/MetaHumanCharacterEditorSubsystem.h`:131 — `EMetaHumanRigType`.
-- `Public/MetaHumanCharacterEditorSubsystem.h`:138 — `FMetaHumanCharacterTextureRequestParams`; 152 — `FMetaHumanCharacterAutoRiggingRequestParams`; 170 — `FMetaHumanCharacterFitToVerticesParams`.
-- `Public/MetaHumanCharacterEditorSubsystem.h`:207 — `FMetaHumanCharacterEditorData`; 373 — `FMetaHumanCharacterPreviewAssets`.
-- `Public/MetaHumanCharacterEditorSubsystem.h`:397 — `FImportFromIdentityParams`; 415 — `FImportFromDNAParams`; 433 — `FImportBodyFromDNAParams`; 447 — `FImportFromTemplateParams`.
-- `Public/MetaHumanCharacterEditorSubsystem.h`:496 — `UMetaHumanCharacterEditorSubsystem`; 521 — `Get()`.
-- `Public/MetaHumanCharacterEditorSubsystem.h`:534 — `TryAddObjectToEdit`; 538 — `IsObjectAddedForEditing`; 546 — `RemoveObjectToEdit`; 564 — `GetPreviewCollection`; 573 — `OnEditPreviewCollection`; 577 — `RunCharacterEditorPipelineForPreview`.
-- `Public/MetaHumanCharacterEditorSubsystem.h`:690 — `SpawnMetaHumanActor`; 782 — `CanBuildMetaHuman`; 793 — `BuildMetaHuman`; 824 — `CreateCombinedFaceAndBodyMesh`; 834 — `IsTextureSynthesisEnabled`.
-- `Public/MetaHumanCharacterEditorSubsystem.h`:887 — `CommitHeadModelSettings`; 907 — `CommitSkinSettings`; 922 — `RequestTextureSources`; 1068 — `CommitEyesSettings`; 1094 — `CommitMakeupSettings`.
-- `Public/MetaHumanCharacterEditorSubsystem.h`:1149 — `CommitFaceState` (BP); 1282 — `GetFaceLandmarks`; 1302 — `TranslateFaceLandmarks`; 1313 — `GetFaceModelCoefficients`; 1324 — `SetFaceModelCoefficients`.
-- `Public/MetaHumanCharacterEditorSubsystem.h`:1361 — `RequestAutoRigging`; 1370 — `RemoveFaceRig`; 1396 — `IsAutoRiggingFace`; 1401 — `GetRiggingState`.
-- `Public/MetaHumanCharacterEditorSubsystem.h`:1420 — `FitStateToTargetVertices`; 1442 — `ImportFromIdentity`; 1460 — `ImportFromFaceDna`; 1479 — `ImportFromTemplate`.
-- `Public/MetaHumanCharacterEditorSubsystem.h`:1579 — `CommitBodyState` (BP); 1690 — `GetMeshForBodyConformingFromTemplate`; 1708 — `GetMeshForBodyConformingFromDNA`; 1728 — `GetJointsForBodyConformingFromTemplate`; 1746 — `GetJointsForBodyConformingFromDNA`.
-- `Public/MetaHumanCharacterEditorSubsystem.h`:1762 — `FitFaceStateFromBodyWithEyesTeethTemplate`; 1789 — `FitFaceStateFromBodyWithEyesTeethDNA`; 1802 — `GetMeshDataForConforming`; 1816 — `ConformToTargetMeshes`; 1838 — `CommitPosedStateAsAPose`; 1844 — `AlignToTargetMeshes`.
-- `Public/MetaHumanCharacterEditorSubsystem.h`:1898 — `ConformBodyToTarget`; 1902 — `SetBodyJoints`; 1906 — `SetBodyMesh`; 1913 — `ImportBodyWholeRig`; 1932 — `GetBodyConstraints`; 1943 — `SetBodyConstraints`; 1953 — `SetMetaHumanBodyType`; 1958 — `IsFixedBodyType`.
-- `Public/Subsystem/MetaHumanCharacterBuild.h`:25 — `FMetaHumanCharacterEditorBuildParameters`; 87 — `IMetaHumanCharacterBuildExtender`; 150 — `FMetaHumanCharacterEditorBuild`.
-- `Public/Subsystem/MetaHumanCharacterService.h`:20 — `FMetaHumanCharacterEditorCloudRequests`.
-- `Public/MetaHumanCharacterEditorActor.h`:22 — `AMetaHumanCharacterEditorActor`.
-- `Private/MetaHumanCharacterEditorSubsystem.cpp`:2407 — `CanBuildMetaHuman` checks; 3715 — `OnAutoRigFaceRequestFailed`; 4386 — `OnHighResolutionTexturesRequestFailed`.
+- `Public/MetaHumanCharacterEditorSubsystem.h`:39 — `EImportErrorCode`.
+- `Public/MetaHumanCharacterEditorSubsystem.h`:57 — `FRemoveRigCommandChange`; 112 — `FAutoRigCommandChange`.
+- `Public/MetaHumanCharacterEditorSubsystem.h`:132 — `EMetaHumanRigType`.
+- `Public/MetaHumanCharacterEditorSubsystem.h`:139 — `FMetaHumanCharacterTextureRequestParams`; 153 — `FMetaHumanCharacterAutoRiggingRequestParams`; 171 — `FMetaHumanCharacterFitToVerticesParams`.
+- `Public/MetaHumanCharacterEditorSubsystem.h`:208 — `FMetaHumanCharacterEditorData`; 374 — `FMetaHumanCharacterPreviewAssets`.
+- `Public/MetaHumanCharacterEditorSubsystem.h`:398 — `FImportFromIdentityParams`; 416 — `FImportFromDNAParams`; 434 — `FImportBodyFromDNAParams`; 448 — `FImportFromTemplateParams`.
+- `Public/MetaHumanCharacterEditorSubsystem.h`:497 — `UMetaHumanCharacterEditorSubsystem`; 522 — `Get()`.
+- `Public/MetaHumanCharacterEditorSubsystem.h`:535 — `TryAddObjectToEdit`; 539 — `IsObjectAddedForEditing`; 547 — `RemoveObjectToEdit`; 565 — `GetPreviewCollection`; 574 — `OnEditPreviewCollection`; 578 — `RunCharacterEditorPipelineForPreview`.
+- `Public/MetaHumanCharacterEditorSubsystem.h`:691 — `SpawnMetaHumanActor`; 783 — `CanBuildMetaHuman`; 794 — `BuildMetaHuman`; 825 — `CreateCombinedFaceAndBodyMesh`; 835 — `IsTextureSynthesisEnabled`.
+- `Public/MetaHumanCharacterEditorSubsystem.h`:888 — `CommitHeadModelSettings`; 908 — `CommitSkinSettings`; 923 — `RequestTextureSources`; 1069 — `CommitEyesSettings`; 1095 — `CommitMakeupSettings`.
+- `Public/MetaHumanCharacterEditorSubsystem.h`:1150 — `CommitFaceState` (BP); 1283 — `GetFaceLandmarks`; 1303 — `TranslateFaceLandmarks`; 1314 — `GetFaceModelCoefficients`; 1325 — `SetFaceModelCoefficients`.
+- `Public/MetaHumanCharacterEditorSubsystem.h`:1362 — `RequestAutoRigging`; 1371 — `RemoveFaceRig`; 1397 — `IsAutoRiggingFace`; 1402 — `GetRiggingState`.
+- `Public/MetaHumanCharacterEditorSubsystem.h`:1421 — `FitStateToTargetVertices`; 1443 — `ImportFromIdentity`; 1461 — `ImportFromFaceDna`; 1480 — `ImportFromTemplate`.
+- `Public/MetaHumanCharacterEditorSubsystem.h`:1580 — `CommitBodyState` (BP); 1691 — `GetMeshForBodyConformingFromTemplate`; 1709 — `GetMeshForBodyConformingFromDNA`; 1729 — `GetJointsForBodyConformingFromTemplate`; 1747 — `GetJointsForBodyConformingFromDNA`.
+- `Public/MetaHumanCharacterEditorSubsystem.h`:1763 — `FitFaceStateFromBodyWithEyesTeethTemplate`; 1790 — `FitFaceStateFromBodyWithEyesTeethDNA`; 1803 — `GetMeshDataForConforming`; 1817 — `ConformToTargetMeshes`; 1839 — `CommitPosedStateAsAPose`; 1845 — `AlignToTargetMeshes`.
+- `Public/MetaHumanCharacterEditorSubsystem.h`:1899 — `ConformBodyToTarget`; 1903 — `SetBodyJoints`; 1907 — `SetBodyMesh`; 1914 — `ImportBodyWholeRig`; 1933 — `GetBodyConstraints`; 1944 — `SetBodyConstraints`; 1954 — `SetMetaHumanBodyType`; 1959 — `IsFixedBodyType`.
+- `Public/Subsystem/MetaHumanCharacterBuild.h`:26 — `FMetaHumanCharacterEditorBuildParameters`; 88 — `IMetaHumanCharacterBuildExtender`; 151 — `FMetaHumanCharacterEditorBuild`.
+- `Public/Subsystem/MetaHumanCharacterService.h`:21 — `FMetaHumanCharacterEditorCloudRequests`.
+- `Public/MetaHumanCharacterEditorActor.h`:23 — `AMetaHumanCharacterEditorActor`.
+- `Private/MetaHumanCharacterEditorSubsystem.cpp`:2413 — `CanBuildMetaHuman` checks; 3721 — `OnAutoRigFaceRequestFailed`; 4399 — `OnHighResolutionTexturesRequestFailed`.
 
 Under `Engine/Plugins/MetaHuman/MetaHumanSDK/Source/MetaHumanSDKEditor/Public/`:
-- `Cloud/MetaHumanServiceRequest.h`:20 — `EMetaHumanServiceRequestResult`; 63 — `ServiceAuthentication` namespace; 99 — `FMetaHumanServiceRequestBase`.
-- `Cloud/MetaHumanARServiceRequest.h`:10 — `UE::MetaHuman::ERigType`; 86 — `FAutoRigServiceRequest`.
-- `Cloud/MetaHumanTextureSynthesisServiceRequest.h`:92 — `FFaceTextureSynthesisServiceRequest`; 116 — `FBodyTextureSynthesisServiceRequest`.
+- `Cloud/MetaHumanServiceRequest.h`:21 — `EMetaHumanServiceRequestResult`; 64 — `ServiceAuthentication` namespace; 100 — `FMetaHumanServiceRequestBase`.
+- `Cloud/MetaHumanARServiceRequest.h`:11 — `UE::MetaHuman::ERigType`; 87 — `FAutoRigServiceRequest`.
+- `Cloud/MetaHumanTextureSynthesisServiceRequest.h`:93 — `FFaceTextureSynthesisServiceRequest`; 117 — `FBodyTextureSynthesisServiceRequest`.
 - `UI/SMetaHumanAuthenticationMenuButton.h` — editor login button.
 
 Under `Engine/Plugins/MetaHuman/MetaHumanCoreTechLib/Source/MetaHumanCoreTechLib/Public/`:
-- `MetaHumanCharacterIdentity.h`:28 — `EHeadFitToTargetMeshes`; 41 — `EAlignmentOptions`; 52 — `FFitToTargetOptions`.
-- `MetaHumanCharacterBodyIdentity.h`:89 — `FMetaHumanCharacterBodyConstraint`.
+- `MetaHumanCharacterIdentity.h`:29 — `EHeadFitToTargetMeshes`; 42 — `EAlignmentOptions`; 53 — `FFitToTargetOptions`.
+- `MetaHumanCharacterBodyIdentity.h`:90 — `FMetaHumanCharacterBodyConstraint`.

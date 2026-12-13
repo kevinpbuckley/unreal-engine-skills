@@ -166,7 +166,7 @@ Config/
 ```
 
 Each file under `Config/Tags/` is auto-discovered when `ImportTagsFromConfig` is enabled
-(`UGameplayTagsSettings`, `GameplayTagsSettings.h`:109). Teams work in separate files,
+(`UGameplayTagsSettings`, `GameplayTagsSettings.h`:110). Teams work in separate files,
 reducing merge conflicts.
 
 **Restricted tags** — mark a tag subtree as restricted in Project Settings so only listed
@@ -185,5 +185,5 @@ automatically fixed up:
 ```
 
 `FGameplayTagRedirectors` in the tag manager applies redirects at load time; the
-`WarnOnInvalidTags` setting (`GameplayTagsSettings.h`:113) logs warnings when a
+`WarnOnInvalidTags` setting (`GameplayTagsSettings.h`:114) logs warnings when a
 non-redirected unknown tag is encountered during deserialization.

@@ -59,10 +59,10 @@ Shadow bias controls self-shadow artefacts (surface acne). All fields are
 
 | Property | Line | Setter | Purpose |
 |---|---|---|---|
-| `ShadowBias` | 113 | `SetShadowBias(float)` | Constant offset pushing receiver away from the shadow map |
-| `ShadowSlopeBias` | 123 | `SetShadowSlopeBias(float)` | Bias proportional to surface slope; reduces grazing-angle artefacts |
-| `ShadowResolutionScale` | 104 | — | Multiplies the auto-chosen shadow map resolution |
-| `ShadowSharpen` | 127 | — | Additional sharpening of the filter (0–1) |
+| `ShadowBias` | 114 | `SetShadowBias(float)` | Constant offset pushing receiver away from the shadow map |
+| `ShadowSlopeBias` | 124 | `SetShadowSlopeBias(float)` | Bias proportional to surface slope; reduces grazing-angle artefacts |
+| `ShadowResolutionScale` | 105 | — | Multiplies the auto-chosen shadow map resolution |
+| `ShadowSharpen` | 128 | — | Additional sharpening of the filter (0–1) |
 
 Typical starting point: `ShadowBias = 0.5`, `ShadowSlopeBias = 0.5`. Increase if
 objects appear to "float" (bias too high causes this) or decrease if you see acne
@@ -86,17 +86,17 @@ a supplement, not a replacement for standard shadow maps.
 
 ## Post Process Volume — exposure
 
-`APostProcessVolume` (`Engine/PostProcessVolume.h:22`) blends `FPostProcessSettings`
-(`Engine/Scene.h:715`). Relevant exposure fields:
+`APostProcessVolume` (`Engine/PostProcessVolume.h:23`) blends `FPostProcessSettings`
+(`Engine/Scene.h:716`). Relevant exposure fields:
 
 | Field | Line | Notes |
 |---|---|---|
-| `AutoExposureMethod` | 1495 | `AEM_Histogram` (default), `AEM_Basic`, `AEM_Manual` |
-| `AutoExposureBias` | 1937 | EV100 offset applied on top of the metering result |
-| `AutoExposureMinBrightness` | 1998 | Clamp floor for histogram (cd/m² or EV100) |
-| `AutoExposureMaxBrightness` | 2006 | Clamp ceiling for histogram |
-| `AutoExposureLowPercent` | 1980 | % of pixels excluded from the dark side of the histogram |
-| `AutoExposureHighPercent` | 1990 | % of pixels excluded from the bright side |
+| `AutoExposureMethod` | 1496 | `AEM_Histogram` (default), `AEM_Basic`, `AEM_Manual` |
+| `AutoExposureBias` | 1938 | EV100 offset applied on top of the metering result |
+| `AutoExposureMinBrightness` | 1999 | Clamp floor for histogram (cd/m² or EV100) |
+| `AutoExposureMaxBrightness` | 2007 | Clamp ceiling for histogram |
+| `AutoExposureLowPercent` | 1981 | % of pixels excluded from the dark side of the histogram |
+| `AutoExposureHighPercent` | 1991 | % of pixels excluded from the bright side |
 
 ### Manual exposure
 

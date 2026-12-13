@@ -57,25 +57,25 @@ UObject
 Store and pass materials as `UMaterialInterface*` so any concrete type fits.
 
 Source locations (UE 5.8 `Engine/Source/Runtime/Engine/Public/Materials/`):
-- `MaterialInterface.h` — `UMaterialInterface`:374 (common interface, `GetMaterial`,
+- `MaterialInterface.h` — `UMaterialInterface`:375 (common interface, `GetMaterial`,
   `GetRenderProxy`, property getters).
-- `Material.h` — `UMaterial`:449 (`MaterialDomain`:483, `BlendMode`:487,
-  `ShadingModel`:512, `bUsedWithSkeletalMesh`:704, `GetDefaultMaterial`:1477).
-- `MaterialInstance.h` — `UMaterialInstance`:674 (shared parameter storage and
+- `Material.h` — `UMaterial`:450 (`MaterialDomain`:484, `BlendMode`:488,
+  `ShadingModel`:513, `bUsedWithSkeletalMesh`:705, `GetDefaultMaterial`:1478).
+- `MaterialInstance.h` — `UMaterialInstance`:675 (shared parameter storage and
   hierarchy traversal).
-- `MaterialInstanceConstant.h` — `UMaterialInstanceConstant`:20 (editor-only setters;
+- `MaterialInstanceConstant.h` — `UMaterialInstanceConstant`:21 (editor-only setters;
   read-only at runtime).
-- `MaterialInstanceDynamic.h` — `UMaterialInstanceDynamic`:14, `Create`:176,
-  `SetScalarParameterValue`:24, `SetVectorParameterValue`:109,
-  `SetTextureParameterValue`:65.
-- `MaterialParameterCollection.h` — `UMaterialParameterCollection`:78.
+- `MaterialInstanceDynamic.h` — `UMaterialInstanceDynamic`:15, `Create`:177,
+  `SetScalarParameterValue`:25, `SetVectorParameterValue`:110,
+  `SetTextureParameterValue`:66.
+- `MaterialParameterCollection.h` — `UMaterialParameterCollection`:79.
 
 See [references/material-instances-and-parameters.md](references/material-instances-and-parameters.md)
 for a full parameter-type breakdown and a worked C++ example.
 
 ## Key material settings (UMaterial properties)
 
-### Material domain (`EMaterialDomain`, `MaterialDomain.h`:12)
+### Material domain (`EMaterialDomain`, `MaterialDomain.h`:13)
 
 | Enum value | Use |
 |---|---|
@@ -86,7 +86,7 @@ for a full parameter-type breakdown and a worked C++ example.
 | `MD_UI` | UMG/Slate widgets |
 | `MD_Volume` | volumetric materials (Heterogeneous Volumes) |
 
-### Blend mode (`EBlendMode`, `Engine/Classes/Engine/EngineTypes.h`:245)
+### Blend mode (`EBlendMode`, `Engine/Classes/Engine/EngineTypes.h`:246)
 
 | Enum value | Cost | Notes |
 |---|---|---|
@@ -99,7 +99,7 @@ for a full parameter-type breakdown and a worked C++ example.
 Prefer `BLEND_Masked` over `BLEND_Translucent` for foliage and fences. Use
 translucency only where physically required.
 
-### Shading model (`EMaterialShadingModel`, `EngineTypes.h`:707)
+### Shading model (`EMaterialShadingModel`, `EngineTypes.h`:708)
 
 `MSM_DefaultLit`, `MSM_Unlit`, `MSM_Subsurface`, `MSM_SubsurfaceProfile`,
 `MSM_ClearCoat`, `MSM_TwoSidedFoliage`, `MSM_Hair`, `MSM_Cloth`, `MSM_Eye`,
@@ -127,7 +127,7 @@ attributes, static switches, and custom HLSL nodes.
 ## Runtime parameters (MID) in C++
 
 ```cpp
-// PrimitiveComponent.h:1633 — creates a MID from SourceMaterial and assigns it
+// PrimitiveComponent.h:1634 — creates a MID from SourceMaterial and assigns it
 // to slot ElementIndex; returns the new MID.
 UMaterialInstanceDynamic* MID =
     MeshComp->CreateDynamicMaterialInstance(0, BaseMaterial);
@@ -245,21 +245,21 @@ for a Substrate overview.
 ## References & source material
 
 Engine source (UE 5.9, `Engine/Source/Runtime/Engine/`):
-- `Public/Materials/MaterialInterface.h` — `UMaterialInterface`:374.
-- `Public/Materials/Material.h` — `UMaterial`:449; `MaterialDomain`:483;
-  `BlendMode`:487; `ShadingModel`:512; usage flags from :704.
-- `Public/Materials/MaterialInstance.h` — `UMaterialInstance`:674.
-- `Public/Materials/MaterialInstanceConstant.h` — `UMaterialInstanceConstant`:20.
-- `Public/Materials/MaterialInstanceDynamic.h` — `UMaterialInstanceDynamic`:14;
-  `Create`:176; `SetScalarParameterValue`:24; `SetVectorParameterValue`:109;
-  `SetTextureParameterValue`:65.
-- `Public/Materials/MaterialParameterCollection.h` — `UMaterialParameterCollection`:78.
-- `Public/MaterialDomain.h` — `EMaterialDomain`:12 (all domain enum values).
-- `Classes/Engine/EngineTypes.h` — `EBlendMode`:245; `EMaterialShadingModel`:707.
-- `Classes/Kismet/KismetMaterialLibrary.h` — `UKismetMaterialLibrary`:22;
-  `SetScalarParameterValue`:30; `SetVectorParameterValue`:34.
-- `Classes/Components/PrimitiveComponent.h` — `SetMaterial`:1604;
-  `CreateDynamicMaterialInstance`:1633.
+- `Public/Materials/MaterialInterface.h` — `UMaterialInterface`:375.
+- `Public/Materials/Material.h` — `UMaterial`:450; `MaterialDomain`:484;
+  `BlendMode`:488; `ShadingModel`:513; usage flags from :704.
+- `Public/Materials/MaterialInstance.h` — `UMaterialInstance`:675.
+- `Public/Materials/MaterialInstanceConstant.h` — `UMaterialInstanceConstant`:21.
+- `Public/Materials/MaterialInstanceDynamic.h` — `UMaterialInstanceDynamic`:15;
+  `Create`:177; `SetScalarParameterValue`:25; `SetVectorParameterValue`:110;
+  `SetTextureParameterValue`:66.
+- `Public/Materials/MaterialParameterCollection.h` — `UMaterialParameterCollection`:79.
+- `Public/MaterialDomain.h` — `EMaterialDomain`:13 (all domain enum values).
+- `Classes/Engine/EngineTypes.h` — `EBlendMode`:246; `EMaterialShadingModel`:708.
+- `Classes/Kismet/KismetMaterialLibrary.h` — `UKismetMaterialLibrary`:23;
+  `SetScalarParameterValue`:31; `SetVectorParameterValue`:35.
+- `Classes/Components/PrimitiveComponent.h` — `SetMaterial`:1605;
+  `CreateDynamicMaterialInstance`:1634.
 
 Official docs (UE 5.8):
 - Materials overview —

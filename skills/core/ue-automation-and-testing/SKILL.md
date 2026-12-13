@@ -278,14 +278,14 @@ indicates test failures when `-unattended` is set.
 ## References & source material
 
 Engine source (UE 5.9):
-- `Runtime/Core/Public/Misc/AutomationTest.h` — `EAutomationTestFlags`:89,
-  `FAutomationTestBase`:1733, `RunTest`:2792, `TestEqual`:2124, `TestFalse`:2506,
-  `TestNull`:2669, `TestTrue`:2742, `FAutomationSpecBase`:3123, `Describe`:3615,
-  `BeforeEach`:3835, `It`:3660, `IAutomationLatentCommand`:591,
-  `DEFINE_LATENT_AUTOMATION_COMMAND`:4270, `ADD_LATENT_AUTOMATION_COMMAND`:4561,
-  `IMPLEMENT_SIMPLE_AUTOMATION_TEST`:4773, `DEFINE_SPEC`:4815, `BEGIN_DEFINE_SPEC`:4822.
-- `Developer/FunctionalTesting/Classes/FunctionalTest.h` — `AFunctionalTest`:249,
-  `FinishTest`:678, `PrepareTest`:777, `IsReady_Implementation`:814, `AddError`:659.
+- `Runtime/Core/Public/Misc/AutomationTest.h` — `EAutomationTestFlags`:90,
+  `FAutomationTestBase`:1734, `RunTest`:2796, `TestEqual`:2125, `TestFalse`:2507,
+  `TestNull`:2673, `TestTrue`:2746, `FAutomationSpecBase`:3127, `Describe`:3619,
+  `BeforeEach`:3839, `It`:3660, `IAutomationLatentCommand`:592,
+  `DEFINE_LATENT_AUTOMATION_COMMAND`:4274, `ADD_LATENT_AUTOMATION_COMMAND`:4565,
+  `IMPLEMENT_SIMPLE_AUTOMATION_TEST`:4777, `DEFINE_SPEC`:4819, `BEGIN_DEFINE_SPEC`:4826.
+- `Developer/FunctionalTesting/Classes/FunctionalTest.h` — `AFunctionalTest`:250,
+  `FinishTest`:679, `PrepareTest`:778, `IsReady_Implementation`:815, `AddError`:660.
 - `Developer/LowLevelTestsRunner/Public/TestHarness.h` — Catch2 bridge/harness header.
 - `Developer/CQTest/` — `CQTest` module (`TEST`, `TEST_CLASS`, `ASSERT_THAT` macros).
 

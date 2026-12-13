@@ -158,7 +158,7 @@ For a dynamic (runtime-determined) scope name use `TRACE_CPUPROFILER_EVENT_SCOPE
 TRACE_CPUPROFILER_EVENT_SCOPE_TEXT(*DynamicName);
 ```
 
-Scope variants (all in `CpuProfilerTrace.h:453`):
+Scope variants (all in `CpuProfilerTrace.h:454`):
 - `TRACE_CPUPROFILER_EVENT_SCOPE(Name)` — literal token, lowest overhead.
 - `TRACE_CPUPROFILER_EVENT_SCOPE_STR(NameStr)` — const string pointer.
 - `TRACE_CPUPROFILER_EVENT_SCOPE_TEXT(Name)` — dynamic `TCHAR*`/`FName`.
@@ -256,25 +256,25 @@ overdraw, post-process stack, screen percentage, too many dynamic lights.
 ## Version notes
 
 - `Stats2.h` is deprecated in 5.6 and redirects to `Stats.h`; include `Stats/Stats.h`.
-- `CPUPROFILERTRACE_ENABLED` evaluates to 0 in Shipping builds (5.8: `CpuProfilerTrace.h:21`).
+- `CPUPROFILERTRACE_ENABLED` evaluates to 0 in Shipping builds (5.8: `CpuProfilerTrace.h:22`).
 - Memory Insights Android callstack support was added in 5.4; available in 5.8.
 - Timing Insights gained a **Verse Sampling** track in 5.7.
 
 ## References & source material
 
 Engine source (UE 5.9, under `Engine/Source/Runtime/Core/Public/`):
-- `Stats/Stats.h` — `DECLARE_STATS_GROUP`:209, `DECLARE_CYCLE_STAT`:130,
-  `SCOPE_CYCLE_COUNTER`:229, `QUICK_SCOPE_CYCLE_COUNTER`:226,
-  `DECLARE_SCOPE_CYCLE_COUNTER`:221, `CONDITIONAL_SCOPE_CYCLE_COUNTER`:235.
+- `Stats/Stats.h` — `DECLARE_STATS_GROUP`:210, `DECLARE_CYCLE_STAT`:131,
+  `SCOPE_CYCLE_COUNTER`:230, `QUICK_SCOPE_CYCLE_COUNTER`:227,
+  `DECLARE_SCOPE_CYCLE_COUNTER`:222, `CONDITIONAL_SCOPE_CYCLE_COUNTER`:236.
 - `Stats/Stats2.h` — deprecated header; redirects to `Stats/Stats.h` since 5.6.
-- `ProfilingDebugging/CpuProfilerTrace.h` — `TRACE_CPUPROFILER_EVENT_SCOPE`:453,
-  `TRACE_CPUPROFILER_EVENT_SCOPE_STR`:408, `TRACE_CPUPROFILER_EVENT_SCOPE_TEXT`:489,
-  `CPUPROFILERTRACE_ENABLED`:21, `FCpuProfilerTrace::FEventScope`:185.
-- `ProfilingDebugging/CsvProfiler.h` — `CSV_SCOPED_TIMING_STAT`:120,
-  `CSV_DEFINE_CATEGORY`:50, `CSV_CUSTOM_STAT`:155.
-- `ProfilingDebugging/ScopedTimers.h` — `FDurationTimer`:31, `FScopedDurationTimer`:65,
-  `FScopedDurationTimeLogger`:193.
-- `HAL/LowLevelMemTracker.h` — `ENABLE_LOW_LEVEL_MEM_TRACKER`:19, LLM tag scopes.
+- `ProfilingDebugging/CpuProfilerTrace.h` — `TRACE_CPUPROFILER_EVENT_SCOPE`:454,
+  `TRACE_CPUPROFILER_EVENT_SCOPE_STR`:409, `TRACE_CPUPROFILER_EVENT_SCOPE_TEXT`:490,
+  `CPUPROFILERTRACE_ENABLED`:22, `FCpuProfilerTrace::FEventScope`:186.
+- `ProfilingDebugging/CsvProfiler.h` — `CSV_SCOPED_TIMING_STAT`:121,
+  `CSV_DEFINE_CATEGORY`:51, `CSV_CUSTOM_STAT`:156.
+- `ProfilingDebugging/ScopedTimers.h` — `FDurationTimer`:32, `FScopedDurationTimer`:66,
+  `FScopedDurationTimeLogger`:194.
+- `HAL/LowLevelMemTracker.h` — `ENABLE_LOW_LEVEL_MEM_TRACKER`:20, LLM tag scopes.
 
 Official docs (UE 5.8, fetched and confirmed live):
 - Unreal Insights — <https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine>

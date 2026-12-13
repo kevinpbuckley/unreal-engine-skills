@@ -6,7 +6,7 @@
 
 ## Ability Task fundamentals
 
-`UAbilityTask` (`Abilities/Tasks/AbilityTask.h:90`) extends `UGameplayTask` with ability-specific
+`UAbilityTask` (`Abilities/Tasks/AbilityTask.h:91`) extends `UGameplayTask` with ability-specific
 wiring. Tasks are the primary mechanism for async work inside an ability: waiting for animation,
 input, a delay, an attribute threshold, or a target selection.
 
@@ -25,7 +25,7 @@ DelayTask->OnFinish.AddDynamic(this, &UGA_Example::OnDelayFinished);
 DelayTask->ReadyForActivation();
 ```
 
-`NewAbilityTask<T>` (`AbilityTask.h:140`) is the internal factory used by built-in tasks:
+`NewAbilityTask<T>` (`AbilityTask.h:141`) is the internal factory used by built-in tasks:
 ```cpp
 template <class T>
 static T* NewAbilityTask(UGameplayAbility* ThisAbility, FName InstanceName = FName());
@@ -36,7 +36,7 @@ subclasses.
 ## Task lifecycle
 
 Tasks hold `TObjectPtr<UGameplayAbility> Ability` and `TWeakObjectPtr<UAbilitySystemComponent>
-AbilitySystemComponent` (`AbilityTask.h:114,117`). When the ability ends, the ASC automatically
+AbilitySystemComponent` (`AbilityTask.h:115,117`). When the ability ends, the ASC automatically
 calls `EndTask` on all active tasks belonging to it, which calls `OnDestroy(true)`.
 
 **Custom task checklist:**
@@ -138,8 +138,8 @@ one, nothing breaks. Their tag must start with `GameplayCue.`
 
 | Class | Use for |
 |---|---|
-| `UGameplayCueNotify_Static` (`GameplayCueNotify_Static.h:19`) | Stateless, one-shot cues: hit sparks, damage numbers. Override `OnExecute`, `OnActive`, `OnRemove`. No actor spawned. |
-| `AGameplayCueNotify_Actor` (`GameplayCueNotify_Actor.h:20`) | Spawns a reusable actor in the world; handles `OnActive`, `WhileActive`, `OnRemove`. Good for looping effects (burning aura). |
+| `UGameplayCueNotify_Static` (`GameplayCueNotify_Static.h:20`) | Stateless, one-shot cues: hit sparks, damage numbers. Override `OnExecute`, `OnActive`, `OnRemove`. No actor spawned. |
+| `AGameplayCueNotify_Actor` (`GameplayCueNotify_Actor.h:21`) | Spawns a reusable actor in the world; handles `OnActive`, `WhileActive`, `OnRemove`. Good for looping effects (burning aura). |
 | `UGameplayCueNotify_Burst` | Simplified static one-shot (inherits `UGameplayCueNotify_Static`). |
 | `UGameplayCueNotify_Looping` | Simplified actor-based looping cue. |
 
@@ -157,7 +157,7 @@ ASC->AddGameplayCue(FGameplayTag::RequestGameplayTag("GameplayCue.Burning"), Ctx
 ASC->RemoveGameplayCue(FGameplayTag::RequestGameplayTag("GameplayCue.Burning"));
 ```
 
-`ExecuteGameplayCue`:887, `AddGameplayCue`:891, `RemoveGameplayCue`:898 in `AbilitySystemComponent.h`.
+`ExecuteGameplayCue`:888, `AddGameplayCue`:892, `RemoveGameplayCue`:899 in `AbilitySystemComponent.h`.
 
 Cues can also be embedded directly in a `UGameplayEffect` as `GameplayCues` entries; they
 automatically fire `OnActive`/`OnRemove` when the GE is applied/removed.

@@ -84,7 +84,7 @@ share one ASC (e.g. equipment routing to the character's ASC).
 ## Attributes
 
 Attributes are `FGameplayAttributeData` properties in a `UAttributeSet` subclass. Use the
-`ATTRIBUTE_ACCESSORS` macro pattern (documented in `AttributeSet.h:419`) to generate the four
+`ATTRIBUTE_ACCESSORS` macro pattern (documented in `AttributeSet.h:420`) to generate the four
 helpers: a static `FGameplayAttribute` getter, a float current-value getter, a setter that routes
 through the ASC, and a base-value initter.
 
@@ -314,25 +314,25 @@ Cue handlers are `UGameplayCueNotify_Static` (one-shot, `OnExecute`) or
 ## References & source material
 
 Engine source (UE 5.9, `Engine/Plugins/Runtime/GameplayAbilities/Source/GameplayAbilities/Public/`):
-- `AbilitySystemComponent.h` — `UAbilitySystemComponent`: `GiveAbility`:949,
-  `TryActivateAbility`:1040, `TryActivateAbilityByClass`:1032, `InitAbilityActorInfo`:1523,
-  `MakeOutgoingSpec`:372, `MakeEffectContext`:376, `ApplyGameplayEffectSpecToTarget`:339,
-  `SetReplicationMode`:268, `ExecuteGameplayCue`:887, `AddGameplayCue`:891, `RemoveGameplayCue`:898,
+- `AbilitySystemComponent.h` — `UAbilitySystemComponent`: `GiveAbility`:950,
+  `TryActivateAbility`:1041, `TryActivateAbilityByClass`:1033, `InitAbilityActorInfo`:1524,
+  `MakeOutgoingSpec`:373, `MakeEffectContext`:377, `ApplyGameplayEffectSpecToTarget`:340,
+  `SetReplicationMode`:269, `ExecuteGameplayCue`:888, `AddGameplayCue`:892, `RemoveGameplayCue`:899,
   `EGameplayEffectReplicationMode` enum:81.
-- `AttributeSet.h` — `UAttributeSet`:185, `FGameplayAttributeData`:21,
-  `PreAttributeChange`:220, `PostGameplayEffectExecute`:206, `ATTRIBUTE_ACCESSORS` pattern:419,
-  `GAMEPLAYATTRIBUTE_PROPERTY_GETTER`:428, `GAMEPLAYATTRIBUTE_VALUE_GETTER`:435.
-- `Abilities/GameplayAbility.h` — `UGameplayAbility`:91, `ActivateAbility`:574,
-  `CommitAbility`:336, `EndAbility`:604, `CanActivateAbility`:263, `CancelAbility`:299,
-  `EGameplayAbilityInstancingPolicy`:38, `EGameplayAbilityNetExecutionPolicy`:60
+- `AttributeSet.h` — `UAttributeSet`:186, `FGameplayAttributeData`:22,
+  `PreAttributeChange`:221, `PostGameplayEffectExecute`:207, `ATTRIBUTE_ACCESSORS` pattern:419,
+  `GAMEPLAYATTRIBUTE_PROPERTY_GETTER`:429, `GAMEPLAYATTRIBUTE_VALUE_GETTER`:436.
+- `Abilities/GameplayAbility.h` — `UGameplayAbility`:92, `ActivateAbility`:575,
+  `CommitAbility`:337, `EndAbility`:605, `CanActivateAbility`:264, `CancelAbility`:300,
+  `EGameplayAbilityInstancingPolicy`:39, `EGameplayAbilityNetExecutionPolicy`:61
   (in `Abilities/GameplayAbilityTypes.h`).
-- `GameplayAbilitySpec.h` — `FGameplayAbilitySpec`:168 (class, level, InputID, handle).
-- `GameplayEffect.h` — `UGameplayEffect`, `EGameplayEffectDurationType`:686
-  (Instant/Infinite/HasDuration), `EGameplayEffectVersion`:95 (Modular53).
-- `AbilitySystemInterface.h` — `IAbilitySystemInterface::GetAbilitySystemComponent()`:30.
-- `AbilitySystemGlobals.h` — `UAbilitySystemGlobals::InitGlobalData()`:69.
-- `Abilities/Tasks/AbilityTask.h` — `UAbilityTask`:90, `NewAbilityTask<T>`:140.
-- `GameplayCueNotify_Static.h` — `UGameplayCueNotify_Static`:19.
+- `GameplayAbilitySpec.h` — `FGameplayAbilitySpec`:169 (class, level, InputID, handle).
+- `GameplayEffect.h` — `UGameplayEffect`, `EGameplayEffectDurationType`:687
+  (Instant/Infinite/HasDuration), `EGameplayEffectVersion`:96 (Modular53).
+- `AbilitySystemInterface.h` — `IAbilitySystemInterface::GetAbilitySystemComponent()`:31.
+- `AbilitySystemGlobals.h` — `UAbilitySystemGlobals::InitGlobalData()`:70.
+- `Abilities/Tasks/AbilityTask.h` — `UAbilityTask`:91, `NewAbilityTask<T>`:141.
+- `GameplayCueNotify_Static.h` — `UGameplayCueNotify_Static`:20.
 - `GameplayCueNotify_Actor.h` — `AGameplayCueNotify_Actor` (actor-spawning cue notify):20.
 
 Related skills: `ue-gameplay-tags` (GAS is tag-driven throughout), `ue-networking-and-replication`,

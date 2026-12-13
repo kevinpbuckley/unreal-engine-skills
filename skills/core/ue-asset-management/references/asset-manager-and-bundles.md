@@ -26,14 +26,14 @@ FPrimaryAssetId = FPrimaryAssetType (FName) + FName (asset name)
 ```
 
 Declared in `CoreUObject/Public/UObject/PrimaryAssetId.h`:
-- `FPrimaryAssetType` — `PrimaryAssetId.h`:27. A thin `FName` wrapper identifying the
+- `FPrimaryAssetType` — `PrimaryAssetId.h`:28. A thin `FName` wrapper identifying the
   type group (e.g. `WeaponData`).
-- `FPrimaryAssetId` — `PrimaryAssetId.h`:133. Combines type + name, e.g.
+- `FPrimaryAssetId` — `PrimaryAssetId.h`:134. Combines type + name, e.g.
   `FPrimaryAssetId(TEXT("WeaponData"), TEXT("Rifle_01"))`.
 
 ## UPrimaryDataAsset — the minimal primary class
 
-`UPrimaryDataAsset` (`DataAsset.h`:47) extends `UDataAsset` with a built-in
+`UPrimaryDataAsset` (`DataAsset.h`:48) extends `UDataAsset` with a built-in
 `GetPrimaryAssetId()` that returns `ClassName:AssetName` automatically. It also maintains
 `FAssetBundleData` at save time by scanning `UPROPERTY` members with the `AssetBundles` meta tag.
 
@@ -60,7 +60,7 @@ public:
 };
 ```
 
-`UPrimaryDataAsset::GetPrimaryAssetId()` (`DataAsset.h`:53) returns the ID automatically. The
+`UPrimaryDataAsset::GetPrimaryAssetId()` (`DataAsset.h`:54) returns the ID automatically. The
 `AssetBundles` meta tells the engine which `TSoftObjectPtr` members to include in each named
 bundle without loading the assets.
 
@@ -81,7 +81,7 @@ Alternatively, override `StartInitialLoading()` in a custom `UAssetManager` subc
 void UMyAssetManager::StartInitialLoading()
 {
     Super::StartInitialLoading();
-    ScanPathsForPrimaryAssets(         // AssetManager.h:153
+    ScanPathsForPrimaryAssets(         // AssetManager.h:154
         TEXT("WeaponData"),
         {TEXT("/Game/Data/Weapons")},
         UWeaponData::StaticClass(),
@@ -101,11 +101,11 @@ All load functions return `TSharedPtr<FStreamableHandle>`. Store it to keep asse
 let it go or call `ReleaseHandle()` to allow unloading.
 
 ```cpp
-UAssetManager& AM = UAssetManager::Get();   // AssetManager.h:97
+UAssetManager& AM = UAssetManager::Get();   // AssetManager.h:98
 
 // Load one primary asset with specified bundles:
 TSharedPtr<FStreamableHandle> H =
-    AM.LoadPrimaryAsset(                     // AssetManager.h:334
+    AM.LoadPrimaryAsset(                     // AssetManager.h:335
         FPrimaryAssetId(TEXT("WeaponData"), TEXT("Rifle_01")),
         {TEXT("UI")},
         FStreamableDelegate::CreateUObject(this, &AMyHUD::OnWeaponLoaded));
@@ -115,7 +115,7 @@ AM.LoadPrimaryAssetsWithType(TEXT("WeaponData"), {TEXT("UI")},
     FStreamableDelegate::CreateUObject(this, &AMyHUD::OnAllWeaponsLoaded));
 
 // Unload (releases manager's reference; GC may reclaim assets):
-AM.UnloadPrimaryAsset(WeaponId);            // AssetManager.h:371
+AM.UnloadPrimaryAsset(WeaponId);            // AssetManager.h:372
 
 // Query whether a primary asset is in memory:
 if (UWeaponData* WD = AM.GetPrimaryAssetObject<UWeaponData>(WeaponId))
@@ -129,7 +129,7 @@ if (UWeaponData* WD = AM.GetPrimaryAssetObject<UWeaponData>(WeaponId))
 Switch which bundle of an already-registered primary is loaded without a full unload/reload:
 ```cpp
 // Switch from "UI" to "Game" bundle (adds "Game", removes "UI"):
-AM.ChangeBundleStateForPrimaryAssets(       // AssetManager.h:391
+AM.ChangeBundleStateForPrimaryAssets(       // AssetManager.h:392
     {WeaponId},
     {TEXT("Game")},   // add
     {TEXT("UI")},     // remove
@@ -147,7 +147,7 @@ For assets that have no on-disk representation (e.g. downloaded from a server):
 FAssetBundleData BundleData;
 BundleData.AddBundleAssets(TEXT("Menu"), {FSoftObjectPath(TEXT("/Game/UI/T_Dynamic.T_Dynamic"))});
 
-AM.AddDynamicAsset(                         // AssetManager.h:203
+AM.AddDynamicAsset(                         // AssetManager.h:204
     FPrimaryAssetId(TEXT("DynamicContent"), TEXT("Server_Zone_01")),
     FSoftObjectPath(),
     BundleData);
@@ -160,11 +160,11 @@ primary-asset dependencies.
 
 ```cpp
 TArray<FPrimaryAssetId> Ids;
-AM.GetPrimaryAssetIdList(TEXT("WeaponData"), Ids);   // AssetManager.h:282
+AM.GetPrimaryAssetIdList(TEXT("WeaponData"), Ids);   // AssetManager.h:283
 
 // Get FAssetData (no load):
 FAssetData Data;
-AM.GetPrimaryAssetData(Ids[0], Data);                // AssetManager.h:236
+AM.GetPrimaryAssetData(Ids[0], Data);                // AssetManager.h:237
 ```
 
 ## Module dependencies

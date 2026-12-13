@@ -74,9 +74,9 @@ There are three distinct **creation paths** that converge before `BeginPlay`: lo
 including deferred spawn and the GC sequence, is in
 [references/actor-lifecycle.md](references/actor-lifecycle.md).
 
-Verified in 5.8 (`GameFramework/Actor.h`): `BeginPlay()`:2125, `EndPlay()`:2132,
-`PostInitProperties()`:2343, `Tick(float)`:3060, `PreInitializeComponents()`:3124,
-`PostInitializeComponents()`:3127, `OnConstruction()`:3445, `Destroyed()`:3569.
+Verified in 5.8 (`GameFramework/Actor.h`): `BeginPlay()`:2126, `EndPlay()`:2133,
+`PostInitProperties()`:2344, `Tick(float)`:3061, `PreInitializeComponents()`:3125,
+`PostInitializeComponents()`:3128, `OnConstruction()`:3446, `Destroyed()`:3570.
 
 **Constructor vs BeginPlay:** the constructor runs on the CDO and in the editor, with no world.
 Never do gameplay logic (spawning, world queries, timers, delegate binding) there — use `BeginPlay`.
@@ -250,19 +250,19 @@ GetComponents<USceneComponent>(All);                                     // all 
 ## References & source material
 
 Engine source (UE 5.9, under `Engine/Source/Runtime/`):
-- `Engine/Classes/GameFramework/Actor.h` — `AActor` lifecycle, `RootComponent`:1024,
-  `PrimaryActorTick`:318, `SetRootComponent`:2493, `AttachToActor`:2029, `FinishSpawning`:3117,
-  `GetComponentByClass`:3796.
-- `Engine/Classes/Components/ActorComponent.h` — `UActorComponent`, `RegisterComponent`:1325,
-  `OnRegister`:833, `InitializeComponent`:922, `BeginPlay`:939, `TickComponent`:979,
-  `PrimaryComponentTick`:177, `bWantsInitializeComponent`:340.
-- `Engine/Classes/Components/SceneComponent.h` — transforms, `SetupAttachment`:734,
-  `AttachToComponent`:752, `DetachFromComponent`:786, `Mobility`:303.
-- `Engine/Classes/Components/PrimitiveComponent.h` — rendering/collision, `OnComponentBeginOverlap`:1472,
-  `SetGenerateOverlapEvents`:418, `SetCollisionEnabled`:2034.
-- `Engine/Classes/Engine/World.h` — `SpawnActor`/`SpawnActorDeferred`:3852, `FActorSpawnParameters`:419.
-- `Engine/Classes/Engine/EngineTypes.h` — `FAttachmentTransformRules`:75, `EEndPlayReason`:3719,
-  `ESpawnActorCollisionHandlingMethod`:4460.
+- `Engine/Classes/GameFramework/Actor.h` — `AActor` lifecycle, `RootComponent`:1025,
+  `PrimaryActorTick`:319, `SetRootComponent`:2494, `AttachToActor`:2030, `FinishSpawning`:3118,
+  `GetComponentByClass`:3797.
+- `Engine/Classes/Components/ActorComponent.h` — `UActorComponent`, `RegisterComponent`:1326,
+  `OnRegister`:834, `InitializeComponent`:923, `BeginPlay`:940, `TickComponent`:980,
+  `PrimaryComponentTick`:178, `bWantsInitializeComponent`:341.
+- `Engine/Classes/Components/SceneComponent.h` — transforms, `SetupAttachment`:735,
+  `AttachToComponent`:753, `DetachFromComponent`:787, `Mobility`:304.
+- `Engine/Classes/Components/PrimitiveComponent.h` — rendering/collision, `OnComponentBeginOverlap`:1473,
+  `SetGenerateOverlapEvents`:419, `SetCollisionEnabled`:2035.
+- `Engine/Classes/Engine/World.h` — `SpawnActor`/`SpawnActorDeferred`:3853, `FActorSpawnParameters`:420.
+- `Engine/Classes/Engine/EngineTypes.h` — `FAttachmentTransformRules`:76, `EEndPlayReason`:3720,
+  `ESpawnActorCollisionHandlingMethod`:4461.
 - `CoreUObject/Public/UObject/Object.h` — `CreateDefaultSubobject`:153.
 
 Official docs (UE 5.8):

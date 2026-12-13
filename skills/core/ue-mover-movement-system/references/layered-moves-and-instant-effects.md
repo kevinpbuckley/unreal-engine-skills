@@ -5,11 +5,11 @@ relative to `Engine/Plugins/Experimental/Mover/Source/Mover/Public/` (UE 5.8).
 
 ## Layered moves — concept
 
-`FLayeredMoveBase` (`LayeredMove.h:74`) = a struct that generates an
+`FLayeredMoveBase` (`LayeredMove.h:78`) = a struct that generates an
 `FProposedMove` alongside the active movement mode for some duration. They are
-stored in the sync state (`FLayeredMoveGroup`, `LayeredMove.h:191`), replicate
+stored in the sync state (`FLayeredMoveGroup`, `LayeredMove.h:211`), replicate
 to other clients, and are rewound/replayed during rollbacks — which is why they
-must be queued (`UMoverComponent::QueueLayeredMove`, `MoverComponent.h:314`)
+must be queued (`UMoverComponent::QueueLayeredMove`, `MoverComponent.h:334`)
 rather than applied immediately, and why they're cloned on queueing (configure
 fully *before* queueing).
 
@@ -17,10 +17,10 @@ Key fields on every layered move:
 
 | Field | Line | Meaning |
 |-------|------|---------|
-| `MixMode` | `LayeredMove.h:83` | `EMoveMixMode` (`MoveLibrary/MovementUtilsTypes.h:17`): `AdditiveVelocity`, `OverrideVelocity`, `OverrideAll`, `OverrideAllExceptVerticalVelocity` |
-| `Priority` | `:87` | conflict winner among overriding moves (higher wins) |
-| `DurationMs` | `:94` | `> 0` timed; `0` exactly one tick; `< 0` until `IsFinished()`/cancel |
-| `FinishVelocitySettings` | `:102` | what velocity remains when the move ends: keep, set, or clamp (`ELayeredMoveFinishVelocityMode`, `:21`) |
+| `MixMode` | `LayeredMove.h:87` | `EMoveMixMode` (`MoveLibrary/MovementUtilsTypes.h:18`): `AdditiveVelocity`, `OverrideVelocity`, `OverrideAll`, `OverrideAllExceptVerticalVelocity` |
+| `Priority` | `:91` | conflict winner among overriding moves (higher wins) |
+| `DurationMs` | `:98` | `> 0` timed; `0` exactly one tick; `< 0` until `IsFinished()`/cancel |
+| `FinishVelocitySettings` | `:106` | what velocity remains when the move ends: keep, set, or clamp (`ELayeredMoveFinishVelocityMode`, `:25`) |
 
 Mixing is performed by the component's `UMovementMixer`
 (`MoverComponent.h:246`; default `UDefaultMovementMixer`,
@@ -30,7 +30,7 @@ final proposed move can be inspected/adjusted via
 `BindProcessGeneratedMovement` (`MoverComponent.h:172`).
 
 A layered move may set `FProposedMove::PreferredMode` — applied **only at the
-move's start**, not continuously (`LayeredMove.h:60-70`). E.g.
+move's start**, not continuously (`LayeredMove.h:64-74`). E.g.
 `FLayeredMove_JumpTo` switches the actor to Falling when it begins.
 
 ## Built-in layered moves
@@ -39,12 +39,12 @@ move's start**, not continuously (`LayeredMove.h:60-70`). E.g.
 
 | Type | Header:line | Purpose |
 |------|-------------|---------|
-| `FLayeredMove_LinearVelocity` | `BasicLayeredMoves.h:29` | constant/curve-scaled velocity for a duration — dashes, conveyance, knockback |
-| `FLayeredMove_JumpImpulseOverDuration` | `:147` | upward velocity applied across a window |
-| `FLayeredMove_JumpTo` | `:187` | parabolic jump to a target location |
-| `FLayeredMove_MoveTo` | `:253` | move to a static location over time |
-| `FLayeredMove_MoveToDynamic` | `:316` | `MoveTo` tracking a moving target/actor |
-| `FLayeredMove_RadialImpulse` | `:353` | explosion-style radial push |
+| `FLayeredMove_LinearVelocity` | `BasicLayeredMoves.h:31` | constant/curve-scaled velocity for a duration — dashes, conveyance, knockback |
+| `FLayeredMove_JumpImpulseOverDuration` | `:149` | upward velocity applied across a window |
+| `FLayeredMove_JumpTo` | `:189` | parabolic jump to a target location |
+| `FLayeredMove_MoveTo` | `:255` | move to a static location over time |
+| `FLayeredMove_MoveToDynamic` | `:318` | `MoveTo` tracking a moving target/actor |
+| `FLayeredMove_RadialImpulse` | `:420` | explosion-style radial push |
 | `FLayeredMove_AnimRootMotion` | `AnimRootMotionLayeredMove.h` | drives movement from a montage's root motion (the Mover path for root-motion abilities) |
 | `FLayeredMove_MultiJump` | `MultiJumpLayeredMove.h` | double/N-jump support |
 | Launch move | `LaunchMove.h` | launch helper used by physics transitions |
@@ -53,9 +53,9 @@ Query & cancel:
 
 ```cpp
 const FLayeredMove_LinearVelocity* ActiveDash =
-    MoverComp->FindActiveLayeredMoveByType<FLayeredMove_LinearVelocity>();  // MoverComponent.h:657
+    MoverComp->FindActiveLayeredMoveByType<FLayeredMove_LinearVelocity>();  // MoverComponent.h:781
 
-MoverComp->CancelFeaturesWithTag(Tag_Movement_Dash);   // MoverComponent.h:364
+MoverComp->CancelFeaturesWithTag(Tag_Movement_Dash);   // MoverComponent.h:436
 // (cancels layered moves & modifiers whose HasGameplayTag matches)
 ```
 
@@ -120,7 +120,7 @@ tag-based queries/cancellation). `_Async` variants exist for async simulations
 (no `MoverComp` access — blackboard only).
 
 From Blueprint: build the struct and call **Queue Layered Move**
-(`K2_QueueLayeredMove`, `MoverComponent.h:310` — a `CustomStructureParam`
+(`K2_QueueLayeredMove`, `MoverComponent.h:330` — a `CustomStructureParam`
 wildcard node that accepts any `FLayeredMoveBase` subtype).
 
 ## Instanced layered moves (ULayeredMoveLogic, added in 5.7)
@@ -128,7 +128,7 @@ wildcard node that accepts any `FLayeredMoveBase` subtype).
 `LayeredMoveBase.h` introduces a split design intended to supersede the struct
 flavor for BP-friendly moves:
 
-- **`ULayeredMoveLogic`** (`LayeredMoveBase.h:133`) — a stateless, Blueprintable
+- **`ULayeredMoveLogic`** (`LayeredMoveBase.h:136`) — a stateless, Blueprintable
   class holding the behavior (`OnStart`/`GenerateMove`/`IsFinished`/`OnEnd`
   BlueprintNativeEvents) plus defaults (`MixMode`, `Priority`,
   `DefaultDurationMs`, `InstancedDataStructType`).
@@ -140,11 +140,11 @@ flavor for BP-friendly moves:
 Usage:
 
 ```cpp
-MoverComp->RegisterMove<UMyDashLogic>();                    // MoverComponent.h:257
-MoverComp->QueueLayeredMoveActivation(UMyDashLogic::StaticClass());   // :303
+MoverComp->RegisterMove<UMyDashLogic>();                    // MoverComponent.h:255
+MoverComp->QueueLayeredMoveActivation(UMyDashLogic::StaticClass());   // :323
 // or with params:
 FMyDashActivationParams Params; Params.DurationMs = 300.0;
-MoverComp->QueueLayeredMoveActivationWithContext(Params, TSubclassOf<UMyDashLogic>()); // :282
+MoverComp->QueueLayeredMoveActivationWithContext(Params, TSubclassOf<UMyDashLogic>()); // :302
 ```
 
 One logic instance serves all simultaneous activations; only the instanced data
@@ -153,7 +153,7 @@ flavor remains fully supported and is what the built-ins use.
 
 ## Instant movement effects
 
-`FInstantMovementEffect` (`InstantMovementEffect.h:51`) applies a **one-tick
+`FInstantMovementEffect` (`InstantMovementEffect.h:60`) applies a **one-tick
 direct state change** via `ApplyMovementEffect`, then is removed. Use for
 anything that would otherwise be a direct transform/velocity write.
 
@@ -161,10 +161,10 @@ Built-ins (`DefaultMovementSet/InstantMovementEffects/BasicInstantMovementEffect
 
 | Type | Line | Purpose |
 |------|------|---------|
-| `FTeleportEffect` | 15 | relocate the actor (rollback-safe `SetActorLocation`) |
-| `FAsyncTeleportEffect` | 50 | teleport for async/physics sims |
-| `FJumpImpulseEffect` | 67 | instantaneous upward velocity (what `UCharacterMoverComponent::Jump` queues) |
-| `FApplyVelocityEffect` | 96 | add/overwrite velocity, optionally forcing a mode (the `LaunchCharacter` analog) |
+| `FTeleportEffect` | 16 | relocate the actor (rollback-safe `SetActorLocation`) |
+| `FAsyncTeleportEffect` | 51 | teleport for async/physics sims |
+| `FJumpImpulseEffect` | 68 | instantaneous upward velocity (what `UCharacterMoverComponent::Jump` queues) |
+| `FApplyVelocityEffect` | 97 | add/overwrite velocity, optionally forcing a mode (the `LaunchCharacter` analog) |
 
 Plus `ChaosMover/Character/Effects/ChaosCharacterApplyVelocityEffect.h`
 (ChaosMover plugin) for the physics backend.
@@ -200,13 +200,13 @@ struct FSwapToModeAndStopEffect : public FInstantMovementEffect
 };
 ```
 
-Queue with `QueueInstantMovementEffect` (`MoverComponent.h:394`); it applies at
+Queue with `QueueInstantMovementEffect` (`MoverComponent.h:463`); it applies at
 the end of the current frame or start of the next subtick. In BP: **Queue
 Instant Movement Effect**.
 
 ### Scheduled effects (networked physics)
 
-`ScheduleInstantMovementEffect` (`MoverComponent.h:402`) delays application by
+`ScheduleInstantMovementEffect` (`MoverComponent.h:476`) delays application by
 `EventSchedulingMinDelaySeconds` (tunable via `UNetworkPhysicsSettingsComponent`)
 so all networked endpoints execute the effect on the **same simulation frame**
 — important for the physics backend where clients run ahead of the server.

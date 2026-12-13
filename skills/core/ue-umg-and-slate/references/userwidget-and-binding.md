@@ -13,21 +13,21 @@ to teardown is:
 
 1. **Class construction (CDO)** — object initialized; no world, no viewport. Avoid gameplay
    logic here.
-2. **`Initialize()`** (internal, `UserWidget.h`:297) — called once per instance when
+2. **`Initialize()`** (internal, `UserWidget.h`:298) — called once per instance when
    `CreateWidget` constructs the widget. Resolves the widget tree and calls
    **`NativeOnInitialized()`**.
-3. **`NativeOnInitialized()`** (`UserWidget.h`:1582) — runs after the widget tree is
+3. **`NativeOnInitialized()`** (`UserWidget.h`:1583) — runs after the widget tree is
    assembled and `BindWidget` pointers are populated. Safe for one-time setup that does not
    need a visible widget or world context (e.g. sub-widget ref caching, non-gameplay delegate
    registration). Runs **before** the widget is ever shown.
-4. **`NativePreConstruct()`** (`UserWidget.h`:1583) — runs in the editor designer and on
+4. **`NativePreConstruct()`** (`UserWidget.h`:1584) — runs in the editor designer and on
    every Blueprint compile. Used for design-time preview; do not do gameplay work here.
-5. **`NativeConstruct()`** (`UserWidget.h`:1584) — called when the widget is added to the
+5. **`NativeConstruct()`** (`UserWidget.h`:1585) — called when the widget is added to the
    viewport/player screen (i.e. when it becomes visible). Analogous to `BeginPlay`. Bind
    `OnClicked`, start timers, read game state.
-6. **`NativeTick(Geometry, DeltaTime)`** (`UserWidget.h`:1586) — called each frame if ticking
+6. **`NativeTick(Geometry, DeltaTime)`** (`UserWidget.h`:1587) — called each frame if ticking
    is enabled (see Tick section below).
-7. **`NativeDestruct()`** (`UserWidget.h`:1585) — called when the widget is removed from the
+7. **`NativeDestruct()`** (`UserWidget.h`:1586) — called when the widget is removed from the
    viewport. Clean up delegates, timers, and any resources created in `NativeConstruct`.
 
 `NativeConstruct`/`NativeDestruct` can be called multiple times if the same widget instance
@@ -38,13 +38,13 @@ instance.
 
 `meta=(BindWidget)` is validated by `UWidgetBlueprintGeneratedClass` at Blueprint compile and
 at asset load time. The metadata keys are declared in `Widget.h` (`UMWidget` namespace):
-- `BindWidget` (:69) — property is required; a missing or type-mismatched widget in the
+- `BindWidget` (:70) — property is required; a missing or type-mismatched widget in the
   Blueprint is a compile error.
-- `BindWidgetOptional` (:73) / `OptionalWidget=true` (:77) — property is allowed to be null;
+- `BindWidgetOptional` (:74) / `OptionalWidget=true` (:78) — property is allowed to be null;
   always null-check before use.
-- `BindWidgetAnim` (:82) — binds a `UWidgetAnimation*`; requires `Transient` specifier on
+- `BindWidgetAnim` (:83) — binds a `UWidgetAnimation*`; requires `Transient` specifier on
   the `UPROPERTY` so it is not serialized separately.
-- `BindWidgetAnimOptional` (:85) — optional animation binding.
+- `BindWidgetAnimOptional` (:86) — optional animation binding.
 
 The C++ variable name must match the Blueprint widget's **Name** field (visible in the
 designer's Details panel) case-sensitively. The type must match or be a parent class.
@@ -80,11 +80,11 @@ when the widget becomes visible.
 
 ## Ticking
 
-`UUserWidget` carries `UCLASS(meta=(DisableNativeTick))` by default (`UserWidget.h`:280).
+`UUserWidget` carries `UCLASS(meta=(DisableNativeTick))` by default (`UserWidget.h`:281).
 Tick only runs if:
 - The widget has a Blueprint Tick event or latent Blueprint nodes, **or**
 - You override `NativeTick` in C++ (which automatically opts in), **and**
-- `TickFrequency` is `EWidgetTickFrequency::Auto` (`UserWidget.h`:127).
+- `TickFrequency` is `EWidgetTickFrequency::Auto` (`UserWidget.h`:128).
 
 Tick has a measurable per-widget cost on many active widgets. Prefer timer-based or push-based
 updates. If you need ticking, override `NativeTick` and call `Super::NativeTick` first.
@@ -99,7 +99,7 @@ virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override
 
 ## CreateWidget and ownership
 
-`CreateWidget<T>` (`UserWidget.h`:1833) accepts these owner types:
+`CreateWidget<T>` (`UserWidget.h`:1834) accepts these owner types:
 - `UWorld*` — widget owned by the world; any player can see it via `AddToViewport`.
 - `APlayerController*` — widget owned by that player; use `AddToPlayerScreen` for split-screen.
 - `UGameInstance*` — persists across level transitions.

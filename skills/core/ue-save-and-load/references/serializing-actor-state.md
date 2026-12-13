@@ -17,9 +17,9 @@ push the bytes back into them.
 ## UPROPERTY(SaveGame) and CPF_SaveGame
 
 The `SaveGame` UPROPERTY specifier sets flag `CPF_SaveGame = 0x0000000001000000` on the property
-metadata (`ObjectMacros.h`:458). This flag has **no effect** during normal `UObject` serialization
+metadata (`ObjectMacros.h`:459). This flag has **no effect** during normal `UObject` serialization
 (including `SaveGameToSlot`). It only gates serialization when the archive's `ArIsSaveGame` bit
-is true (`Archive.h`:938).
+is true (`Archive.h`:939).
 
 ```cpp
 // On the actor you want to snapshot:

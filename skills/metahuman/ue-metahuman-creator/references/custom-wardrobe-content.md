@@ -375,61 +375,61 @@ for rigid accessories or a known body.
 ## Source references (UE 5.9)
 
 Under `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacterEditor/`:
-- `Public/MetaHumanCharacterEditorSettings.h`:35 — `UMetaHumanCharacterEditorSettings` (`BlueprintType, config = MetaHumanCharacter, defaultconfig`); 209 — `WardrobePaths`; 214 — `bEnableWardrobeItemValidation`; 218 — `bSuppressMessageLogWhenValidatingItems`.
-- `Private/MetaHumanCharacterEditorSettings.cpp`:165 — `PostEditChangeProperty`; 192 — `OnWardrobePathsChanged.Broadcast()`.
-- `Public/MetaHumanCharacterEditorWardrobeSettings.h`:16 — `UMetaHumanCharacterEditorWardrobeSettings::WardrobeSections`.
-- `Private/MetaHumanCharacterAssetObserver.cpp`:28 — non-recursive `FARCompiledFilter`; 54 — `GetWardrobeItemsInDirectory` (filters `WI_` by principal class); 117 — `DirectoryWatcher` registration.
-- `Private/UI/Views/SMetaHumanCharacterEditorWardrobeToolView.cpp`:302 — `CreateWardrobeItemsForCompatibleAssets`; 500 — section merge; 921 — section population; 533 — section filtering (non-virtual path, `SlotName == NAME_None` kept); 801 — `OnProcessDroppedFolders` (adds project `WardrobePaths`); 974 — item validation; 1207 — `ApplyWearRequest`.
-- `Private/UI/Widgets/SMetaHumanCharacterEditorAssetViewsPanel.cpp`:1036 — drop ignored unless `bAllowDropping`; 1695 — "Individual Assets" section; 1807 — `AllowDropping(bHasVirtualFolder)`.
-- `Private/Verification/MetaHumanCharacterValidation.cpp`:28 — `ValidateWardrobeItem`; 80 — groom alignment checks switched off; 130 — returns false on any error.
-- `Private/Verification/MetaHumanCharacterTypesVerification.cpp`:67 — `CheckClothingMask`; 79 — `VerifyGroomWardrobeItem`; 100 — `VerifySkelMeshClothingWardrobeItem`; 121 — `VerifyOutfitWardrobeItem`; 143 — `VerifyOutfitAsset`.
-- `Public/MetaHumanCharacterEditorSubsystem.h`:534 — `TryAddObjectToEdit`; 564 — `GetPreviewCollection`; 573 — `OnEditPreviewCollection`; 577 — `RunCharacterEditorPipelineForPreview`.
-- `Private/MetaHumanCharacterEditorSubsystem.cpp`:851 — `CopyContentsFrom(PreviewCollection)`; 878 — `RunCharacterEditorPipelineForPreview` builds only the preview collection; 1181 — `TryAddObjectToEdit` (false when invalid or already added); 1246 — `PreviewCollection = DuplicateObject(...)`.
+- `Public/MetaHumanCharacterEditorSettings.h`:36 — `UMetaHumanCharacterEditorSettings` (`BlueprintType, config = MetaHumanCharacter, defaultconfig`); 210 — `WardrobePaths`; 215 — `bEnableWardrobeItemValidation`; 219 — `bSuppressMessageLogWhenValidatingItems`.
+- `Private/MetaHumanCharacterEditorSettings.cpp`:166 — `PostEditChangeProperty`; 193 — `OnWardrobePathsChanged.Broadcast()`.
+- `Public/MetaHumanCharacterEditorWardrobeSettings.h`:17 — `UMetaHumanCharacterEditorWardrobeSettings::WardrobeSections`.
+- `Private/MetaHumanCharacterAssetObserver.cpp`:29 — non-recursive `FARCompiledFilter`; 55 — `GetWardrobeItemsInDirectory` (filters `WI_` by principal class); 118 — `DirectoryWatcher` registration.
+- `Private/UI/Views/SMetaHumanCharacterEditorWardrobeToolView.cpp`:303 — `CreateWardrobeItemsForCompatibleAssets`; 501 — section merge; 922 — section population; 534 — section filtering (non-virtual path, `SlotName == NAME_None` kept); 802 — `OnProcessDroppedFolders` (adds project `WardrobePaths`); 975 — item validation; 1207 — `ApplyWearRequest`.
+- `Private/UI/Widgets/SMetaHumanCharacterEditorAssetViewsPanel.cpp`:1037 — drop ignored unless `bAllowDropping`; 1696 — "Individual Assets" section; 1808 — `AllowDropping(bHasVirtualFolder)`.
+- `Private/Verification/MetaHumanCharacterValidation.cpp`:29 — `ValidateWardrobeItem`; 81 — groom alignment checks switched off; 131 — returns false on any error.
+- `Private/Verification/MetaHumanCharacterTypesVerification.cpp`:68 — `CheckClothingMask`; 80 — `VerifyGroomWardrobeItem`; 101 — `VerifySkelMeshClothingWardrobeItem`; 122 — `VerifyOutfitWardrobeItem`; 144 — `VerifyOutfitAsset`.
+- `Public/MetaHumanCharacterEditorSubsystem.h`:535 — `TryAddObjectToEdit`; 565 — `GetPreviewCollection`; 574 — `OnEditPreviewCollection`; 578 — `RunCharacterEditorPipelineForPreview`.
+- `Private/MetaHumanCharacterEditorSubsystem.cpp`:852 — `CopyContentsFrom(PreviewCollection)`; 878 — `RunCharacterEditorPipelineForPreview` builds only the preview collection; 1182 — `TryAddObjectToEdit` (false when invalid or already added); 1247 — `PreviewCollection = DuplicateObject(...)`.
 - `Private/MetaHumanCharacterEditorMode.cpp`:129 — tools disabled while rigged.
 - `Private/MetaHumanCharacterEditorToolkit.cpp`:1739 — viewport hide-hair toggle.
-- `Private/AssetDefinitions/AssetDefinition_MetaHumanCharacter.cpp`:394 — opening the asset calls `TryAddObjectToEdit` ("failed to create editing state").
+- `Private/AssetDefinitions/AssetDefinition_MetaHumanCharacter.cpp`:395 — opening the asset calls `TryAddObjectToEdit` ("failed to create editing state").
 
 Under `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacter/Public/`:
-- `MetaHumanCharacter.h`:39 — `FMetaHumanCharacterAssetsSection`; 438 — `WardrobePaths`; 442 — `WardrobeIndividualAssets`.
+- `MetaHumanCharacter.h`:40 — `FMetaHumanCharacterAssetsSection`; 439 — `WardrobePaths`; 443 — `WardrobeIndividualAssets`.
 
 Under `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacterPalette/`:
-- `Public/MetaHumanWardrobeItem.h`:14 — `UMetaHumanWardrobeItem` (`PrincipalAsset`, `ThumbnailImage`, `ThumbnailName`, private `Pipeline`).
-- `Public/EditorOnlyAssetReference.h`:96 — `FEditorOnlyAssetReference::Asset`; 106 — `AssetIdentifier`.
-- `Private/EditorOnlyAssetReference.cpp`:57 — `ToSoftObjectPath()` reads `Asset` in the editor; 115 — `Serialize` refreshes `AssetIdentifier` on save.
-- `Public/MetaHumanCharacterPipelineSpecification.h`:154 — `bAllowsMultipleSelection = false`.
-- `Public/MetaHumanCollectionBlueprintLibrary.h`:270 — `SetFloatInstanceParameter`; 456 — `GetInstanceParametersForItem`.
-- `Private/MetaHumanCharacterPalette.cpp`:142 — `TryAddItemFromWardrobeItem` compatibility test; 416 — fallback item pipeline (`GetFallbackItemPipelineForAssetType`); 425 — `TryResolveItemPipeline`.
-- `Private/MetaHumanCollection.cpp`:724 — `CopyContentsFrom` clears built data; 938 — `OnItemsModified` clears built data.
-- `Private/MetaHumanInstance.cpp`:849 — `GetCurrentInstanceParametersForItem` ("Collection is not built").
+- `Public/MetaHumanWardrobeItem.h`:15 — `UMetaHumanWardrobeItem` (`PrincipalAsset`, `ThumbnailImage`, `ThumbnailName`, private `Pipeline`).
+- `Public/EditorOnlyAssetReference.h`:97 — `FEditorOnlyAssetReference::Asset`; 107 — `AssetIdentifier`.
+- `Private/EditorOnlyAssetReference.cpp`:58 — `ToSoftObjectPath()` reads `Asset` in the editor; 116 — `Serialize` refreshes `AssetIdentifier` on save.
+- `Public/MetaHumanCharacterPipelineSpecification.h`:155 — `bAllowsMultipleSelection = false`.
+- `Public/MetaHumanCollectionBlueprintLibrary.h`:271 — `SetFloatInstanceParameter`; 457 — `GetInstanceParametersForItem`.
+- `Private/MetaHumanCharacterPalette.cpp`:142 — `TryAddItemFromWardrobeItem` compatibility test; 417 — fallback item pipeline (`GetFallbackItemPipelineForAssetType`); 426 — `TryResolveItemPipeline`.
+- `Private/MetaHumanCollection.cpp`:725 — `CopyContentsFrom` clears built data; 938 — `OnItemsModified` clears built data.
+- `Private/MetaHumanInstance.cpp`:850 — `GetCurrentInstanceParametersForItem` ("Collection is not built").
 
 Under `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacterPaletteEditor/`:
 - `Private/MetaHumanWardrobeItemFactory.cpp`:16 — factory creates items with no pipeline.
 
 Under `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanDefaultPipeline/`:
-- `Private/MetaHumanDefaultPipelineBase.cpp`:16 — slot names; 112 — `Outfits` slot spec; 123 — `Outfits` multi-select; 128/134 — garment `TargetSlot`; 150 — `SkeletalMesh` multi-select; 414 — `DefaultAssetPipelines` lookup.
-- `Public/Item/MetaHumanDefaultGroomPipeline.h`:21 — `UMetaHumanDefaultGroomPipelineMaterialParameters`; 113 — `UMetaHumanDefaultGroomPipeline`; 127 — `SlotTarget`; 136 — `bSupportsOmbre` (then `bSupportsRegions`, `bSupportsHightlights`).
+- `Private/MetaHumanDefaultPipelineBase.cpp`:17 — slot names; 112 — `Outfits` slot spec; 123 — `Outfits` multi-select; 128/134 — garment `TargetSlot`; 151 — `SkeletalMesh` multi-select; 415 — `DefaultAssetPipelines` lookup.
+- `Public/Item/MetaHumanDefaultGroomPipeline.h`:22 — `UMetaHumanDefaultGroomPipelineMaterialParameters`; 114 — `UMetaHumanDefaultGroomPipeline`; 128 — `SlotTarget`; 137 — `bSupportsOmbre` (then `bSupportsRegions`, `bSupportsHightlights`).
 - `Private/Item/MetaHumanDefaultGroomPipeline.cpp`:87 — parameter groups filtered by support flags.
 
 Under `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanDefaultEditorPipeline/`:
-- `Private/MetaHumanDefaultEditorPipelineBase.cpp`:239 — slot → principal asset classes; 2229 — `TestWardrobeItemCompatibilityWithSlot` runs `ValidateWardrobeItem`.
+- `Private/MetaHumanDefaultEditorPipelineBase.cpp`:240 — slot → principal asset classes; 2230 — `TestWardrobeItemCompatibilityWithSlot` runs `ValidateWardrobeItem`.
 - `Private/Item/MetaHumanGroomEditorPipeline.cpp`:232/246 — Production transfer (`SetTargetSkeletalMesh`, RBF bake at 272-330, source cleared at 358); 377 — Preview transfer; 380 — eyelashes bound to section 8; 466 — error when the binding has no Groom.
 - `Private/Item/MetaHumanSkeletalMeshEditorPipeline.cpp`:58 — no refit.
 - `Private/Item/MetaHumanOutfitEditorPipeline.cpp`:55 — `OutfitResizeDataflowAsset` to `MergedHeadAndBody`.
-- `Private/MetaHumanDefaultEditorPipelineActor.cpp`:91 — `SetHairVisibilityState`; 235 — `OnInstanceUpdated` (250 resets hair visibility).
+- `Private/MetaHumanDefaultEditorPipelineActor.cpp`:92 — `SetHairVisibilityState`; 236 — `OnInstanceUpdated` (250 resets hair visibility).
 
 Under `Engine/Plugins/MetaHuman/MetaHumanSDK/Source/MetaHumanSDKEditor/Private/Verification/`:
 - `VerifyMetaHumanSkeletalClothing.cpp`:79 — MetaHuman-body-compatible skeleton check.
-- `VerifyMetaHumanGroom.cpp`:176 — 4 mm root-to-mesh distance (inside `VerifyGroomToMeshAlignment`, full verification only); 234 — `VerifyGroomingMesh` (errors 3003 no source mesh, 3020 no target mesh, 3004 no overlap); 396 — `groom_width` info / `groom_root_uv` warning; 428 — strand bounds must intersect the grooming mesh (error); 442 — alignment gated by `bVerifyGroomToMeshAlignment`.
+- `VerifyMetaHumanGroom.cpp`:177 — 4 mm root-to-mesh distance (inside `VerifyGroomToMeshAlignment`, full verification only); 235 — `VerifyGroomingMesh` (errors 3003 no source mesh, 3020 no target mesh, 3004 no overlap); 396 — `groom_width` info / `groom_root_uv` warning; 429 — strand bounds must intersect the grooming mesh (error); 443 — alignment gated by `bVerifyGroomToMeshAlignment`.
 
 Under `Engine/Plugins/Runtime/HairStrands/Source/HairStrandsCore/`:
-- `Public/GroomBindingAsset.h`:205 — `Groom` / `SetGroom`; 212 — `SourceSkeletalMesh`; 245 — `TargetSkeletalMesh`.
-- `Private/GroomBindingAsset.cpp`:813 — `IsCompatible` (groom id, group, guide and strand counts); 1101 — async build via `FGroomBindingCompilingManager`.
-- `Public/GroomBlueprintLibrary.h`:30 — `CreateNewGroomBindingAssetWithPath`.
-- `Public/GroomBindingAsset.h`:480 — `IsCompiling()` (not a `UFUNCTION`); 536 — `Build(CompletionDelegate)`.
-- `Private/GroomComponent.cpp`:3024 — binding type falls back to `NoneBinding`.
+- `Public/GroomBindingAsset.h`:206 — `Groom` / `SetGroom`; 212 — `SourceSkeletalMesh`; 245 — `TargetSkeletalMesh`.
+- `Private/GroomBindingAsset.cpp`:814 — `IsCompatible` (groom id, group, guide and strand counts); 1113 — async build via `FGroomBindingCompilingManager`.
+- `Public/GroomBlueprintLibrary.h`:31 — `CreateNewGroomBindingAssetWithPath`.
+- `Public/GroomBindingAsset.h`:482 — `IsCompiling()` (not a `UFUNCTION`); 538 — `Build(CompletionDelegate)`.
+- `Private/GroomComponent.cpp`:3025 — binding type falls back to `NoneBinding`.
 
 Editor (`Engine/Source/Editor/UnrealEd/`):
-- `Classes/Editor/EditorPerformanceSettings.h`:74 — `bThrottleCPUWhenNotForeground` (`uint32:1`, `EditAnywhere, config`, not Blueprint-visible).
+- `Classes/Editor/EditorPerformanceSettings.h`:75 — `bThrottleCPUWhenNotForeground` (`uint32:1`, `EditAnywhere, config`, not Blueprint-visible).
 - `Private/EditorEngine.cpp`:1808 — "Background Process" realtime override.
 
 Plugin config: `Engine/Plugins/MetaHuman/MetaHumanCharacter/Config/Editor.ini` — built-in wardrobe sections and slot category names.

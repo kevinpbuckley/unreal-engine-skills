@@ -277,47 +277,47 @@ The linked AnimBP class must implement the same `UAnimLayerInterface` interface 
 ## References & source material
 
 Engine source (UE 5.9):
-- `Runtime/Engine/Classes/Animation/AnimInstance.h` — `UAnimInstance`:358,
-  `NativeInitializeAnimation`:1439, `NativeUpdateAnimation`:1442,
-  `NativeThreadSafeUpdateAnimation`:1445, `NativePostEvaluateAnimation`:1447,
-  `NativeBeginPlay`:1460, `Montage_Play`:626, `Montage_Stop`:639,
-  `Montage_JumpToSection`:663, `GetCurrentActiveMontage`:754,
-  `OnMontageBlendingOut`:758, `OnMontageEnded`:770, `Montage_SetEndDelegate`:784,
-  `TryGetPawnOwner`:465, `GetOwningActor`:546, `GetOwningComponent`:550,
-  `LinkAnimClassLayers`:877, `UnlinkAnimClassLayers`:888,
-  `GetLinkedAnimLayerInstanceByClass`:910, `bUseMultiThreadedAnimationUpdate`:382.
-- `Runtime/Engine/Classes/Animation/AnimMontage.h` — `UAnimMontage`:635,
-  `FCompositeSection`:37, `FSlotAnimationTrack`:83, `BlendIn`:650, `BlendOut`:659,
-  `CompositeSections`:697, `SlotAnimTracks`:701.
-- `Runtime/Engine/Classes/Animation/AnimSequenceBase.h` — `UAnimSequenceBase`:36,
-  `Notifies`:43, `RateScale`:61, `GetDataModel`:243.
-- `Runtime/Engine/Classes/Animation/AnimSequence.h` — `UAnimSequence`:202,
-  `bEnableRootMotion`:320, `RootMotionRootLock`:324.
-- `Runtime/Engine/Classes/Animation/BlendSpace.h` — `UBlendSpace`:506,
-  `BlendParameters`:968, `NotifyTriggerMode`:906.
-- `Runtime/Engine/Classes/Animation/BlendSpace1D.h` — `UBlendSpace1D`:19.
-- `Runtime/Engine/Classes/Animation/AnimNotifies/AnimNotify.h` — `UAnimNotify`:51,
-  `Notify`:85, `GetNotifyName`:59.
-- `Runtime/Engine/Classes/Animation/AnimNotifies/AnimNotifyState.h` — `UAnimNotifyState`:34,
-  `NotifyBegin`:74, `NotifyTick`:75, `NotifyEnd`:76.
-- `Runtime/Engine/Classes/Animation/AnimNode_StateMachine.h` — `FAnimNode_StateMachine`:119,
-  `GetCurrentStateName`:175, `GetStateWeight`:255.
-- `Runtime/Engine/Classes/Animation/Skeleton.h` — `USkeleton`:296,
-  `CompatibleSkeletons`:347, `IsCompatibleMesh`:768.
-- `Runtime/Engine/Classes/Components/SkeletalMeshComponent.h` — `SetAnimInstanceClass`:1096,
-  `GetAnimInstance`:1111, `LinkAnimClassLayers`:1194, `UnlinkAnimClassLayers`:1205,
+- `Runtime/Engine/Classes/Animation/AnimInstance.h` — `UAnimInstance`:359,
+  `NativeInitializeAnimation`:1440, `NativeUpdateAnimation`:1443,
+  `NativeThreadSafeUpdateAnimation`:1446, `NativePostEvaluateAnimation`:1448,
+  `NativeBeginPlay`:1461, `Montage_Play`:627, `Montage_Stop`:640,
+  `Montage_JumpToSection`:664, `GetCurrentActiveMontage`:755,
+  `OnMontageBlendingOut`:759, `OnMontageEnded`:771, `Montage_SetEndDelegate`:785,
+  `TryGetPawnOwner`:466, `GetOwningActor`:547, `GetOwningComponent`:551,
+  `LinkAnimClassLayers`:878, `UnlinkAnimClassLayers`:889,
+  `GetLinkedAnimLayerInstanceByClass`:911, `bUseMultiThreadedAnimationUpdate`:383.
+- `Runtime/Engine/Classes/Animation/AnimMontage.h` — `UAnimMontage`:636,
+  `FCompositeSection`:38, `FSlotAnimationTrack`:84, `BlendIn`:651, `BlendOut`:660,
+  `CompositeSections`:698, `SlotAnimTracks`:702.
+- `Runtime/Engine/Classes/Animation/AnimSequenceBase.h` — `UAnimSequenceBase`:37,
+  `Notifies`:44, `RateScale`:62, `GetDataModel`:244.
+- `Runtime/Engine/Classes/Animation/AnimSequence.h` — `UAnimSequence`:203,
+  `bEnableRootMotion`:321, `RootMotionRootLock`:325.
+- `Runtime/Engine/Classes/Animation/BlendSpace.h` — `UBlendSpace`:519,
+  `BlendParameters`:1070, `NotifyTriggerMode`:1008.
+- `Runtime/Engine/Classes/Animation/BlendSpace1D.h` — `UBlendSpace1D`:20.
+- `Runtime/Engine/Classes/Animation/AnimNotifies/AnimNotify.h` — `UAnimNotify`:52,
+  `Notify`:86, `GetNotifyName`:60.
+- `Runtime/Engine/Classes/Animation/AnimNotifies/AnimNotifyState.h` — `UAnimNotifyState`:35,
+  `NotifyBegin`:75, `NotifyTick`:76, `NotifyEnd`:77.
+- `Runtime/Engine/Classes/Animation/AnimNode_StateMachine.h` — `FAnimNode_StateMachine`:120,
+  `GetCurrentStateName`:176, `GetStateWeight`:256.
+- `Runtime/Engine/Classes/Animation/Skeleton.h` — `USkeleton`:297,
+  `CompatibleSkeletons`:348, `IsCompatibleMesh`:774.
+- `Runtime/Engine/Classes/Components/SkeletalMeshComponent.h` — `SetAnimInstanceClass`:1097,
+  `GetAnimInstance`:1112, `LinkAnimClassLayers`:1195, `UnlinkAnimClassLayers`:1206,
   `GetLinkedAnimLayerInstanceByClass` (via `UAnimInstance`).
-- `Runtime/Engine/Classes/GameFramework/Character.h` — `PlayAnimMontage`:890,
-  `StopAnimMontage`:894, `GetCurrentMontage`:898.
-- `Runtime/Engine/Public/Animation/AnimNotifyQueue.h` — `FAnimNotifyEventReference`:21.
+- `Runtime/Engine/Classes/GameFramework/Character.h` — `PlayAnimMontage`:891,
+  `StopAnimMontage`:895, `GetCurrentMontage`:899.
+- `Runtime/Engine/Public/Animation/AnimNotifyQueue.h` — `FAnimNotifyEventReference`:22.
 - `Runtime/AnimGraphRuntime/Public/KismetAnimationLibrary.h` —
-  `UKismetAnimationLibrary::CalculateDirection`:225.
+  `UKismetAnimationLibrary::CalculateDirection`:226.
 - `Runtime/AnimGraphRuntime/Public/AnimNodes/AnimNode_LayeredBoneBlend.h` —
-  `FAnimNode_LayeredBoneBlend`:21.
+  `FAnimNode_LayeredBoneBlend`:22.
 - `Plugins/Animation/MotionWarping/Source/MotionWarping/Public/MotionWarpingComponent.h` —
-  `UMotionWarpingComponent`:107, `AddOrUpdateWarpTargetFromTransform`:196.
+  `UMotionWarpingComponent`:108, `AddOrUpdateWarpTargetFromTransform`:197.
 - `Plugins/Animation/PoseSearch/Source/Runtime/Public/PoseSearch/PoseSearchLibrary.h` —
-  `UPoseSearchLibrary`:141, `FMotionMatchingState`:56.
+  `UPoseSearchLibrary`:142, `FMotionMatchingState`:57.
 
 Official docs (UE 5.8):
 - Skeletal Mesh Animation System —

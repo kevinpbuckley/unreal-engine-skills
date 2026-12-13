@@ -17,7 +17,7 @@ Three independent flags control which assertion families are active:
 When `DO_CHECK` is 0, `check(expr)` expands to `{ CA_ASSUME(expr); }` — the expression is
 **not evaluated**, but the compiler is told it is true (enables optimizer hints).
 When `DO_CHECK` is 0, `verify(expr)` expands to evaluate the expression but not halt on
-failure (`AssertionMacros.h`:324).
+failure (`AssertionMacros.h`:325).
 
 ### Enabling checks in shipping
 
@@ -47,7 +47,7 @@ unimplemented();      // marks a pure-virtual override that was not overridden
 All expand to nothing (with `CA_ASSUME`) when `DO_CHECK` is 0. **Never put required
 side effects in a `check` expression** — they will not run in shipping.
 
-Implementation: `UE_CHECK_IMPL` (`AssertionMacros.h`:235) calls
+Implementation: `UE_CHECK_IMPL` (`AssertionMacros.h`:236) calls
 `FDebug::CheckVerifyFailedImpl2` on failure, which logs the callstack then calls
 `PLATFORM_BREAK()` to give the debugger a chance to attach before the crash.
 
@@ -104,7 +104,7 @@ the `if (!ensure(x)) { return; }` pattern idiomatic for guarding code that follo
 
 ### FDebug helpers
 
-`FDebug` (`AssertionMacros.h`:68) exposes utilities useful for custom diagnostic tooling:
+`FDebug` (`AssertionMacros.h`:69) exposes utilities useful for custom diagnostic tooling:
 
 ```cpp
 FDebug::DumpStackTraceToLog(ELogVerbosity::Warning);  // dump current callstack to log

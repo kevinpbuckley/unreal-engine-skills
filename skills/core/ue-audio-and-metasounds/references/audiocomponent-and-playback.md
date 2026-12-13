@@ -11,7 +11,7 @@ for managed vs. fire-and-forget audio. Grounded in UE 5.8
 attach to actors or sockets) and implements `ISoundParameterControllerInterface`
 (typed parameter setters) and `FQuartzTickableObject` (Quartz integration).
 
-Declaration: `AudioComponent.h`:167.
+Declaration: `AudioComponent.h`:168.
 
 ## Playback control
 
@@ -45,7 +45,7 @@ EngineAudio->OnAudioFinishedNative.AddUObject(this, &AMyActor::HandleAudioDone);
 `OnAudioVirtualizationChanged` fires when the sound becomes virtualized (evicted
 from a hardware voice) or realized (resumes on a voice).
 
-All delegates are declared in `AudioComponent.h`:61–106.
+All delegates are declared in `AudioComponent.h`:62–107.
 
 ## Per-component property overrides
 
@@ -80,8 +80,8 @@ AC->SetAudioBusSendPostEffect(MasterAudioBus, 1.0f);
 ```
 
 These calls are forwarded to the active sound; if no sound is playing they take
-effect on next play. Methods: `SetSubmixSend`:644, `SetSourceBusSendPreEffect`:653,
-`SetAudioBusSendPostEffect`:687.
+effect on next play. Methods: `SetSubmixSend`:645, `SetSourceBusSendPreEffect`:660,
+`SetAudioBusSendPostEffect`:694.
 
 ## Sound-swap without stopping
 
@@ -96,7 +96,7 @@ AC->Play();
 
 ## bAutoManageAttachment
 
-`bAutoManageAttachment` (declared `AudioComponent.h`:297) lets an audio component
+`bAutoManageAttachment` (declared `AudioComponent.h`:298) lets an audio component
 automatically attach to `AutoAttachParent` when `Play()` is called and detach when
 playback completes. Useful for sounds that should follow an actor while playing but
 not remain attached otherwise. The relative transform from activation time is
@@ -128,7 +128,7 @@ FOnQuartzCommandEventBP EventDelegate; // optional BP delegate on quantization e
 AC->PlayQuantized(GetWorld(), Clock, Boundary, EventDelegate);
 ```
 
-`PlayQuantized` is declared `AudioComponent.h`:521. The clock ticks independently
+`PlayQuantized` is declared `AudioComponent.h`:522. The clock ticks independently
 of frame rate, producing accurate musical events even under frame time spikes.
 Use `UQuartzSubsystem::FindClockHandle` to retrieve a named clock from another
 actor or subsystem.
@@ -144,7 +144,7 @@ Components created via `SpawnSound2D` optionally persist across level transition
 ## Version notes
 
 - `FAudioComponentParam` (the old USTRUCT-based parameter system) was deprecated in
-  UE 5.0 with `UE_DEPRECATED(5.0, ...)` in `AudioComponent.h`:133. Use
+  UE 5.0 with `UE_DEPRECATED(5.0, ...)` in `AudioComponent.h`:134. Use
   `FAudioParameter` / the `SetXParameter` family instead.
 - `PlayQuantized` was added in UE 5.0 alongside the Quartz system.
 - `SetHighPassFilterEnabled` / `SetHighPassFilterFrequency` require the Audio Mixer

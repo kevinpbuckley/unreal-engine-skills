@@ -60,7 +60,7 @@ control transforms at runtime.
 
 ### Placing Control Rig in an AnimGraph
 
-The AnimGraph node `FAnimNode_ControlRig` (`AnimNode_ControlRig.h`:21) integrates a
+The AnimGraph node `FAnimNode_ControlRig` (`AnimNode_ControlRig.h`:22) integrates a
 `UControlRig` into an Animation Blueprint. It accepts a source pose, drives the rig's
 Forward Solve each frame, and outputs the modified pose.
 
@@ -76,7 +76,7 @@ then wire AnimBP logic (traces, curve reads) into those pins each frame.
 ### Runtime access via UControlRigComponent
 
 For actors that need Control Rig outside an AnimBP (e.g., a prop driven by game code),
-attach a `UControlRigComponent` (`ControlRigComponent.h`:175). It hosts the rig, maps
+attach a `UControlRigComponent` (`ControlRigComponent.h`:176). It hosts the rig, maps
 scene components to rig elements, and ticks the solve each frame independently.
 
 ```cpp
@@ -109,7 +109,7 @@ control transforms back to bones. From C++, retrieve the running rig via
 
 ### Mental model
 
-An **IK Rig** (`UIKRigDefinition`, `IKRigDefinition.h`:206) is an asset bound to a
+An **IK Rig** (`UIKRigDefinition`, `IKRigDefinition.h`:207) is an asset bound to a
 skeleton that holds:
 - **Goals** (`UIKRigEffectorGoal`) — named effector points with position/rotation targets.
 - **Solvers** — ordered stack of `FIKRigSolverBase` subclasses that pull bones toward
@@ -125,7 +125,7 @@ Available solvers in `Plugins/Animation/IKRig/Source/IKRig/Public/Rig/Solvers/`:
 
 ### Driving IK goals at runtime via UIKRigComponent
 
-Attach a `UIKRigComponent` (`IKRigComponent.h`:14) to the character actor. It implements
+Attach a `UIKRigComponent` (`IKRigComponent.h`:15) to the character actor. It implements
 `IIKGoalCreatorInterface`, so `FAnimNode_IKRig` automatically discovers and reads its goals.
 
 ```cpp
@@ -166,7 +166,7 @@ already-computed base pose.
 
 ### Mental model
 
-An **IK Retargeter** (`UIKRetargeter`, `IKRetargeter.h`:70) links a *source* `UIKRigDefinition`
+An **IK Retargeter** (`UIKRetargeter`, `IKRetargeter.h`:71) links a *source* `UIKRigDefinition`
 to a *target* `UIKRigDefinition`. It matches named **retarget chains** (spine, arm-left,
 leg-right…) by fuzzy name and transfers motion proportionally, compensating for different
 bone lengths and proportions.
@@ -180,7 +180,7 @@ Workflow:
 
 ### Runtime retargeting: FAnimNode_RetargetPoseFromMesh
 
-`FAnimNode_RetargetPoseFromMesh` (`AnimNode_RetargetPoseFromMesh.h`:28) retargets the pose
+`FAnimNode_RetargetPoseFromMesh` (`AnimNode_RetargetPoseFromMesh.h`:29) retargets the pose
 of a *source* skeletal mesh component onto the current character in real time. The source
 mesh component must tick before the target's AnimBP.
 
@@ -270,28 +270,28 @@ blend, before output.
 ## References & source material
 
 Engine source (UE 5.9 — all paths under `Engine/Plugins/Animation/`):
-- `ControlRig/Source/ControlRig/Public/ControlRig.h`:63 — `UControlRig` class declaration.
-- `ControlRig/Source/ControlRig/Public/ControlRig.h`:213 — `GetHierarchy()`.
-- `ControlRig/Source/ControlRig/Public/ControlRig.h`:287 — `Execute(const FName&)`.
-- `ControlRig/Source/ControlRig/Public/ControlRig.h`:353 — `SetControlValue<T>()`.
-- `ControlRig/Source/ControlRig/Public/AnimNode_ControlRig.h`:21 — `FAnimNode_ControlRig`.
-- `ControlRig/Source/ControlRig/Public/ControlRigComponent.h`:175 — `UControlRigComponent`.
+- `ControlRig/Source/ControlRig/Public/ControlRig.h`:64 — `UControlRig` class declaration.
+- `ControlRig/Source/ControlRig/Public/ControlRig.h`:214 — `GetHierarchy()`.
+- `ControlRig/Source/ControlRig/Public/ControlRig.h`:288 — `Execute(const FName&)`.
+- `ControlRig/Source/ControlRig/Public/ControlRig.h`:354 — `SetControlValue<T>()`.
+- `ControlRig/Source/ControlRig/Public/AnimNode_ControlRig.h`:22 — `FAnimNode_ControlRig`.
+- `ControlRig/Source/ControlRig/Public/ControlRigComponent.h`:176 — `UControlRigComponent`.
 - `ControlRig/Source/ControlRig/Public/ModularRig.h` — `UModularRig`, `FRigModuleInstance`.
-- `ControlRig/Source/ControlRig/Public/Units/RigUnit.h`:59 — `FRigUnit` base struct.
-- `ControlRig/Source/ControlRig/Public/Rigs/RigHierarchy.h`:199 — `URigHierarchy`.
-- `ControlRig/Source/ControlRig/Public/Rigs/RigHierarchy.h`:2525 — `GetLocalTransform()`.
-- `ControlRig/Source/ControlRig/Public/Rigs/RigHierarchy.h`:2574 — `SetLocalTransform()`.
-- `ControlRig/Source/ControlRig/Public/Rigs/RigHierarchy.h`:2623 — `GetGlobalTransform()`.
-- `IKRig/Source/IKRig/Public/Rig/IKRigDefinition.h`:134 — `FBoneChain`.
-- `IKRig/Source/IKRig/Public/Rig/IKRigDefinition.h`:165 — `FRetargetDefinition`.
-- `IKRig/Source/IKRig/Public/Rig/IKRigDefinition.h`:206 — `UIKRigDefinition`.
-- `IKRig/Source/IKRig/Public/Rig/Solvers/IKRigFullBodyIK.h`:15 — `FIKRigFBIKGoalSettings` (FBIK solver settings).
-- `IKRig/Source/IKRig/Public/Rig/Solvers/IKRigLimbSolver.h`:34 — `FIKRigLimbSolver`.
-- `IKRig/Source/IKRig/Public/Retargeter/IKRetargeter.h`:32 — `FIKRetargetPose`.
-- `IKRig/Source/IKRig/Public/Retargeter/IKRetargeter.h`:70 — `UIKRetargeter`.
-- `IKRig/Source/IKRig/Public/AnimNodes/AnimNode_IKRig.h`:22 — `FAnimNode_IKRig`.
-- `IKRig/Source/IKRig/Public/AnimNodes/AnimNode_RetargetPoseFromMesh.h`:28 — `FAnimNode_RetargetPoseFromMesh`.
-- `IKRig/Source/IKRig/Public/ActorComponents/IKRigComponent.h`:14 — `UIKRigComponent`.
+- `ControlRig/Source/ControlRig/Public/Units/RigUnit.h`:60 — `FRigUnit` base struct.
+- `ControlRig/Source/ControlRig/Public/Rigs/RigHierarchy.h`:200 — `URigHierarchy`.
+- `ControlRig/Source/ControlRig/Public/Rigs/RigHierarchy.h`:2526 — `GetLocalTransform()`.
+- `ControlRig/Source/ControlRig/Public/Rigs/RigHierarchy.h`:2575 — `SetLocalTransform()`.
+- `ControlRig/Source/ControlRig/Public/Rigs/RigHierarchy.h`:2624 — `GetGlobalTransform()`.
+- `IKRig/Source/IKRig/Public/Rig/IKRigDefinition.h`:135 — `FBoneChain`.
+- `IKRig/Source/IKRig/Public/Rig/IKRigDefinition.h`:166 — `FRetargetDefinition`.
+- `IKRig/Source/IKRig/Public/Rig/IKRigDefinition.h`:207 — `UIKRigDefinition`.
+- `IKRig/Source/IKRig/Public/Rig/Solvers/IKRigFullBodyIK.h`:16 — `FIKRigFBIKGoalSettings` (FBIK solver settings).
+- `IKRig/Source/IKRig/Public/Rig/Solvers/IKRigLimbSolver.h`:35 — `FIKRigLimbSolver`.
+- `IKRig/Source/IKRig/Public/Retargeter/IKRetargeter.h`:33 — `FIKRetargetPose`.
+- `IKRig/Source/IKRig/Public/Retargeter/IKRetargeter.h`:71 — `UIKRetargeter`.
+- `IKRig/Source/IKRig/Public/AnimNodes/AnimNode_IKRig.h`:23 — `FAnimNode_IKRig`.
+- `IKRig/Source/IKRig/Public/AnimNodes/AnimNode_RetargetPoseFromMesh.h`:29 — `FAnimNode_RetargetPoseFromMesh`.
+- `IKRig/Source/IKRig/Public/ActorComponents/IKRigComponent.h`:15 — `UIKRigComponent`.
 - `IKRig/Source/IKRig/Public/Rig/IKRigDataTypes.h` — `FIKRigGoal`, `EIKRigGoalSpace`.
 
 Official docs (UE 5.8, confirmed live):

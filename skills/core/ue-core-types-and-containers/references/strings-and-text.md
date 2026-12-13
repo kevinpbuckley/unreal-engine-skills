@@ -30,7 +30,7 @@ float  F   = FCString::Atof(*S);
 FString SF = FString::SanitizeFloat(3.14f);
 ```
 
-`TStringBuilder<N>` (`Misc/StringBuilder.h`:78, alias defined in `Containers/StringFwd.h`:32)
+`TStringBuilder<N>` (`Misc/StringBuilder.h`:78, alias defined in `Containers/StringFwd.h`:33)
 is a stack-backed string builder that avoids allocations for short outputs and is strongly
 preferred over repeated `FString` concatenation in hot paths.
 
@@ -47,7 +47,7 @@ The old `TWriteToString<N>` is deprecated as of UE 5.3; use `TStringBuilder<N>`.
 
 ## FName
 
-`FName` (`UObject/NameTypes.h`:631) is an interned, case-insensitive identifier. The engine
+`FName` (`UObject/NameTypes.h`:632) is an interned, case-insensitive identifier. The engine
 maintains a global name table; each `FName` stores an index and instance number rather than
 character data. Comparison is O(1).
 
@@ -72,7 +72,7 @@ FName FromStr(*SomeFString);            // FString → FName
 
 ## FText
 
-`FText` (`Internationalization/Text.h`:406) is the localization-aware display string. Any
+`FText` (`Internationalization/Text.h`:407) is the localization-aware display string. Any
 text a player sees must go through `FText`. It supports plural forms, number/date formatting
 per culture, and string tables.
 
@@ -101,7 +101,7 @@ bool Same = TextA.EqualTo(TextB);                    // EqualTo:599
 ### String tables
 
 Prefer external string tables for large games. Reference a key with
-`FText::FromStringTable(TableId, KEY)` (`Text.h`:510). This separates all translatable text
+`FText::FromStringTable(TableId, KEY)` (`Text.h`:511). This separates all translatable text
 from code.
 
 ---

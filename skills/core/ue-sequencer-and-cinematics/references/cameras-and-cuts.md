@@ -117,7 +117,7 @@ sequence end:
 - Whether to restore the original view target on stop.
 - Aspect ratio axis constraint override.
 
-Passed through `ALevelSequenceActor::CameraSettings` (`LevelSequenceActor.h`:99).
+Passed through `ALevelSequenceActor::CameraSettings` (`LevelSequenceActor.h`:100).
 
 ## Practical patterns
 

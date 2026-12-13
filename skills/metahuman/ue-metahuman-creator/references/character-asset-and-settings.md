@@ -104,7 +104,7 @@ groom wardrobe items in palette slots (see palette reference).
 
 ## Skin settings
 
-`FMetaHumanCharacterSkinSettings` (`MetaHumanCharacterSkin.h`:340):
+`FMetaHumanCharacterSkinSettings` (`MetaHumanCharacterSkin.h`:341):
 
 - `Skin` — `FMetaHumanCharacterSkinProperties`: `U` (0..1 lightness; 0 = light), `V`
   (0..1 redness), `BodyBias`/`BodyGain` (VisibleAnywhere, texture-synthesis internals),
@@ -219,7 +219,7 @@ Lighting maps are `Content/LightingEnvironments/*.umap`; custom presets are regi
 
 ## Assembly settings stored on the asset
 
-`FMetaHumanCharacterAssemblySettings` (`MetaHumanCharacterAssemblySettings.h`:22) remembers
+`FMetaHumanCharacterAssemblySettings` (`MetaHumanCharacterAssemblySettings.h`:23) remembers
 the last Assemble-tool choices: `PipelineType` (`EMetaHumanDefaultPipelineType`:
 `Cinematic` "UE Cine (Complete)", `Optimized` "UE Optimized", `UEFN` "UEFN Export"),
 `PipelineQuality` (`EMetaHumanQualityLevel`: `Low`, `Medium`, `High`, `Cinematic`),
@@ -233,35 +233,35 @@ the last Assemble-tool choices: `PipelineType` (`EMetaHumanDefaultPipelineType`:
 ## Source references (UE 5.9)
 
 Under `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacter/Public/`:
-- `MetaHumanCharacter.h`:29 — `EMetaHumanCharacterRigState`.
-- `MetaHumanCharacter.h`:40 — `FMetaHumanCharacterAssetsSection`.
-- `MetaHumanCharacter.h`:88 — `FMetaHumanCharacterFaceEvaluationSettings`.
-- `MetaHumanCharacter.h`:119 — `FMetaHumanCharacterTextureInfo`.
-- `MetaHumanCharacter.h`:162 — `FMetaHumanCharacterHeadModelSettings`.
-- `MetaHumanCharacter.h`:206 — `UMetaHumanCharacter`; bulk-data API lines 235–378; UPROPERTYs lines 383–465.
-- `MetaHumanCharacterSkin.h`:14 — `FMetaHumanCharacterSkinProperties`.
-- `MetaHumanCharacterSkin.h`:88 — `EMetaHumanCharacterFrecklesMask`; 100 — `FMetaHumanCharacterFrecklesProperties`.
-- `MetaHumanCharacterSkin.h`:136 — `FMetaHumanCharacterAccentRegions`.
-- `MetaHumanCharacterSkin.h`:166 — `EMetaHumanCharacterSkinPreviewMaterial`.
-- `MetaHumanCharacterSkin.h`:262 — `ERequestTextureResolution`; 271 — `FMetaHumanCharacterTextureSourceResolutions`.
-- `MetaHumanCharacterSkin.h`:312 — `FMetaHumanCharacterTextureMaterialOverrides`.
-- `MetaHumanCharacterSkin.h`:340 — `FMetaHumanCharacterSkinSettings`.
-- `MetaHumanCharacterEyes.h`:17 — `EMetaHumanCharacterEyesIrisPattern`; 34 — `FMetaHumanCharacterEyeIrisProperties`.
-- `MetaHumanCharacterEyes.h`:124 — pupil; 147 — sclera; 193 — cornea; 220 — `FMetaHumanCharacterEyeProperties`.
-- `MetaHumanCharacterEyes.h`:241 — `FMetaHumanCharacterEyesSettings`.
-- `MetaHumanCharacterEyes.h`:256 — `EMetaHumanCharacterEyelashesType`; 271 — `FMetaHumanCharacterEyelashesProperties`.
-- `MetaHumanCharacterMakeup.h`:10 — foundation; 49 — `EMetaHumanCharacterEyeMakeupType`; 66 — eyes; 118 — blush; 161 — lips; 196 — `FMetaHumanCharacterMakeupSettings`.
-- `MetaHumanCharacterTeeth.h`:10 — `EMetaHumanCharacterTeethType`; 28 — `FMetaHumanCharacterTeethProperties`.
-- `MetaHumanCharacterViewport.h`:12 — `EMetaHumanCharacterEnvironment`; 34 — `EMetaHumanCharacterLOD`; 77 — `FMetaHumanCharacterViewportSettings`.
-- `MetaHumanCharacterAssemblySettings.h`:14 — `EMetaHumanDefaultPipelineType`; 22 — `FMetaHumanCharacterAssemblySettings`.
-- `MetaHumanCharacterGeneratedAssets.h`:27 — `FMetaHumanCharacterGeneratedAssets`.
+- `MetaHumanCharacter.h`:30 — `EMetaHumanCharacterRigState`.
+- `MetaHumanCharacter.h`:41 — `FMetaHumanCharacterAssetsSection`.
+- `MetaHumanCharacter.h`:89 — `FMetaHumanCharacterFaceEvaluationSettings`.
+- `MetaHumanCharacter.h`:120 — `FMetaHumanCharacterTextureInfo`.
+- `MetaHumanCharacter.h`:163 — `FMetaHumanCharacterHeadModelSettings`.
+- `MetaHumanCharacter.h`:207 — `UMetaHumanCharacter`; bulk-data API lines 235–378; UPROPERTYs lines 383–465.
+- `MetaHumanCharacterSkin.h`:15 — `FMetaHumanCharacterSkinProperties`.
+- `MetaHumanCharacterSkin.h`:89 — `EMetaHumanCharacterFrecklesMask`; 101 — `FMetaHumanCharacterFrecklesProperties`.
+- `MetaHumanCharacterSkin.h`:137 — `FMetaHumanCharacterAccentRegions`.
+- `MetaHumanCharacterSkin.h`:167 — `EMetaHumanCharacterSkinPreviewMaterial`.
+- `MetaHumanCharacterSkin.h`:263 — `ERequestTextureResolution`; 272 — `FMetaHumanCharacterTextureSourceResolutions`.
+- `MetaHumanCharacterSkin.h`:313 — `FMetaHumanCharacterTextureMaterialOverrides`.
+- `MetaHumanCharacterSkin.h`:341 — `FMetaHumanCharacterSkinSettings`.
+- `MetaHumanCharacterEyes.h`:18 — `EMetaHumanCharacterEyesIrisPattern`; 35 — `FMetaHumanCharacterEyeIrisProperties`.
+- `MetaHumanCharacterEyes.h`:125 — pupil; 148 — sclera; 194 — cornea; 221 — `FMetaHumanCharacterEyeProperties`.
+- `MetaHumanCharacterEyes.h`:242 — `FMetaHumanCharacterEyesSettings`.
+- `MetaHumanCharacterEyes.h`:257 — `EMetaHumanCharacterEyelashesType`; 272 — `FMetaHumanCharacterEyelashesProperties`.
+- `MetaHumanCharacterMakeup.h`:11 — foundation; 50 — `EMetaHumanCharacterEyeMakeupType`; 67 — eyes; 119 — blush; 162 — lips; 197 — `FMetaHumanCharacterMakeupSettings`.
+- `MetaHumanCharacterTeeth.h`:11 — `EMetaHumanCharacterTeethType`; 29 — `FMetaHumanCharacterTeethProperties`.
+- `MetaHumanCharacterViewport.h`:13 — `EMetaHumanCharacterEnvironment`; 35 — `EMetaHumanCharacterLOD`; 78 — `FMetaHumanCharacterViewportSettings`.
+- `MetaHumanCharacterAssemblySettings.h`:15 — `EMetaHumanDefaultPipelineType`; 23 — `FMetaHumanCharacterAssemblySettings`.
+- `MetaHumanCharacterGeneratedAssets.h`:28 — `FMetaHumanCharacterGeneratedAssets`.
 
 Under `Engine/Plugins/MetaHuman/MetaHumanCoreTechLib/Source/MetaHumanCoreTechLib/Public/`:
-- `MetaHumanCharacterBodyIdentity.h`:31 — `EMetaHumanCharacterBodyFitOptions`; 39 — `FConformBodyParams`.
-- `MetaHumanCharacterBodyIdentity.h`:89 — `FMetaHumanCharacterBodyConstraint`.
-- `MetaHumanCharacterBodyIdentity.h`:123 — `FMetaHumanCharacterBodyIdentity::FState` (`GetBodyConstraints`, `EvaluateBodyConstraints`).
-- `MetaHumanCharacterIdentity.h`:41 — `EAlignmentOptions`; 52 — `FFitToTargetOptions`; 166 — `FMetaHumanCharacterIdentity::FState`.
+- `MetaHumanCharacterBodyIdentity.h`:32 — `EMetaHumanCharacterBodyFitOptions`; 40 — `FConformBodyParams`.
+- `MetaHumanCharacterBodyIdentity.h`:90 — `FMetaHumanCharacterBodyConstraint`.
+- `MetaHumanCharacterBodyIdentity.h`:124 — `FMetaHumanCharacterBodyIdentity::FState` (`GetBodyConstraints`, `EvaluateBodyConstraints`).
+- `MetaHumanCharacterIdentity.h`:42 — `EAlignmentOptions`; 53 — `FFitToTargetOptions`; 167 — `FMetaHumanCharacterIdentity::FState`.
 
 Under `Engine/Plugins/MetaHuman/MetaHumanSDK/Source/MetaHumanSDKRuntime/Public/`:
-- `MetaHumanTypes.h`:53 — `EMetaHumanQualityLevel` (`EFaceTextureType`, `EBodyTextureType` earlier in the same file).
-- `MetaHumanBodyType.h`:10 — `EMetaHumanBodyType`.
+- `MetaHumanTypes.h`:54 — `EMetaHumanQualityLevel` (`EFaceTextureType`, `EBodyTextureType` earlier in the same file).
+- `MetaHumanBodyType.h`:11 — `EMetaHumanBodyType`.

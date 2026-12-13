@@ -25,7 +25,7 @@ CORE_API void AsyncTask(ENamedThreads::Type Thread, TUniqueFunction<void()> Func
 `Async` returns a `TFuture<ResultType>`. The future can be stored and `.Get()` called
 later (blocking) or a completion callback attached (non-blocking) via the third parameter.
 
-`EAsyncExecution` values (verified: `Async.h`:27-53):
+`EAsyncExecution` values (verified: `Async.h`:28-54):
 
 | Value | When to use |
 |---|---|
@@ -37,7 +37,7 @@ later (blocking) or a completion callback attached (non-blocking) via the third 
 
 `AsyncTask(ENamedThreads::GameThread, Lambda)` is the idiomatic way to hop back to the
 game thread from a worker. `ENamedThreads` is a namespace with `int32` enum values
-(verified: `TaskGraphInterfaces.h`:54), including `GameThread`, `RHIThread`, `AnyThread`,
+(verified: `TaskGraphInterfaces.h`:55), including `GameThread`, `RHIThread`, `AnyThread`,
 and priority-combined values like `AnyNormalThreadNormalTask`.
 
 ## TFuture / TPromise
@@ -58,7 +58,7 @@ Promise.SetValue(42);
 int32 Val = Future.Get();   // blocks until ready
 ```
 
-`TFuture` is **movable-only** (copy is deleted — verified: `Future.h`:400-402). Do not
+`TFuture` is **movable-only** (copy is deleted — verified: `Future.h`:401-403). Do not
 store a `TFuture` in a `UPROPERTY`; store plain data or use a `TSharedPtr` wrapper.
 
 `Async` wires the promise internally — callers usually only hold the returned `TFuture`.
@@ -183,7 +183,7 @@ FTask Parent = Launch(UE_SOURCE_LOCATION, []
 
 ### Pipes (serialized access)
 
-`FPipe` (verified: `Tasks/Pipe.h`:28) enforces sequential (non-concurrent) execution of
+`FPipe` (verified: `Tasks/Pipe.h`:29) enforces sequential (non-concurrent) execution of
 tasks that access a shared resource:
 
 ```cpp

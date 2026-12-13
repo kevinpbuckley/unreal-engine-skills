@@ -12,7 +12,7 @@ agent, see [execute-python-toolset.md](execute-python-toolset.md).
 
 ## How the `unreal` module is generated
 
-The Python plugin (`IPythonScriptPlugin`, `Source/PythonScriptPlugin/Public/IPythonScriptPlugin.h:15`)
+The Python plugin (`IPythonScriptPlugin`, `Source/PythonScriptPlugin/Public/IPythonScriptPlugin.h:16`)
 generates the `unreal` module at editor startup by reflecting everything currently exposed
 to Blueprints. It is **not** pre-generated; it automatically includes any class or function
 that is `BlueprintCallable`, `BlueprintPure`, `BlueprintAssignable`, `BlueprintReadWrite`,
@@ -27,10 +27,12 @@ module at all: `unreal.SubsystemBlueprintLibrary` raises `module 'unreal' has no
 (see *Enums*). Before guessing a name, check what this editor session really has (the 5.9
 `search_symbols` / `get_symbol` tools, or `dir(unreal.X)` / `help(unreal.X)`).
 
-The plugin embeds Python 3.11 (`Engine/Binaries/ThirdParty/Python3/Win64/python311.dll` in a
-5.9 install). It runs in isolated mode by default — `PYTHONPATH`/`PYTHONHOME` are ignored;
+The plugin embeds Python 3.13 in the 5.9.0 release
+(`Engine/Binaries/ThirdParty/Python3/3.13/Win64/python313.dll`; UE 5.8 and the 5.9 previews
+embedded 3.11 in the unversioned `Python3/Win64` folder). It runs in isolated mode by
+default — `PYTHONPATH`/`PYTHONHOME` are ignored;
 only `UE_PYTHONPATH` is added to `sys.path` regardless of isolation setting.
-(`PythonScriptPluginSettings.h:81` `bIsolateInterpreterEnvironment`).
+(`PythonScriptPluginSettings.h:95` `bIsolateInterpreterEnvironment`).
 
 ---
 
@@ -50,7 +52,7 @@ only `UE_PYTHONPATH` is added to `sys.path` regardless of isolation setting.
 | `FName` / `FText` | `unreal.Name` / `unreal.Text` | Accept `str` on input; reads return the wrapper, which is **not** a `str` |
 
 Override the generated Python name with `meta = (ScriptName = "my_name")`
-(`ObjectMacros.h:1285`). Several names can be given separated by `;`; the first is the
+(`ObjectMacros.h:1286`). Several names can be given separated by `;`; the first is the
 Python name and the rest are deprecated aliases (`ScriptName="GetNumLods;GetNumLODs"` →
 `get_num_lods`).
 
@@ -253,19 +255,24 @@ which need a project helper): [soft-references.md](soft-references.md).
 
 ```python
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
-les.load_level("/Game/Maps/MyMap")                                          # FAIL policy
-les.load_level("/Game/Maps/MyMap", unreal.LevelEditorUnsavedChangesPolicy.DISCARD)
+les.load_level("/Game/Maps/MyMap")                                          # default: DISCARD
+les.load_level("/Game/Maps/MyMap", unreal.LevelEditorUnsavedChangesPolicy.FAIL)
 les.load_level("/Game/Maps/MyMap", unreal.LevelEditorUnsavedChangesPolicy.SAVE)
 ```
 
-- `ULevelEditorSubsystem::LoadLevel(AssetPath, UnsavedChangesPolicy = Fail)` is new in 5.9
-  (`Editor/LevelEditor/Public/LevelEditorSubsystem.h:210`, enum `ELevelEditorUnsavedChangesPolicy`
-  at :39). With the default `FAIL` it refuses to load and raises a script error naming the
-  dirty map packages — including a `/Temp/...` level your own script created, which gave 13
-  failed `load_level` calls in the jam (`There are unsaved level changes in /Temp/...`).
-  `SAVE` saves (and checks out) first; `DISCARD` loses the changes. Use `DISCARD` only for
-  levels you made; never discard someone else's unsaved map. `unreal.UnsavedChangesPolicy`
-  does not exist.
+- `ULevelEditorSubsystem::LoadLevel(AssetPath, UnsavedChangesPolicy = Discard)`
+  (`Editor/LevelEditor/Public/LevelEditorSubsystem.h:226`, enum `ELevelEditorUnsavedChangesPolicy`
+  at :40): the policy argument is new in 5.9. **In the 5.9.0 release the default is
+  `DISCARD`**: a bare `load_level(path)` loses unsaved level changes without a prompt, as it
+  did before the policy existed. The 5.9 previews defaulted to `FAIL`, so a script written
+  against them may count on a refusal that no longer happens: pass the policy you mean.
+- `FAIL` refuses to load and raises a script error naming the dirty map packages (`There are
+  unsaved level changes in /Temp/...`), including a `/Temp/...` level your own script created.
+  `SAVE` saves (and checks out) first and raises an error when it cannot, for example for a
+  level that was never saved. `DISCARD` loses the changes: use it only for levels you made,
+  never on someone else's unsaved map. `unreal.UnsavedChangesPolicy` does not exist. The
+  editor's `LevelToolset.LoadLevel` tool has its own default, which is still `Fail`
+  ([execute-python-toolset.md](execute-python-toolset.md)).
 - `les.new_level(path)` closes the current level without saving or prompting (5.9, observed
   in the jam). With the path of the level already open it silently keeps that level: use a
   unique `/Temp/<Name>_<ms>` and check `get_editor_world().get_path_name()` afterwards.
@@ -285,7 +292,7 @@ les.load_level("/Game/Maps/MyMap", unreal.LevelEditorUnsavedChangesPolicy.SAVE)
 - `unreal.Package` has **no** `set_dirty_flag`, `is_dirty` or `mark_package_dirty`.
 - **Inspect:** `unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages()` and
   `get_dirty_map_packages()` (lists of `Package`; `p.get_name()` gives the path)
-  (`Editor/UnrealEd/Public/FileHelpers.h:136-144`).
+  (`Editor/UnrealEd/Public/FileHelpers.h:137-145`).
 - **Mark:** call `obj.modify()` before editing an object (it marks its package dirty and
   records it for undo), or use `set_editor_property`, which does the same.
 - **Save regardless of the flag:** `unreal.EditorAssetLibrary.save_asset(path,
@@ -362,7 +369,7 @@ unreal.log_error("Fatal script error")
 
 ## Running Python from C++
 
-`IPythonScriptPlugin::ExecPythonCommand(Command)` (`:58`) executes a Python string
+`IPythonScriptPlugin::ExecPythonCommand(Command)` (`:59`) executes a Python string
 synchronously. For richer control use `ExecPythonCommandEx(FPythonCommandEx&)` which
 exposes `EPythonCommandExecutionMode` and `EPythonFileExecutionScope`.
 
@@ -387,7 +394,7 @@ File scopes:
 
 ## Commandlet invocation
 
-`UPythonScriptCommandlet` (`PythonScriptCommandlet.h:10`) runs a script headlessly:
+`UPythonScriptCommandlet` (`PythonScriptCommandlet.h:11`) runs a script headlessly:
 
 ```
 UnrealEditor-Cmd.exe "Project.uproject" -run=pythonscript -script="path/to/script.py"
@@ -416,10 +423,10 @@ the 5.9 MCP server, or it fights the open editor for the port.
 Scripts can be registered to run every time the editor loads the project:
 
 - **Project Settings → Plugins → Python → Startup Scripts**
-  (`UPythonScriptPluginSettings::StartupScripts`, `PythonScriptPluginSettings.h:67`)
+  (`UPythonScriptPluginSettings::StartupScripts`, `PythonScriptPluginSettings.h:81`)
 - **`init_unreal.py`** placed in any `Content/Python` folder of the project or an enabled
   plugin — auto-detected and run before startup scripts.
-- **Additional paths** for `sys.path`: `AdditionalPaths` setting (`:71`) or the
+- **Additional paths** for `sys.path`: `AdditionalPaths` setting (`:85`) or the
   `UE_PYTHONPATH` environment variable (always parsed, even in isolation mode).
 
 ---
@@ -435,10 +442,10 @@ static FVector ScaleUniform(const FVector& V, float Scale);
 // Python: my_vec.scale_uniform(2.0)   — method on FVector
 ```
 
-`ScriptMethodSelfReturn` (`ObjectMacros.h:1726`): for structs, indicates the function
+`ScriptMethodSelfReturn` (`ObjectMacros.h:1727`): for structs, indicates the function
 overwrites the calling struct value (equivalent to `UPARAM(ref)` semantics).
 
-`ScriptMethodMutable` (`ObjectMacros.h:1729`): treat the first const-ref argument as
+`ScriptMethodMutable` (`ObjectMacros.h:1730`): treat the first const-ref argument as
 mutable (equivalent to `UPARAM(ref)` for the struct input).
 
 A function you need from Python but that is `BlueprintInternalUseOnly`, protected, or not a
@@ -455,17 +462,17 @@ Preferences → Python. When enabled, stubs are written to:
 <ProjectDir>/Intermediate/PythonStub/
 ```
 Point your IDE's Python interpreter to this path for full `unreal.*` autocomplete.
-See `PythonScriptPluginSettings.h:91` (`bDeveloperMode`) and the README in
+See `PythonScriptPluginSettings.h:105` (`bDeveloperMode`) and the README in
 `Engine/Plugins/Experimental/PythonScriptPlugin/SphinxDocs/`.
 
 ---
 
 ## Key source files
 
-- `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Public/IPythonScriptPlugin.h` — `IPythonScriptPlugin`:15, `ExecPythonCommand`:58, `IsPythonInitialized`:40
-- `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Public/PythonScriptTypes.h` — `EPythonCommandExecutionMode`:63, `EPythonFileExecutionScope`:75, `FPythonCommandEx`:99
-- `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PythonScriptCommandlet.h` — `UPythonScriptCommandlet`:10
-- `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PythonScriptPluginSettings.h` — `StartupScripts`:67, `AdditionalPaths`:71, `bIsolateInterpreterEnvironment`:81, `bDeveloperMode`:91
+- `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Public/IPythonScriptPlugin.h` — `IPythonScriptPlugin`:16, `ExecPythonCommand`:59, `IsPythonInitialized`:41
+- `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Public/PythonScriptTypes.h` — `EPythonCommandExecutionMode`:64, `EPythonFileExecutionScope`:76, `FPythonCommandEx`:100
+- `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PythonScriptCommandlet.h` — `UPythonScriptCommandlet`:11
+- `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PythonScriptPluginSettings.h` — `StartupScripts`:81, `AdditionalPaths`:85, `bIsolateInterpreterEnvironment`:95, `bDeveloperMode`:105
 - `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PyEngine.cpp` — `get_world_subsystem`, `get_game_instance_subsystem`, `get_local_player_subsystem` (5.9)
 - `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PyEditor.cpp` — `get_engine_subsystem`, `get_editor_subsystem`
 - `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PyGenUtil.cpp` — `IsScriptExposedFunction` (what is left out), `IsScriptExposedEnumEntry` (hidden enum entries)
@@ -477,8 +484,8 @@ See `PythonScriptPluginSettings.h:91` (`bDeveloperMode`) and the README in
 - `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PyWrapperStruct.cpp` — `Cannot set ... on a temporary value`, `edit_property` / `modify_property` on structs
 - `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PyWrapperArray.cpp` — `edit`, `edit_each`, `modify` (5.9)
 - `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PyWrapperText.cpp` — `unreal.Text` methods (no `+`)
-- `Engine/Source/Editor/LevelEditor/Public/LevelEditorSubsystem.h` — `ELevelEditorUnsavedChangesPolicy`:39, `LoadLevel`:210, `NewLevel`:187
-- `Engine/Source/Editor/UnrealEd/Public/FileHelpers.h` — `UEditorLoadingAndSavingUtils::SaveDirtyPackages`:108, `GetDirtyMapPackages`:136, `GetDirtyContentPackages`:144, `UnloadPackages`:174
+- `Engine/Source/Editor/LevelEditor/Public/LevelEditorSubsystem.h` — `ELevelEditorUnsavedChangesPolicy`:40, `LoadLevel`:226 (default `Discard`), `NewLevel`:202
+- `Engine/Source/Editor/UnrealEd/Public/FileHelpers.h` — `UEditorLoadingAndSavingUtils::SaveDirtyPackages`:109, `GetDirtyMapPackages`:137, `GetDirtyContentPackages`:145, `UnloadPackages`:174
 - `Engine/Source/Runtime/Engine/Public/Subsystems/SubsystemBlueprintLibrary.h` — every getter `BlueprintInternalUseOnly`
-- `Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectMacros.h` — `ScriptName`:1285, `ScriptMethod`:1723, `ScriptMethodSelfReturn`:1726, `ScriptMethodMutable`:1729
-- `Engine/Source/Runtime/CoreUObject/Public/UObject/PropertyAccessUtil.h` — `EPropertyAccessChangeNotifyMode`:51
+- `Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectMacros.h` — `ScriptName`:1286, `ScriptMethod`:1724, `ScriptMethodSelfReturn`:1727, `ScriptMethodMutable`:1730
+- `Engine/Source/Runtime/CoreUObject/Public/UObject/PropertyAccessUtil.h` — `EPropertyAccessChangeNotifyMode`:52

@@ -26,7 +26,7 @@ then copies the solved hierarchy pose back to the anim graph's `FCompactPose`.
 
 ## URigHierarchy — element types
 
-`URigHierarchy` (`RigHierarchy.h`:199) is the data model for all rig elements. Every
+`URigHierarchy` (`RigHierarchy.h`:200) is the data model for all rig elements. Every
 element is identified by an `FRigElementKey` (an `FName` + `ERigElementType` pair).
 
 | Element type | Purpose |
@@ -43,10 +43,10 @@ Access transforms from C++:
 // Read a bone's current global transform
 URigHierarchy* Hier = ControlRig->GetHierarchy();
 FRigElementKey BoneKey(FName("foot_l"), ERigElementType::Bone);
-FTransform T = Hier->GetGlobalTransform(BoneKey);   // RigHierarchy.h:2623
+FTransform T = Hier->GetGlobalTransform(BoneKey);   // RigHierarchy.h:2624
 
 // Write a bone's local transform (non-initial, affects children)
-Hier->SetLocalTransform(BoneKey, NewLocal);          // RigHierarchy.h:2574
+Hier->SetLocalTransform(BoneKey, NewLocal);          // RigHierarchy.h:2575
 ```
 
 `GetLocalTransform` / `SetLocalTransform` operate in the element's parent space.
@@ -57,7 +57,7 @@ Pass `bInitial = true` to read/write the reference pose.
 
 ## Authoring a custom FRigUnit
 
-`FRigUnit` (`Units/RigUnit.h`:59) is the base struct for every graph node. Custom nodes
+`FRigUnit` (`Units/RigUnit.h`:60) is the base struct for every graph node. Custom nodes
 subclass it:
 
 ```cpp
@@ -154,7 +154,7 @@ and reconnect modules without opening the editor. The deprecated `GetRigModuleNa
 | `UControlRigComponent` on actor | Props, vehicles, non-character objects; rig runs independently of AnimBP |
 | `UControlRig::FindControlRigs()` | Querying rigs already running on an outer object (Sequencer, editor) |
 
-`UControlRigComponent` (`ControlRigComponent.h`:175) exposes `FControlRigComponentMappedElement`
+`UControlRigComponent` (`ControlRigComponent.h`:176) exposes `FControlRigComponentMappedElement`
 to bind arbitrary scene components or socket transforms as rig inputs or outputs.
 
 ---
@@ -176,19 +176,19 @@ to bind arbitrary scene components or socket transforms as rig inputs or outputs
 ## Source references (UE 5.9)
 
 All paths under `Engine/Plugins/Animation/ControlRig/Source/ControlRig/Public/`:
-- `ControlRig.h`:63 — `UControlRig` class.
-- `ControlRig.h`:213 — `GetHierarchy()`.
-- `ControlRig.h`:287 — `Execute(const FName&)`.
-- `ControlRig.h`:353 — `SetControlValue<T>()`.
-- `ControlRig.h`:360 — `GetControlValue()`.
-- `ControlRig.h`:472 — `OnPreConstruction_AnyThread()`, `OnPostConstruction_AnyThread()`.
-- `AnimNode_ControlRig.h`:21 — `FAnimNode_ControlRig`.
-- `AnimNode_ControlRig.h`:42 — `Evaluate_AnyThread()`.
-- `ControlRigComponent.h`:175 — `UControlRigComponent`.
+- `ControlRig.h`:64 — `UControlRig` class.
+- `ControlRig.h`:214 — `GetHierarchy()`.
+- `ControlRig.h`:288 — `Execute(const FName&)`.
+- `ControlRig.h`:354 — `SetControlValue<T>()`.
+- `ControlRig.h`:361 — `GetControlValue()`.
+- `ControlRig.h`:473 — `OnPreConstruction_AnyThread()`, `OnPostConstruction_AnyThread()`.
+- `AnimNode_ControlRig.h`:22 — `FAnimNode_ControlRig`.
+- `AnimNode_ControlRig.h`:43 — `Evaluate_AnyThread()`.
+- `ControlRigComponent.h`:176 — `UControlRigComponent`.
 - `ModularRig.h` — `UModularRig`, `FRigModuleInstance`, `FModuleInstanceHandle`.
-- `Units/RigUnit.h`:59 — `FRigUnit`.
-- `Rigs/RigHierarchy.h`:199 — `URigHierarchy`.
-- `Rigs/RigHierarchy.h`:2525 — `GetLocalTransform()`.
-- `Rigs/RigHierarchy.h`:2574 — `SetLocalTransform()`.
-- `Rigs/RigHierarchy.h`:2623 — `GetGlobalTransform()`.
+- `Units/RigUnit.h`:60 — `FRigUnit`.
+- `Rigs/RigHierarchy.h`:200 — `URigHierarchy`.
+- `Rigs/RigHierarchy.h`:2526 — `GetLocalTransform()`.
+- `Rigs/RigHierarchy.h`:2575 — `SetLocalTransform()`.
+- `Rigs/RigHierarchy.h`:2624 — `GetGlobalTransform()`.
 - `Rigs/RigHierarchyElements.h` — `FRigBaseElement`, `FRigControlElement`, `FRigElementKey`.

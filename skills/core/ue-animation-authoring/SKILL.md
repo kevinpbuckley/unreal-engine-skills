@@ -161,20 +161,20 @@ FTransform HandBind  = UAnimPoseExtensions::GetRefBonePose(Pose, TEXT("hand_r"),
 
 Engine source (5.8), paths under `Engine/Source/`:
 - `Runtime/Engine/Classes/Animation/AnimData/IAnimationDataController.h` —
-  `IAnimationDataController`:45, `OpenBracket`:109, `SetNumberOfFrames`:127,
-  `SetFrameRate`:176, `SetBoneTrackKeys`:238 (FVector3f/FQuat4f) and :253
+  `IAnimationDataController`:46, `OpenBracket`:110, `SetNumberOfFrames`:128,
+  `SetFrameRate`:179, `SetBoneTrackKeys`:249 (FVector3f/FQuat4f) and :264
   (FVector/FQuat).
-- `Runtime/Engine/Classes/Animation/AnimSequenceBase.h` — `GetController`:249.
+- `Runtime/Engine/Classes/Animation/AnimSequenceBase.h` — `GetController`:250.
 - `Runtime/Engine/Classes/Animation/AnimSequence.h` — `UAnimSequence`.
-- `Runtime/Engine/Classes/Animation/Skeleton.h` — `USkeleton`:296,
-  `GetReferenceSkeleton`:368.
-- `Editor/UnrealEd/Classes/Factories/AnimSequenceFactory.h` — `UAnimSequenceFactory`:18,
-  `TargetSkeleton`:23.
-- `Editor/UnrealEd/Classes/Factories/FbxImportUI.h` — `UFbxImportUI`:98,
-  `MeshTypeToImport`:113.
-- `Editor/AnimationBlueprintLibrary/Public/AnimPose.h` — `FAnimPoseEvaluationOptions`:52,
-  `FAnimPose`:87, `UAnimPoseExtensions`:158, `GetBonePose`:193, `GetRefBonePose`:216,
-  `GetAnimPoseAtFrame`:309, `EvaluateAnimationBlueprintWithInputPose`:320.
+- `Runtime/Engine/Classes/Animation/Skeleton.h` — `USkeleton`:297,
+  `GetReferenceSkeleton`:369.
+- `Editor/UnrealEd/Classes/Factories/AnimSequenceFactory.h` — `UAnimSequenceFactory`:19,
+  `TargetSkeleton`:24.
+- `Editor/UnrealEd/Classes/Factories/FbxImportUI.h` — `UFbxImportUI`:99,
+  `MeshTypeToImport`:114.
+- `Editor/AnimationBlueprintLibrary/Public/AnimPose.h` — `FAnimPoseEvaluationOptions`:53,
+  `FAnimPose`:88, `UAnimPoseExtensions`:159, `GetBonePose`:194, `GetRefBonePose`:217,
+  `GetAnimPoseAtFrame`:310, `EvaluateAnimationBlueprintWithInputPose`:321.
 
 Related skills: [ue-animation-system](../ue-animation-system/SKILL.md) for the runtime
 AnimInstance/AnimBP side; [ue-importing-content](../ue-importing-content/SKILL.md) for

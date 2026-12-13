@@ -59,7 +59,7 @@ When you call `FX->SetVariableFloat(TEXT("Intensity"), 1.5f)`, Niagara:
 1. Looks up the `FName` in the component's `FNiagaraUserRedirectionParameterStore`
    (`OverrideParameters` member, `NiagaraComponent.h`).
 2. If the parameter exists in the system's `ExposedParameters` store
-   (`UNiagaraSystem::GetExposedParameters`, `NiagaraSystem.h:368`), writes the value.
+   (`UNiagaraSystem::GetExposedParameters`, `NiagaraSystem.h:369`), writes the value.
 3. On the next simulation tick, the value is forwarded into the live system instance's parameter
    store and becomes visible to modules.
 

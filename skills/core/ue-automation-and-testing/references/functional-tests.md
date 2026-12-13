@@ -127,15 +127,15 @@ for functional tests to appear in the Automation tab.
 ## Source citations (UE 5.9)
 
 `Developer/FunctionalTesting/Classes/FunctionalTest.h`:
-- `AFunctionalTest`:249 — base class declaration.
-- `PrepareTest`:777 — virtual setup function.
-- `IsReady` / `IsReady_Implementation`:812–814 — ready-check.
-- `FinishTest`:678 — `(EFunctionalTestResult, FString)`.
-- `AddError`:659 — non-fatal error record.
-- `TimeLimit` / `PreparationTimeLimit`:358–362 — timeout properties.
-- `AutoDestroyActors`:391 — list managed by `AddActorToDestroyOnTestEnd`.
-- `EFunctionalTestResult`:195 — `Default`, `Invalid`, `Error`, `Running`, `Failed`,
+- `AFunctionalTest`:250 — base class declaration.
+- `PrepareTest`:778 — virtual setup function.
+- `IsReady` / `IsReady_Implementation`:813–815 — ready-check.
+- `FinishTest`:679 — `(EFunctionalTestResult, FString)`.
+- `AddError`:660 — non-fatal error record.
+- `TimeLimit` / `PreparationTimeLimit`:359–363 — timeout properties.
+- `AutoDestroyActors`:392 — list managed by `AddActorToDestroyOnTestEnd`.
+- `EFunctionalTestResult`:196 — `Default`, `Invalid`, `Error`, `Running`, `Failed`,
   `Succeeded`.
 
 `Developer/FunctionalTesting/Classes/FunctionalTest.h` also declares
-`UAutomationPerformaceHelper`:100 for per-test frame-time and GPU-budget recording.
+`UAutomationPerformaceHelper`:101 for per-test frame-time and GPU-budget recording.

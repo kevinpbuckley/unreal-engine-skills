@@ -138,7 +138,7 @@ verbosity. Enable `net.RPC.Debug 1` to see drops.
 
 ## Source references (UE 5.9)
 
-- `Runtime/Engine/Classes/GameFramework/Actor.h` — `HasAuthority` :1938, `GetLocalRole` :776,
-  `GetRemoteRole` :780, `bReplicates` :593.
+- `Runtime/Engine/Classes/GameFramework/Actor.h` — `HasAuthority` :1939, `GetLocalRole` :777,
+  `GetRemoteRole` :781, `bReplicates` :594.
 - Official doc — Remote Procedure Calls:
   <https://dev.epicgames.com/documentation/unreal-engine/remote-procedure-calls-in-unreal-engine>

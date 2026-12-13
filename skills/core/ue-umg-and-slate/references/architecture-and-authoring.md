@@ -13,12 +13,12 @@ root layout containing **named layers**, each a stack of activatable widgets. Co
 ships the building blocks:
 
 - `UCommonActivatableWidgetContainerBase`
-  (`Engine/Plugins/Runtime/CommonUI/Source/CommonUI/Public/Widgets/CommonActivatableWidgetContainer.h`:24)
-  — base container; `AddWidget<T>(Class)`:33 generates/pushes an activatable widget,
-  `RemoveWidget`:70 pops it.
-- `UCommonActivatableWidgetStack` (same header, :202) — LIFO stack; the top widget is
+  (`Engine/Plugins/Runtime/CommonUI/Source/CommonUI/Public/Widgets/CommonActivatableWidgetContainer.h`:25)
+  — base container; `AddWidget<T>(Class)`:34 generates/pushes an activatable widget,
+  `RemoveWidget`:71 pops it.
+- `UCommonActivatableWidgetStack` (same header, :203) — LIFO stack; the top widget is
   active, widgets below stay in the hierarchy but deactivate. Back/escape pops.
-- `UCommonActivatableWidgetQueue` (same header, :235) — FIFO queue; ideal for modal
+- `UCommonActivatableWidgetQueue` (same header, :236) — FIFO queue; ideal for modal
   dialogs and toasts shown one at a time.
 
 The **Lyra** sample (the canonical reference, not engine code) builds on this with a
@@ -109,8 +109,8 @@ public:
 ```
 
 Key pieces (`Engine/Plugins/Runtime/ModelViewViewModel/Source/ModelViewViewModel/Public/MVVMViewModelBase.h`):
-`UMVVMViewModelBase`:42, `UE_MVVM_BROADCAST_FIELD_VALUE_CHANGED`:16,
-`UE_MVVM_SET_PROPERTY_VALUE`:20. In the widget, add a Viewmodel in the **Viewmods**
+`UMVVMViewModelBase`:43, `UE_MVVM_BROADCAST_FIELD_VALUE_CHANGED`:17,
+`UE_MVVM_SET_PROPERTY_VALUE`:21. In the widget, add a Viewmodel in the **Viewmods**
 panel and create View Bindings (widget property ← viewmodel field) in the designer;
 choose a creation mode (Create Instance / Global collection / Resolver / Manual).
 
@@ -131,8 +131,8 @@ Best practices:
 
 UMG renders in **Slate units**, then applies one global DPI scale from project settings
 (`Engine/Source/Runtime/Engine/Classes/Engine/UserInterfaceSettings.h` —
-`UUserInterfaceSettings`:117, `UIScaleRule`:174, `UIScaleCurve`:189,
-`GetDPIScaleBasedOnSize`:224; config: Project Settings → Engine → User Interface).
+`UUserInterfaceSettings`:118, `UIScaleRule`:175, `UIScaleCurve`:190,
+`GetDPIScaleBasedOnSize`:225; config: Project Settings → Engine → User Interface).
 
 Rules that make UI survive every resolution:
 - **Pick one target resolution** (e.g. 1920×1080) and author *every* Widget Blueprint at
@@ -153,7 +153,7 @@ Rules that make UI survive every resolution:
 ## Safe zones
 
 TVs overscan; phones have notches and home bars. Wrap edge-anchored chrome in a
-`USafeZone` (`Engine/Source/Runtime/UMG/Public/Components/SafeZone.h`:28) — it pads its
+`USafeZone` (`Engine/Source/Runtime/UMG/Public/Components/SafeZone.h`:29) — it pads its
 child to the platform-reported safe area automatically. Pattern: root Canvas/Overlay →
 SafeZone → the HUD frame; full-bleed art (backgrounds, vignettes) stays *outside* the
 SafeZone. Test with the designer's device previews or `r.DebugSafeZone.TitleRatio` to
@@ -203,15 +203,15 @@ per-platform layout variants when a simple inset isn't enough.
 
 Engine source (UE 5.9, under `Engine/Source/` and `Engine/Plugins/`):
 - `Engine/Plugins/Runtime/CommonUI/Source/CommonUI/Public/Widgets/CommonActivatableWidgetContainer.h`
-  — `UCommonActivatableWidgetContainerBase`:24, `AddWidget`:33, `RemoveWidget`:70,
-  `UCommonActivatableWidgetStack`:202, `UCommonActivatableWidgetQueue`:235.
+  — `UCommonActivatableWidgetContainerBase`:25, `AddWidget`:34, `RemoveWidget`:71,
+  `UCommonActivatableWidgetStack`:203, `UCommonActivatableWidgetQueue`:236.
 - `Engine/Plugins/Runtime/ModelViewViewModel/Source/ModelViewViewModel/Public/MVVMViewModelBase.h`
-  — `UE_MVVM_BROADCAST_FIELD_VALUE_CHANGED`:16, `UE_MVVM_SET_PROPERTY_VALUE`:20,
-  `UMVVMViewModelBase`:42.
+  — `UE_MVVM_BROADCAST_FIELD_VALUE_CHANGED`:17, `UE_MVVM_SET_PROPERTY_VALUE`:21,
+  `UMVVMViewModelBase`:43.
 - `Engine/Source/Runtime/Engine/Classes/Engine/UserInterfaceSettings.h` —
-  `UUserInterfaceSettings`:117, `UIScaleRule`:174, `UIScaleCurve`:189,
-  `GetDPIScaleBasedOnSize`:224.
-- `Engine/Source/Runtime/UMG/Public/Components/SafeZone.h` — `USafeZone`:28.
+  `UUserInterfaceSettings`:118, `UIScaleRule`:175, `UIScaleCurve`:190,
+  `GetDPIScaleBasedOnSize`:225.
+- `Engine/Source/Runtime/UMG/Public/Components/SafeZone.h` — `USafeZone`:29.
 
 Official docs (verified):
 - UMG Best Practices —

@@ -9,7 +9,7 @@ Grounded in UE 5.8
 
 ## ELifetimeCondition — all COND_* values
 
-Defined in `Runtime/CoreUObject/Public/UObject/CoreNetTypes.h`:16.
+Defined in `Runtime/CoreUObject/Public/UObject/CoreNetTypes.h`:17.
 
 | Value | Replicates to… |
 |---|---|
@@ -59,11 +59,11 @@ void AMyActor::GetLifetimeReplicatedProps(
 }
 ```
 
-`FDoRepLifetimeParams` (`UnrealNetwork.h`:134) bundles `Condition`, `RepNotifyCondition`,
+`FDoRepLifetimeParams` (`UnrealNetwork.h`:135) bundles `Condition`, `RepNotifyCondition`,
 `bIsPushBased`, and (for Iris) `CreateAndRegisterReplicationFragmentFunction`.
 
 `DOREPLIFETIME_WITH_PARAMS_FAST` builds the `FRepPropertyDescriptor` at compile time
-(`UnrealNetwork.h`:231), eliminating the runtime property lookup — prefer it in high-scale actors.
+(`UnrealNetwork.h`:232), eliminating the runtime property lookup — prefer it in high-scale actors.
 Limitation: does not support C-style static arrays; use
 `DOREPLIFETIME_WITH_PARAMS_FAST_STATIC_ARRAY` for those.
 
@@ -103,7 +103,7 @@ Cost: you must call `MARK_PROPERTY_DIRTY_FROM_NAME` whenever you write to a push
 forgetting a write site silently skips replication.
 
 Push Model is controlled by the `WITH_PUSH_MODEL` compile flag
-(`PushModelMacros.h`:5). When `WITH_PUSH_MODEL = 0`, all `MARK_PROPERTY_DIRTY_*` macros are
+(`PushModelMacros.h`:6). When `WITH_PUSH_MODEL = 0`, all `MARK_PROPERTY_DIRTY_*` macros are
 no-ops — so you can adopt the pattern without risk in shipping builds that haven't enabled it.
 
 ### Enabling Push Model
@@ -154,7 +154,7 @@ marking the *struct* property dirty, not the field.
 COMPARE_ASSIGN_AND_MARK_PROPERTY_DIRTY(AMyActor, MyHealth, NewHealth, this);
 ```
 
-Defined in `PushModel.h`:466. Best for scalar types; avoid for large structs (memcmp cost).
+Defined in `PushModel.h`:467. Best for scalar types; avoid for large structs (memcmp cost).
 
 ## Iris replication system (UE 5.8)
 
@@ -162,10 +162,10 @@ Iris remains beta and opt-in in 5.8 (`net.Iris.UseIrisReplication`, default off)
 with the existing `DOREPLIFETIME` + RPC model:
 - Existing `DOREPLIFETIME*` macros, `OnRep_X` callbacks, and RPCs continue to work.
 - `OnReplicationStarted` is deprecated since 5.7; override `OnReplicationStartedForIris` instead
-  (`Actor.h`:3478).
+  (`Actor.h`:3479).
 - Push Model with Iris: use `DOREPLIFETIME_WITH_PARAMS_FAST` + `bIsPushBased = true`. Iris
   provides the `FIrisMarkPropertyDirty` delegate hook for internal coordination
-  (`PushModel.h`:414).
+  (`PushModel.h`:415).
 - The `COND_NetGroup` value is Iris-specific (subobject group filtering) and cannot be used on
   properties.
 
@@ -175,10 +175,10 @@ docs.
 
 ## Source references (UE 5.9)
 
-- `Runtime/CoreUObject/Public/UObject/CoreNetTypes.h`:16–34 — `ELifetimeCondition` enum.
-- `Runtime/Engine/Public/Net/UnrealNetwork.h`:134,231,250,259,277,286,295,311 —
+- `Runtime/CoreUObject/Public/UObject/CoreNetTypes.h`:17–35 — `ELifetimeCondition` enum.
+- `Runtime/Engine/Public/Net/UnrealNetwork.h`:135,231,250,259,277,286,295,312 —
   `FDoRepLifetimeParams`, `DOREPLIFETIME*` macros, `DOREPLIFETIME_ACTIVE_OVERRIDE`.
-- `Runtime/Net/Core/Public/Net/Core/PushModel/PushModel.h`:454,460,466 —
+- `Runtime/Net/Core/Public/Net/Core/PushModel/PushModel.h`:455,460,467 —
   `MARK_PROPERTY_DIRTY_FROM_NAME`, `COMPARE_ASSIGN_AND_MARK_PROPERTY_DIRTY`.
-- `Runtime/Net/Core/Public/Net/Core/PushModel/PushModelMacros.h`:5 — `WITH_PUSH_MODEL`.
-- `Runtime/Engine/Classes/GameFramework/Actor.h`:3478 — `OnReplicationStartedForIris`.
+- `Runtime/Net/Core/Public/Net/Core/PushModel/PushModelMacros.h`:6 — `WITH_PUSH_MODEL`.
+- `Runtime/Engine/Classes/GameFramework/Actor.h`:3479 — `OnReplicationStartedForIris`.

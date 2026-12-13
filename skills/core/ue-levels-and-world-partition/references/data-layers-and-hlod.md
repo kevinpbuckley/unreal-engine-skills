@@ -18,12 +18,12 @@ Two orthogonal axes:
    - `ClientOnly` — state managed on the client; not replicated.
    - `ServerOnly` — state managed on the server; not visible to clients.
 
-Source: `Runtime/Engine/Public/WorldPartition/DataLayer/DataLayerAsset.h`:29 (`UDataLayerAsset`),
-:18 (`EDataLayerLoadFilter`).
+Source: `Runtime/Engine/Public/WorldPartition/DataLayer/DataLayerAsset.h`:30 (`UDataLayerAsset`),
+:19 (`EDataLayerLoadFilter`).
 
 ## Runtime states
 
-`EDataLayerRuntimeState` (from `DataLayerInstance.h`:23):
+`EDataLayerRuntimeState` (from `DataLayerInstance.h`:24):
 - `Unloaded` — actors are not loaded into memory.
 - `Loaded` — actors loaded but not visible (e.g. pre-load for a quest trigger).
 - `Activated` — actors loaded and visible; gameplay active.
@@ -55,8 +55,8 @@ Alternatively, use the asset-based shorthand:
 DLM->SetDataLayerRuntimeState(MyDataLayerAsset, EDataLayerRuntimeState::Loaded);
 ```
 
-Source: `Runtime/Engine/Public/WorldPartition/DataLayer/DataLayerManager.h`:82
-(`SetDataLayerInstanceRuntimeState`), :94 (`SetDataLayerRuntimeState`).
+Source: `Runtime/Engine/Public/WorldPartition/DataLayer/DataLayerManager.h`:83
+(`SetDataLayerInstanceRuntimeState`), :95 (`SetDataLayerRuntimeState`).
 
 ## Replication rules
 

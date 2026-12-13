@@ -146,7 +146,7 @@ dev or `User*.ini` in shipped builds).
 ## Reading config values manually (GConfig)
 
 `GConfig` is a global `FConfigCacheIni*` declared in
-`Runtime/Core/Public/CoreGlobals.h:96`. Use it to read arbitrary keys regardless of
+`Runtime/Core/Public/CoreGlobals.h:97`. Use it to read arbitrary keys regardless of
 whether a corresponding C++ `UPROPERTY` exists:
 
 ```cpp

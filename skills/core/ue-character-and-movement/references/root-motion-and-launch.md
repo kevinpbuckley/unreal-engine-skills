@@ -10,27 +10,27 @@ Grounded in UE 5.8
 
 | System | What drives it | Replicated? |
 |--------|---------------|-------------|
-| **Anim root motion** | Animation clip with root bone motion | Yes — via `RepRootMotion` montage struct (`Character.h:1160`) |
+| **Anim root motion** | Animation clip with root bone motion | Yes — via `RepRootMotion` montage struct (`Character.h:1161`) |
 | **Root motion sources (RMS)** | `FRootMotionSource` objects applied to CMC | Yes — via `FRootMotionSourceGroup` in `FSavedMove_Character` |
 
 Both systems feed into `UCharacterMovementComponent::CurrentRootMotion`
-(`CMC.h:2803`) which CMC evaluates inside `PerformMovement` (`CMC.h:2299`).
+(`CMC.h:2804`) which CMC evaluates inside `PerformMovement` (`CMC.h:2300`).
 
 ## Animation root motion
 
 Animation clips with root bone motion extracted will be applied when the
 montage's `RootMotionMode` is not `ERootMotionMode::NoRootMotionExtraction`.
 
-- For networked characters, `IsPlayingNetworkedRootMotionMontage()` (`Character.h:1193`)
+- For networked characters, `IsPlayingNetworkedRootMotionMontage()` (`Character.h:1194`)
   indicates that CMC's prediction loop accounts for the montage.
-- `AnimRootMotionTranslationScale` (`Character.h:582`, `Replicated`) scales the
+- `AnimRootMotionTranslationScale` (`Character.h:583`, `Replicated`) scales the
   translation component of anim root motion — useful for speed multipliers without
   changing the animation.
-- `HasAnyRootMotion()` (`Character.h:1186`) returns true for both anim and source
+- `HasAnyRootMotion()` (`Character.h:1187`) returns true for both anim and source
   root motion.
 
 Anim root motion on **simulated proxies** is handled via `SimulatedRootMotionPositionFixup`
-(`Character.h:1175`) and the `RepRootMotion` replicated struct (`Character.h:1160`).
+(`Character.h:1176`) and the `RepRootMotion` replicated struct (`Character.h:1161`).
 
 ## FRootMotionSource types
 
@@ -67,14 +67,14 @@ uint16 SourceID = GetCharacterMovement()->ApplyRootMotionSource(MoveSource);
 
 Remove when cancelled:
 ```cpp
-GetCharacterMovement()->RemoveRootMotionSourceByID(SourceID); // CMC.h:2830
+GetCharacterMovement()->RemoveRootMotionSourceByID(SourceID); // CMC.h:2831
 // OR by name:
-GetCharacterMovement()->RemoveRootMotionSource(FName("DodgeRoll")); // CMC.h:2827
+GetCharacterMovement()->RemoveRootMotionSource(FName("DodgeRoll")); // CMC.h:2828
 ```
 
 ## LaunchCharacter
 
-`ACharacter::LaunchCharacter` (`Character.h:908`) sets a pending launch velocity
+`ACharacter::LaunchCharacter` (`Character.h:909`) sets a pending launch velocity
 on CMC, which is applied in the next `PerformMovement` tick and transitions the
 character to `MOVE_Falling`:
 
@@ -89,7 +89,7 @@ LaunchCharacter(FVector(0.f, 0.f, 800.f),
 - `bXYOverride = false` — adds the XY component to current velocity.
 - `bZOverride = true` — replaces Z velocity (avoids doubling up on jump force).
 
-`LaunchCharacter` fires `OnLaunched` Blueprint event (`Character.h:912`) after
+`LaunchCharacter` fires `OnLaunched` Blueprint event (`Character.h:913`) after
 setting the velocity. It is replicated via CMC's prediction — do not manually
 set `Velocity` on the client for launches.
 
@@ -97,8 +97,8 @@ set `Velocity` on the client for launches.
 
 When a server applies a root motion source, CMC synchronizes it to the client
 via the `FSavedMove_Character` serialization path:
-- Server sends `ServerCorrectionRootMotion` (`CMC.h:2806`) in corrections.
-- Client applies `ConvertRootMotionServerIDsToLocalIDs` (`CMC.h:2833`) to
+- Server sends `ServerCorrectionRootMotion` (`CMC.h:2807`) in corrections.
+- Client applies `ConvertRootMotionServerIDsToLocalIDs` (`CMC.h:2834`) to
   reconcile server-assigned IDs with locally assigned ones after replay.
 
 Because IDs can differ between server and client, always look up sources by
@@ -126,5 +126,5 @@ gravity if using `FRootMotionSource_MoveToForce`.
 - `FRootMotionSource_MoveToDynamicForce` was added in UE 4.20 and is stable
   in 5.x; the `bTargetBasedPosition` flag distinguishes absolute world space
   from relative-to-base-component targets.
-- `AnimRootMotionTranslationScale` (`Character.h:582`) is replicated, so scaling
+- `AnimRootMotionTranslationScale` (`Character.h:583`) is replicated, so scaling
   root motion translation on the server propagates correctly to simulated proxies.

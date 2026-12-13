@@ -6,7 +6,7 @@
 
 ## FGameplayAttributeData
 
-`FGameplayAttributeData` (`AttributeSet.h:21`) stores two floats:
+`FGameplayAttributeData` (`AttributeSet.h:22`) stores two floats:
 
 - **BaseValue** — the permanent value, modified by Instant and permanent GEs.
 - **CurrentValue** — `BaseValue` plus any active modifiers (HasDuration/Infinite GEs). Read-only
@@ -17,7 +17,7 @@ the aggregation system and should only be called during initialization (`InitFro
 
 ## ATTRIBUTE_ACCESSORS macro
 
-Defined by convention in `AttributeSet.h:419` as a composite of four internal macros:
+Defined by convention in `AttributeSet.h:420` as a composite of four internal macros:
 
 ```cpp
 #define ATTRIBUTE_ACCESSORS(ClassName, PropertyName)         \
@@ -36,14 +36,14 @@ Generated API for `ATTRIBUTE_ACCESSORS(UMySet, Health)`:
 | `SetHealth(float)` | `void` | Routes through ASC `SetNumericAttributeBase`; safe to call at runtime |
 | `InitHealth(float)` | `void` | Sets both Base and Current; initialization only |
 
-`ATTRIBUTE_ACCESSORS_BASIC` is an alias defined at `AttributeSet.h:465` for projects that have not
+`ATTRIBUTE_ACCESSORS_BASIC` is an alias defined at `AttributeSet.h:466` for projects that have not
 copied the macro. Use either consistently.
 
 ## Attribute set callbacks
 
 Override these on `UAttributeSet` to control attribute modification behavior:
 
-### PreAttributeChange (`AttributeSet.h:220`)
+### PreAttributeChange (`AttributeSet.h:221`)
 Called before any modification to `CurrentValue`. Use **only** for clamping; do not trigger game
 logic here (this fires from many paths, not just GE execution):
 
@@ -57,10 +57,10 @@ void UMyAttributeSet::PreAttributeChange(const FGameplayAttribute& Attr, float& 
 }
 ```
 
-### PreAttributeBaseChange (`AttributeSet.h:231`)
+### PreAttributeBaseChange (`AttributeSet.h:232`)
 Same purpose but for `BaseValue` changes. Override both for complete clamping coverage.
 
-### PostGameplayEffectExecute (`AttributeSet.h:206`)
+### PostGameplayEffectExecute (`AttributeSet.h:207`)
 Called after an Instant GE modifies `BaseValue`. Use this to react to confirmed changes: trigger
 death, notify UI, or apply overflow into another attribute (meta-attribute pattern).
 
@@ -126,7 +126,7 @@ predictions can be reconciled correctly.
 `UGameplayEffect` (`GameplayEffect.h`) is a `UObject` asset — immutable at runtime. Its fields
 and behavior are increasingly expressed via `UGameplayEffectComponent` subclasses (since 5.3):
 
-### Duration policy (`EGameplayEffectDurationType`, `GameplayEffect.h:686`)
+### Duration policy (`EGameplayEffectDurationType`, `GameplayEffect.h:687`)
 
 | Value | Behavior |
 |---|---|
@@ -155,11 +155,11 @@ Component-based GEs replace the old monolithic approach. Common built-in compone
 
 #### Configuring GE Components in C++ constructors
 
-`FindOrAddComponent<T>()` / `AddComponent<T>()` (`GameplayEffect.h:2500-2524`) call `NewObject`
+`FindOrAddComponent<T>()` / `AddComponent<T>()` (`GameplayEffect.h:2501-2525`) call `NewObject`
 with an empty name, which **fatal-asserts inside a CDO constructor** ("NewObject with empty name
 can't be used to create default subobjects...") and kills the editor at module load. They are for
 runtime-built dynamic GEs only. In a constructor, create the component as a default subobject and
-append it to the protected `GEComponents` array (`GameplayEffect.h:2469`) — this must run inside
+append it to the protected `GEComponents` array (`GameplayEffect.h:2470`) — this must run inside
 the `UGameplayEffect` subclass:
 
 ```cpp
@@ -212,7 +212,7 @@ ASC->ApplyGameplayEffectSpecToTarget(*Spec.Data.Get(), TargetASC);
 Spec.Data->SetSetByCallerMagnitude(FGameplayTag::RequestGameplayTag("Data.Damage"), DamageAmount);
 ```
 
-`MakeOutgoingSpec` (`AbilitySystemComponent.h:372`), `ApplyGameplayEffectSpecToTarget` (`:339`).
+`MakeOutgoingSpec` (`AbilitySystemComponent.h:373`), `ApplyGameplayEffectSpecToTarget` (`:340`).
 
 ### Stacking
 

@@ -65,7 +65,7 @@ AMyActor::AMyActor()
 }
 ```
 
-Using `NewObject` inside a constructor fires the assertion at `UObjectGlobals.h`:1941. Using
+Using `NewObject` inside a constructor fires the assertion at `UObjectGlobals.h`:1942. Using
 `CreateDefaultSubobject` outside a constructor is also undefined behavior.
 
 ## Keeping UObjects alive outside UPROPERTY

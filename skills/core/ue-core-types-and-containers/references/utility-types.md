@@ -5,7 +5,7 @@ Deep dive for [../SKILL.md](../SKILL.md). Covers `TOptional`, `TVariant`, `TTupl
 
 ## TOptional
 
-`TOptional<T>` (`Misc/Optional.h`:47) is the UE equivalent of `std::optional`. It wraps a
+`TOptional<T>` (`Misc/Optional.h`:48) is the UE equivalent of `std::optional`. It wraps a
 `T` that may or may not be present, without heap allocation.
 
 ```cpp
@@ -36,7 +36,7 @@ FHitResult Hit = Result.Get(FHitResult{});  // Get:407
 
 ## TVariant
 
-`TVariant<A, B, ...>` (`Misc/TVariant.h`:43) is a type-safe discriminated union — one of
+`TVariant<A, B, ...>` (`Misc/TVariant.h`:44) is a type-safe discriminated union — one of
 several pre-declared types at a time, stored inline.
 
 ```cpp
@@ -64,7 +64,7 @@ compile-time.
 
 ## TTuple
 
-`TTuple<A, B, ...>` (`Templates/Tuple.h`:531) is a fixed-size, heterogeneous collection.
+`TTuple<A, B, ...>` (`Templates/Tuple.h`:532) is a fixed-size, heterogeneous collection.
 Access is by index (compile-time constant) using `Get<N>()`.
 
 ```cpp

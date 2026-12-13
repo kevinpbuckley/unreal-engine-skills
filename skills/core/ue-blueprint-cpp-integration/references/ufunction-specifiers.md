@@ -9,7 +9,7 @@ doc.
 
 ## The four Blueprint event specifiers
 
-### BlueprintCallable (`ObjectMacros.h`:1029)
+### BlueprintCallable (`ObjectMacros.h`:1030)
 
 Adds exec-in and exec-out pins to the node. Use for any function that:
 - modifies state (side effects),
@@ -18,7 +18,7 @@ Adds exec-in and exec-out pins to the node. Use for any function that:
 
 Non-`const` functions default to `BlueprintCallable` behavior when combined with `BlueprintPure=false`.
 
-### BlueprintPure (`ObjectMacros.h`:1026)
+### BlueprintPure (`ObjectMacros.h`:1027)
 
 Removes exec pins. The node is a data source evaluated on demand. Rules:
 - Use for stateless getters and math helpers that have no side effects.
@@ -29,7 +29,7 @@ Removes exec pins. The node is a data source evaluated on demand. Rules:
   if the node is called multiple times.
 - Avoid returning arrays from pure functions — each read of the output pin copies the array.
 
-### BlueprintImplementableEvent (`ObjectMacros.h`:992)
+### BlueprintImplementableEvent (`ObjectMacros.h`:993)
 
 UHT generates a thunk that dispatches into Blueprint. C++ rules:
 - **No C++ body** — providing one is a compile error.
@@ -39,7 +39,7 @@ UHT generates a thunk that dispatches into Blueprint. C++ rules:
 - In Blueprint the function appears as an **Event** node (if void, no return) or a **function**
   node (if it has a return value or you add `meta=(ForceAsFunction)`).
 
-### BlueprintNativeEvent (`ObjectMacros.h`:997)
+### BlueprintNativeEvent (`ObjectMacros.h`:998)
 
 Provides a C++ default plus an optional Blueprint override. Pattern:
 
@@ -104,10 +104,10 @@ All metadata lives only in the editor build; never query it from gameplay code.
 All specifiers below are in `Runtime/CoreUObject/Public/UObject/ObjectMacros.h`:
 
 - `UF` namespace (UFUNCTION enum), lines 985–1084:
-  `BlueprintImplementableEvent`:992, `BlueprintNativeEvent`:997, `BlueprintPure`:1026,
-  `BlueprintCallable`:1029, `BlueprintGetter`:1032, `BlueprintSetter`:1035,
-  `BlueprintAuthorityOnly`:1038, `BlueprintCosmetic`:1041, `BlueprintInternalUseOnly`:1044,
-  `CallInEditor`:1047.
+  `BlueprintImplementableEvent`:993, `BlueprintNativeEvent`:998, `BlueprintPure`:1027,
+  `BlueprintCallable`:1030, `BlueprintGetter`:1033, `BlueprintSetter`:1036,
+  `BlueprintAuthorityOnly`:1039, `BlueprintCosmetic`:1042, `BlueprintInternalUseOnly`:1045,
+  `CallInEditor`:1048.
 
 - Function meta tags (`UM` namespace, "Metadata usable in UFUNCTION" enum, lines ~1656–1848):
   `DisplayName`, `Keywords`, `ToolTip`, `CompactNodeTitle`, `ExpandEnumAsExecs`,

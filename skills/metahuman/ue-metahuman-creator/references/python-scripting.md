@@ -292,31 +292,31 @@ muscularity=0.70, height_cm=169`.
 ## Source references (UE 5.9)
 
 Under `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/`:
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:534 — `TryAddObjectToEdit`; 538 — `IsObjectAddedForEditing`; 546 — `RemoveObjectToEdit`; 577 — `RunCharacterEditorPipelineForPreview` (`ScriptName="AssembleForPreview"`).
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:690 — `SpawnMetaHumanActor`; 782 — `CanBuildMetaHuman`; 793 — `BuildMetaHuman`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:1361 — `RequestAutoRigging`; 1370 — `RemoveFaceRig`; 922 — `RequestTextureSources`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:1420 — `FitStateToTargetVertices`; 1442 — `ImportFromIdentity`; 1460 — `ImportFromFaceDna`; 1479 — `ImportFromTemplate`; 1816 — `ConformToTargetMeshes`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:1690 — `GetMeshForBodyConformingFromTemplate`; 1728 — `GetJointsForBodyConformingFromTemplate`; 1898 — `ConformBodyToTarget`; 1902 — `SetBodyJoints`; 1906 — `SetBodyMesh`; 1913 — `ImportBodyWholeRig`; 1932 — `GetBodyConstraints`; 1943 — `SetBodyConstraints`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterExportBlueprintLibrary.h`:14 — `FMetaHumanDCCExportParams`; 37 — `FMetaHumanDNAExportParams`; 76 — `FMetaHumanGeometryExportParams`; 108 — `FMetaHumanPosedDNAExportParams`; 157 — `FMetaHumanMaterialsExportParams`; 184 — `UMetaHumanCharacterExportBlueprintLibrary`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterFactoryNew.h`:10 — `UMetaHumanCharacterFactoryNew`.
-- `MetaHumanCharacterEditor/Public/Subsystem/MetaHumanCharacterBuild.h`:25 — `FMetaHumanCharacterEditorBuildParameters` (`BlueprintReadWrite` members only are Python-visible).
-- `MetaHumanCharacterPalette/Public/MetaHumanCharacterPalette.h`:93 — `TryAddItemFromWardrobeItem`.
-- `MetaHumanCharacterPalette/Public/MetaHumanInstance.h`:243 — `SetSingleSlotSelection`; 263 — `TryAddSlotSelection`.
-- `MetaHumanCharacterPalette/Public/MetaHumanCollection.h`:379 — `DefaultInstance` (`BlueprintReadOnly`).
-- `MetaHumanCharacterPalette/Public/MetaHumanCollectionBlueprintLibrary.h`:255 — instance-parameter ScriptMethods; 346 — `MakeSlotSelection`; 456 — `GetInstanceParametersForItem` (`ScriptMethod="GetInstanceParameters"`).
-- `MetaHumanCharacter/Public/MetaHumanCharacter.h`:386–399 — `FaceEvaluationSettings`, `HeadModelSettings`, `SkinSettings`, `EyesSettings`, `MakeupSettings`; 515 — `InternalCollection` (`BlueprintReadOnly`).
-- `MetaHumanCharacter/Public/MetaHumanCharacterEyes.h`:39 — `IrisPattern` (`ScriptName="Pattern"`); 43 — `IrisRotation` (`ScriptName="Rotation"`).
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:535 — `TryAddObjectToEdit`; 539 — `IsObjectAddedForEditing`; 547 — `RemoveObjectToEdit`; 578 — `RunCharacterEditorPipelineForPreview` (`ScriptName="AssembleForPreview"`).
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:691 — `SpawnMetaHumanActor`; 783 — `CanBuildMetaHuman`; 794 — `BuildMetaHuman`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:1362 — `RequestAutoRigging`; 1371 — `RemoveFaceRig`; 923 — `RequestTextureSources`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:1421 — `FitStateToTargetVertices`; 1443 — `ImportFromIdentity`; 1461 — `ImportFromFaceDna`; 1480 — `ImportFromTemplate`; 1817 — `ConformToTargetMeshes`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:1691 — `GetMeshForBodyConformingFromTemplate`; 1729 — `GetJointsForBodyConformingFromTemplate`; 1899 — `ConformBodyToTarget`; 1903 — `SetBodyJoints`; 1907 — `SetBodyMesh`; 1914 — `ImportBodyWholeRig`; 1933 — `GetBodyConstraints`; 1944 — `SetBodyConstraints`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterExportBlueprintLibrary.h`:15 — `FMetaHumanDCCExportParams`; 38 — `FMetaHumanDNAExportParams`; 77 — `FMetaHumanGeometryExportParams`; 109 — `FMetaHumanPosedDNAExportParams`; 158 — `FMetaHumanMaterialsExportParams`; 185 — `UMetaHumanCharacterExportBlueprintLibrary`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterFactoryNew.h`:11 — `UMetaHumanCharacterFactoryNew`.
+- `MetaHumanCharacterEditor/Public/Subsystem/MetaHumanCharacterBuild.h`:26 — `FMetaHumanCharacterEditorBuildParameters` (`BlueprintReadWrite` members only are Python-visible).
+- `MetaHumanCharacterPalette/Public/MetaHumanCharacterPalette.h`:94 — `TryAddItemFromWardrobeItem`.
+- `MetaHumanCharacterPalette/Public/MetaHumanInstance.h`:244 — `SetSingleSlotSelection`; 264 — `TryAddSlotSelection`.
+- `MetaHumanCharacterPalette/Public/MetaHumanCollection.h`:380 — `DefaultInstance` (`BlueprintReadOnly`).
+- `MetaHumanCharacterPalette/Public/MetaHumanCollectionBlueprintLibrary.h`:256 — instance-parameter ScriptMethods; 347 — `MakeSlotSelection`; 457 — `GetInstanceParametersForItem` (`ScriptMethod="GetInstanceParameters"`).
+- `MetaHumanCharacter/Public/MetaHumanCharacter.h`:387–400 — `FaceEvaluationSettings`, `HeadModelSettings`, `SkinSettings`, `EyesSettings`, `MakeupSettings`; 516 — `InternalCollection` (`BlueprintReadOnly`).
+- `MetaHumanCharacter/Public/MetaHumanCharacterEyes.h`:40 — `IrisPattern` (`ScriptName="Pattern"`); 44 — `IrisRotation` (`ScriptName="Rotation"`).
 
 Under `Engine/Plugins/MetaHuman/MetaHumanCoreTechLib/Source/MetaHumanCoreTechLib/Public/`:
-- `MetaHumanCharacterIdentity.h`:40 — `EAlignmentOptions` (`ScriptName="MetaHumanAlignmentOptions"`); 52 — `FFitToTargetOptions`.
-- `MetaHumanCharacterBodyIdentity.h`:89 — `FMetaHumanCharacterBodyConstraint`.
+- `MetaHumanCharacterIdentity.h`:41 — `EAlignmentOptions` (`ScriptName="MetaHumanAlignmentOptions"`); 53 — `FFitToTargetOptions`.
+- `MetaHumanCharacterBodyIdentity.h`:90 — `FMetaHumanCharacterBodyConstraint`.
 
 5.9 script edit policy for Collection and Instance assets:
-- `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacterPalette/Private/MetaHumanScriptEditPolicy.cpp`:14 — `CanScriptDirectlyEdit`.
-- `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacterPalette/Public/MetaHumanCharacterPalette.h`:104 — `K2_TryAddItemFromWardrobeItem` (script name `TryAddItemFromWardrobeItem`).
-- `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacterPaletteEditor/Public/MetaHumanCollectionEditingSubsystem.h`:38 — `OpenCollectionSession`; 42 — `OpenInstanceSession`.
-- `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacterPaletteEditor/Public/MetaHumanCollectionSessionHandle.h`:41 — `AddWardrobeItem`; `ApplyChanges`, `BuildPreview`.
-- `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacterPaletteEditor/Public/MetaHumanSessionHandleBase.h`:122 — `GetInstanceParameters`.
+- `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacterPalette/Private/MetaHumanScriptEditPolicy.cpp`:15 — `CanScriptDirectlyEdit`.
+- `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacterPalette/Public/MetaHumanCharacterPalette.h`:105 — `K2_TryAddItemFromWardrobeItem` (script name `TryAddItemFromWardrobeItem`).
+- `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacterPaletteEditor/Public/MetaHumanCollectionEditingSubsystem.h`:39 — `OpenCollectionSession`; 43 — `OpenInstanceSession`.
+- `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacterPaletteEditor/Public/MetaHumanCollectionSessionHandle.h`:42 — `AddWardrobeItem`; `ApplyChanges`, `BuildPreview`.
+- `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacterPaletteEditor/Public/MetaHumanSessionHandleBase.h`:123 — `GetInstanceParameters`.
 
 Epic scripts (UE 5.8, `Engine/Plugins/MetaHuman/MetaHumanCharacter/Content/Python/`):
 `examples/example_create_asset.py`, `examples/example_auto_rig.py`, `examples/example_assembly.py`,

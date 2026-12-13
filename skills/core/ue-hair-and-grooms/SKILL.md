@@ -414,71 +414,71 @@ draws its **cards** or **meshes** data instead, and a LOD with neither draws not
 ## References & source material
 
 Engine source (UE 5.9, line numbers re-mapped from the 5.8 originals — all paths under `Engine/Plugins/Runtime/HairStrands/Source/`):
-- `HairStrandsCore/Public/GroomAsset.h`:468 — `UGroomAsset`; 98 — `FHairGroupsMaterial`; 481-485 —
-  `LODMode`, `AutoLODBias`; 509-537 — group arrays; 619-651 — Blueprint getters/setters.
-- `HairStrandsCore/Public/GroomAssetRendering.h`:24-35 — `FHairGeometrySettings`; 91-99 —
+- `HairStrandsCore/Public/GroomAsset.h`:469 — `UGroomAsset`; 99 — `FHairGroupsMaterial`; 482-486 —
+  `LODMode`, `AutoLODBias`; 510-538 — group arrays; 620-652 — Blueprint getters/setters.
+- `HairStrandsCore/Public/GroomAssetRendering.h`:25-36 — `FHairGeometrySettings`; 92-100 —
   `FHairGroupsRendering` (`MaterialSlotName`, `GeometrySettings`).
-- `HairStrandsCore/Public/GroomAssetInterpolation.h`:39-45 — `EGroomBindingType`; 64 —
-  `EGroomLODMode`; 71-112 — `FHairLODSettings`.
+- `HairStrandsCore/Public/GroomAssetInterpolation.h`:40-46 — `EGroomBindingType`; 65 —
+  `EGroomLODMode`; 72-113 — `FHairLODSettings`.
 - `HairStrandsCore/Private/GroomAssetInterpolation.cpp`:13-24 — interpolation defaults.
-- `HairStrandsCore/Public/GroomBindingAsset.h`:181 — `UGroomBindingAsset`; 205-326 — build
-  settings; 535-538 — `Build()`.
-- `HairStrandsCore/Private/GroomBindingAsset.cpp`:700-748, 813-843 — binding validity checks;
-  955-980 — `Build` overloads; 985-990 — `PostEditChangeProperty`; 1101-1165 — async build;
-  1817-1832 — groom delegates; 1864-1882 — `SetGroom`.
+- `HairStrandsCore/Public/GroomBindingAsset.h`:182 — `UGroomBindingAsset`; 206-327 — build
+  settings; 537-540 — `Build()`.
+- `HairStrandsCore/Private/GroomBindingAsset.cpp`:701-749, 814-844 — binding validity checks;
+  956-981 — `Build` overloads; 997-1002 — `PostEditChangeProperty`; 1113-1177 — async build;
+  1838-1853 — groom delegates; 1885-1903 — `SetGroom`.
 - `HairStrandsCore/Private/GroomBindingBuilder.cpp`:2392-2408, 3063-3093 — UV-based transfer.
-- `HairStrandsCore/Public/GroomComponent.h`:29 — `UGroomComponent`; 36-52 — `GroomAsset`,
-  `BindingAsset`; 95 — `AttachmentName`; 203-208 — setters; 249 — two-argument `SetGroomAsset`.
-- `HairStrandsCore/Private/GroomComponent.cpp`:263-277 — width resolution (instance root/tip
-  overrides at 275-276); 385-413 — material compatibility; 576-621 — cards and meshes slot
-  names; 2311-2345 — `GetMaterial`, override materials and fallback; 3019-3028 — binding type
-  downgrade; 3050 — `bAutoLOD`; 3800-3828 — `AttachmentName` bone attachment.
-- `HairStrandsCore/Public/GroomBlueprintLibrary.h`:30-37 — `CreateNewGroomBindingAssetWithPath`.
-- `HairStrandsCore/Private/GroomBlueprintLibrary.cpp`:27-31 — async `Build()` then immediate save.
-- `HairStrandsCore/Public/GroomImportOptions.h`:15-22 — `UGroomImportOptions`.
-- `HairStrandsCore/Public/GroomSettings.h`:14-25 — `FGroomConversionSettings`.
-- `HairStrandsCore/Private/GroomAsset.cpp`:97-100, 4279-4282 — `LODMode` Default resolves
-  through `r.HairStrands.LODMode`; 909-916 — legacy width override; 2384-2390 — `SetHairWidth`.
-- `HairStrandsCore/Private/GroomManager.cpp`:67-70 — `r.HairStrands.AutoLOD.Force`/`.Bias`;
-  2334-2365 — discrete LOD index from `ScreenSize`; 2644-2652, 2753-2758 — Auto LOD curve reduction.
-- `HairStrandsEditor/Public/HairStrandsFactory.h`:57 — `UHairStrandsFactory`.
-- `HairStrandsEditor/Private/HairStrandsFactory.cpp`:239-243 — automated import; 290-293 —
-  interpolation reset; 435-445 — `FactoryCanImport`.
+- `HairStrandsCore/Public/GroomComponent.h`:30 — `UGroomComponent`; 37-53 — `GroomAsset`,
+  `BindingAsset`; 96 — `AttachmentName`; 204-209 — setters; 250 — two-argument `SetGroomAsset`.
+- `HairStrandsCore/Private/GroomComponent.cpp`:264-278 — width resolution (instance root/tip
+  overrides at 275-276); 386-414 — material compatibility; 577-622 — cards and meshes slot
+  names; 2312-2346 — `GetMaterial`, override materials and fallback; 3020-3029 — binding type
+  downgrade; 3051 — `bAutoLOD`; 3801-3829 — `AttachmentName` bone attachment.
+- `HairStrandsCore/Public/GroomBlueprintLibrary.h`:31-38 — `CreateNewGroomBindingAssetWithPath`.
+- `HairStrandsCore/Private/GroomBlueprintLibrary.cpp`:28-32 — async `Build()` then immediate save.
+- `HairStrandsCore/Public/GroomImportOptions.h`:16-23 — `UGroomImportOptions`.
+- `HairStrandsCore/Public/GroomSettings.h`:15-26 — `FGroomConversionSettings`.
+- `HairStrandsCore/Private/GroomAsset.cpp`:98-101, 4280-4283 — `LODMode` Default resolves
+  through `r.HairStrands.LODMode`; 910-917 — legacy width override; 2385-2391 — `SetHairWidth`.
+- `HairStrandsCore/Private/GroomManager.cpp`:68-71 — `r.HairStrands.AutoLOD.Force`/`.Bias`;
+  2346-2377 — discrete LOD index from `ScreenSize`; 2644-2652, 2765-2770 — Auto LOD curve reduction.
+- `HairStrandsEditor/Public/HairStrandsFactory.h`:58 — `UHairStrandsFactory`.
+- `HairStrandsEditor/Private/HairStrandsFactory.cpp`:240-244 — automated import; 291-294 —
+  interpolation reset; 436-446 — `FactoryCanImport`.
 
 Editor and engine:
 - `Engine/Source/Editor/UnrealEd/Private/EditorEngine.cpp`:1867-1879 — background viewport override.
-- `Engine/Source/Editor/UnrealEd/Classes/Editor/EditorPerformanceSettings.h`:72-74 — `bThrottleCPUWhenNotForeground`.
-- `Engine/Source/Runtime/Engine/Private/KismetRenderingLibrary.cpp`:233-294 — `ExportRenderTarget`.
+- `Engine/Source/Editor/UnrealEd/Classes/Editor/EditorPerformanceSettings.h`:73-75 — `bThrottleCPUWhenNotForeground`.
+- `Engine/Source/Runtime/Engine/Private/KismetRenderingLibrary.cpp`:234-295 — `ExportRenderTarget`.
 - `Engine/Source/Editor/UnrealEd/Private/Subsystems/EditorActorSubsystem.cpp`:370-393 — actor listing filters.
 - `Engine/Source/Developer/AssetTools/Private/AssetTools.cpp`:3597-3600, 4038-4069 — factory choice.
-- `Engine/Source/Runtime/Engine/Public/Materials/Material.h`:839-841 — `bUsedWithHairStrands`
-  (deprecated in 5.8); 1330-1331 — `GetUsageByFlag`, `SetMaterialUsage`.
+- `Engine/Source/Runtime/Engine/Public/Materials/Material.h`:840-842 — `bUsedWithHairStrands`
+  (deprecated in 5.8); 1331-1332 — `GetUsageByFlag`, `SetMaterialUsage`.
 - `Engine/Source/Runtime/RenderCore/Private/RenderUtils.cpp`:2101-2105 — `r.HairStrands.LODMode` (default 1).
 - `Engine/Source/Runtime/Engine/Classes/Engine/RendererSettings.h`:1403-1410 — "Enable Hair Strands 'Auto' LOD mode".
 - `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PyUtil.cpp`:1858 —
   `get_editor_property` returns a reference.
-- `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PyWrapperArray.cpp`:291-295 —
-  aliasing array; 564 — element read is a copy; 576-631 — element write, no notify.
-- `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PyWrapperStruct.cpp`:564 —
-  `GetTemporaryCopySource`; 601-610 — "Cannot set ... on a temporary value" (5.9).
-- `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PyWrapperArray.cpp`:1858-1860 —
+- `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PyWrapperArray.cpp`:292-296 —
+  aliasing array; 565 — element read is a copy; 577-632 — element write, no notify.
+- `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PyWrapperStruct.cpp`:565 —
+  `GetTemporaryCopySource`; 602-611 — "Cannot set ... on a temporary value" (5.9).
+- `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PyWrapperArray.cpp`:1859-1861 —
   `edit` / `modify` (5.9).
-- `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PyWrapperObject.cpp`:1302-1303 —
+- `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PyWrapperObject.cpp`:1319-1320 —
   `edit_property` / `modify_property` (5.9).
-- `Engine/Source/Runtime/Engine/Private/GroomVisualizationData.cpp`:13-15 — `r.HairStrands.Enable` (all representations).
-- `Engine/Source/Runtime/Renderer/Private/HairStrands/HairStrandsInterface.cpp`:32-55 — `r.HairStrands.Strands`,
+- `Engine/Source/Runtime/Engine/Private/GroomVisualizationData.cpp`:14-16 — `r.HairStrands.Enable` (all representations).
+- `Engine/Source/Runtime/Renderer/Private/HairStrands/HairStrandsInterface.cpp`:33-56 — `r.HairStrands.Strands`,
   `.Cards`, `.Meshes`, `.Binding`, `.Simulation`.
-- `Engine/Plugins/Runtime/HairStrands/Source/HairStrandsCore/Private/GroomManager.cpp`:47-50 — `r.HairStrands.MinLOD`,
-  `r.HairStrands.UseCardsInsteadOfStrands`; 2368-2379 — `ConvertLODGeometryType` (strands fall back to cards).
-- `Engine/Plugins/Runtime/HairStrands/Source/HairStrandsCore/Private/GroomComponent.cpp`:2731-2734 —
+- `Engine/Plugins/Runtime/HairStrands/Source/HairStrandsCore/Private/GroomManager.cpp`:48-51 — `r.HairStrands.MinLOD`,
+  `r.HairStrands.UseCardsInsteadOfStrands`; 2380-2391 — `ConvertLODGeometryType` (strands fall back to cards).
+- `Engine/Plugins/Runtime/HairStrands/Source/HairStrandsCore/Private/GroomComponent.cpp`:2732-2735 —
   `GetEffectiveGeometryType`.
-- `Engine/Plugins/Runtime/HairStrands/Source/HairStrandsCore/Public/GroomAssetCards.h`:107 —
+- `Engine/Plugins/Runtime/HairStrands/Source/HairStrandsCore/Public/GroomAssetCards.h`:108 —
   `FHairGroupsCardsSourceDescription` (`LODIndex` 144); `GroomAssetMeshes.h`:19.
 - `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PyWrapperOwnerContext.cpp`:55-125 —
   nested struct change notify reaches the owning object.
 - `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PyConversion.cpp`:1221-1237 —
   array set compares with the current value.
-- `Engine/Source/Runtime/CoreUObject/Private/UObject/PropertyAccessUtil.cpp`:753-790 — notify
+- `Engine/Source/Runtime/CoreUObject/Private/UObject/PropertyAccessUtil.cpp`:754-791 — notify
   skipped for identical values unless `Always`.
 
 Deep-dive references in this skill:

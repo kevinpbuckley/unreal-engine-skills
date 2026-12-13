@@ -244,18 +244,18 @@ caching, and UI logic. See `ue-networking-and-replication` and `ue-gameplay-fram
 ## References & source material
 
 Engine source (UE 5.9, `Engine/Source/Runtime/Engine/Public/Subsystems/`):
-- `Subsystem.h` — `USubsystem`:44 — `ShouldCreateSubsystem`:56, `Initialize`:69,
-  `Deinitialize`:72. `UDynamicSubsystem`:90 (base for `UEngineSubsystem`).
-- `SubsystemCollection.h` — `FSubsystemCollectionBase`:16, `InitializeDependency`:53,
-  `ActivateExternalSubsystem`:68, `DeactivateExternalSubsystem`:73.
-- `GameInstanceSubsystem.h` — `UGameInstanceSubsystem`:16 (`Within=GameInstance`),
-  `GetGameInstance()`:25.
-- `WorldSubsystem.h` — `UWorldSubsystem`:16 — `PostInitialize`:37,
-  `OnWorldBeginPlay`:43, `DoesSupportWorldType`:66. `UTickableWorldSubsystem`:80 —
+- `Subsystem.h` — `USubsystem`:45 — `ShouldCreateSubsystem`:57, `Initialize`:70,
+  `Deinitialize`:73. `UDynamicSubsystem`:91 (base for `UEngineSubsystem`).
+- `SubsystemCollection.h` — `FSubsystemCollectionBase`:17, `InitializeDependency`:54,
+  `ActivateExternalSubsystem`:69, `DeactivateExternalSubsystem`:74.
+- `GameInstanceSubsystem.h` — `UGameInstanceSubsystem`:17 (`Within=GameInstance`),
+  `GetGameInstance()`:26.
+- `WorldSubsystem.h` — `UWorldSubsystem`:17 — `PostInitialize`:38,
+  `OnWorldBeginPlay`:44, `DoesSupportWorldType`:67. `UTickableWorldSubsystem`:81 —
   `GetStatId` pure virtual:93.
-- `LocalPlayerSubsystem.h` — `ULocalPlayerSubsystem`:17 (`Within=LocalPlayer`),
-  `PlayerControllerChanged`:35.
-- `EngineSubsystem.h` — `UEngineSubsystem`:20 (derives from `UDynamicSubsystem`).
+- `LocalPlayerSubsystem.h` — `ULocalPlayerSubsystem`:18 (`Within=LocalPlayer`),
+  `PlayerControllerChanged`:36.
+- `EngineSubsystem.h` — `UEngineSubsystem`:21 (derives from `UDynamicSubsystem`).
 - `SubsystemBlueprintLibrary.h` — Blueprint-internal getters for all subsystem types:15
   (each `meta = (BlueprintInternalUseOnly = "true")`, so none reach Python).
 
@@ -266,11 +266,11 @@ Python getters (UE 5.9): `Engine/Plugins/Experimental/PythonScriptPlugin/Source/
 `IsScriptExposedFunction` in `Engine/Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PyGenUtil.cpp`.
 
 Engine source (UE 5.9, `Engine/Source/Runtime/Engine/Classes/Engine/`):
-- `GameInstance.h` — `GetSubsystem<T>()`:440, static `GetSubsystem(GameInstance*)`:450.
-- `World.h` — `GetSubsystem<T>()`:4313, `GetSubsystemChecked<T>()`:4322,
-  static `GetSubsystem(World*)`:4332.
-- `LocalPlayer.h` — `GetSubsystem<T>()`:365, `GetSubsystemFromController<T>()`:389.
-- `Engine.h` — `GetEngineSubsystem<T>()`:3837, `EngineSubsystemCollection`:3886.
+- `GameInstance.h` — `GetSubsystem<T>()`:444, static `GetSubsystem(GameInstance*)`:454.
+- `World.h` — `GetSubsystem<T>()`:4314, `GetSubsystemChecked<T>()`:4323,
+  static `GetSubsystem(World*)`:4333.
+- `LocalPlayer.h` — `GetSubsystem<T>()`:366, `GetSubsystemFromController<T>()`:390.
+- `Engine.h` — `GetEngineSubsystem<T>()`:3838, `EngineSubsystemCollection`:3887.
 
 Official docs (UE 5.8):
 - Programming Subsystems —

@@ -15,8 +15,8 @@ root body (or a named bone on a skeletal mesh). Common fields to adjust:
 
 | Field | Default | Purpose |
 |---|---|---|
-| `LinearDamping` (`:629`) | 0.01 | Drag on linear velocity each step |
-| `AngularDamping` (`:633`) | 0.0 | Drag on angular velocity each step |
+| `LinearDamping` (`:630`) | 0.01 | Drag on linear velocity each step |
+| `AngularDamping` (`:634`) | 0.0 | Drag on angular velocity each step |
 | `bSimulatePhysics` | false | Master toggle (set via `SetSimulatePhysics`) |
 | `bStartAwake` | true | Wake the body when physics starts |
 | `bNotifyRigidBodyCollision` | false | Fire `OnComponentHit` on physics impact |

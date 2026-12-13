@@ -400,47 +400,47 @@ board), `LightingEnvironments/` (`Studio`, `Split`, `Fireside`, `Moonlight`, `Tu
 ## References & source material
 
 Engine source (UE 5.9 — all paths under `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/`):
-- `MetaHumanCharacter/Public/MetaHumanCharacter.h`:29 — `EMetaHumanCharacterRigState`.
-- `MetaHumanCharacter/Public/MetaHumanCharacter.h`:162 — `FMetaHumanCharacterHeadModelSettings`.
-- `MetaHumanCharacter/Public/MetaHumanCharacter.h`:206 — `UMetaHumanCharacter`.
-- `MetaHumanCharacter/Public/MetaHumanCharacterSkin.h`:340 — `FMetaHumanCharacterSkinSettings`.
-- `MetaHumanCharacter/Public/MetaHumanCharacterEyes.h`:241 — `FMetaHumanCharacterEyesSettings`.
-- `MetaHumanCharacter/Public/MetaHumanCharacterMakeup.h`:196 — `FMetaHumanCharacterMakeupSettings`.
-- `MetaHumanCharacter/Public/MetaHumanCharacterTeeth.h`:28 — `FMetaHumanCharacterTeethProperties`.
-- `MetaHumanCharacter/Public/MetaHumanCharacterAssemblySettings.h`:14 — `EMetaHumanDefaultPipelineType`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:131 — `EMetaHumanRigType`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:138 — `FMetaHumanCharacterTextureRequestParams`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:152 — `FMetaHumanCharacterAutoRiggingRequestParams`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:496 — `UMetaHumanCharacterEditorSubsystem`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:534 — `TryAddObjectToEdit`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:782 — `CanBuildMetaHuman`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:793 — `BuildMetaHuman`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:1361 — `RequestAutoRigging`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:1932 — `GetBodyConstraints`.
-- `MetaHumanCharacterEditor/Public/Subsystem/MetaHumanCharacterBuild.h`:25 — `FMetaHumanCharacterEditorBuildParameters`.
-- `MetaHumanCharacterEditor/Public/Subsystem/MetaHumanCharacterService.h`:20 — `FMetaHumanCharacterEditorCloudRequests`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorModule.h`:15 — `IsOptionalMetaHumanContentInstalled`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSettings.h`:36 — `UMetaHumanCharacterEditorSettings`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterFactoryNew.h`:10 — `UMetaHumanCharacterFactoryNew`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterExportBlueprintLibrary.h`:184 — `UMetaHumanCharacterExportBlueprintLibrary`.
-- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorActor.h`:22 — `AMetaHumanCharacterEditorActor`.
-- `MetaHumanCharacterPalette/Public/MetaHumanCollection.h`:71 — `UMetaHumanCollection`.
-- `MetaHumanCharacterPalette/Public/MetaHumanInstance.h`:133 — `UMetaHumanInstance`.
-- `MetaHumanCharacterPalette/Public/MetaHumanWardrobeItem.h`:14 — `UMetaHumanWardrobeItem`.
-- `MetaHumanCharacterPalette/Public/MetaHumanPaletteItemKey.h`:15 — `FMetaHumanPaletteItemKey`.
-- `MetaHumanCharacterPalette/Public/MetaHumanCollectionBlueprintLibrary.h`:372 — `UMetaHumanCollectionBlueprintLibrary`.
-- `MetaHumanDefaultPipeline/Public/MetaHumanDefaultPipeline.h`:20 — `UMetaHumanDefaultPipeline`.
-- `MetaHumanDefaultEditorPipeline/Public/MetaHumanDefaultEditorPipeline.h`:13 — `UMetaHumanDefaultEditorPipeline`.
-- `MetaHumanCharacterMigrationEditor/Private/MetaHumanCharacterMigrationEditorModule.h`:17 — `FMetaHumanCharacterMigrationEditorModule`.
+- `MetaHumanCharacter/Public/MetaHumanCharacter.h`:30 — `EMetaHumanCharacterRigState`.
+- `MetaHumanCharacter/Public/MetaHumanCharacter.h`:163 — `FMetaHumanCharacterHeadModelSettings`.
+- `MetaHumanCharacter/Public/MetaHumanCharacter.h`:207 — `UMetaHumanCharacter`.
+- `MetaHumanCharacter/Public/MetaHumanCharacterSkin.h`:341 — `FMetaHumanCharacterSkinSettings`.
+- `MetaHumanCharacter/Public/MetaHumanCharacterEyes.h`:242 — `FMetaHumanCharacterEyesSettings`.
+- `MetaHumanCharacter/Public/MetaHumanCharacterMakeup.h`:197 — `FMetaHumanCharacterMakeupSettings`.
+- `MetaHumanCharacter/Public/MetaHumanCharacterTeeth.h`:29 — `FMetaHumanCharacterTeethProperties`.
+- `MetaHumanCharacter/Public/MetaHumanCharacterAssemblySettings.h`:15 — `EMetaHumanDefaultPipelineType`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:132 — `EMetaHumanRigType`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:139 — `FMetaHumanCharacterTextureRequestParams`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:153 — `FMetaHumanCharacterAutoRiggingRequestParams`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:497 — `UMetaHumanCharacterEditorSubsystem`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:535 — `TryAddObjectToEdit`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:783 — `CanBuildMetaHuman`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:794 — `BuildMetaHuman`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:1362 — `RequestAutoRigging`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSubsystem.h`:1933 — `GetBodyConstraints`.
+- `MetaHumanCharacterEditor/Public/Subsystem/MetaHumanCharacterBuild.h`:26 — `FMetaHumanCharacterEditorBuildParameters`.
+- `MetaHumanCharacterEditor/Public/Subsystem/MetaHumanCharacterService.h`:21 — `FMetaHumanCharacterEditorCloudRequests`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorModule.h`:16 — `IsOptionalMetaHumanContentInstalled`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorSettings.h`:37 — `UMetaHumanCharacterEditorSettings`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterFactoryNew.h`:11 — `UMetaHumanCharacterFactoryNew`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterExportBlueprintLibrary.h`:185 — `UMetaHumanCharacterExportBlueprintLibrary`.
+- `MetaHumanCharacterEditor/Public/MetaHumanCharacterEditorActor.h`:23 — `AMetaHumanCharacterEditorActor`.
+- `MetaHumanCharacterPalette/Public/MetaHumanCollection.h`:72 — `UMetaHumanCollection`.
+- `MetaHumanCharacterPalette/Public/MetaHumanInstance.h`:134 — `UMetaHumanInstance`.
+- `MetaHumanCharacterPalette/Public/MetaHumanWardrobeItem.h`:15 — `UMetaHumanWardrobeItem`.
+- `MetaHumanCharacterPalette/Public/MetaHumanPaletteItemKey.h`:16 — `FMetaHumanPaletteItemKey`.
+- `MetaHumanCharacterPalette/Public/MetaHumanCollectionBlueprintLibrary.h`:373 — `UMetaHumanCollectionBlueprintLibrary`.
+- `MetaHumanDefaultPipeline/Public/MetaHumanDefaultPipeline.h`:21 — `UMetaHumanDefaultPipeline`.
+- `MetaHumanDefaultEditorPipeline/Public/MetaHumanDefaultEditorPipeline.h`:14 — `UMetaHumanDefaultEditorPipeline`.
+- `MetaHumanCharacterMigrationEditor/Private/MetaHumanCharacterMigrationEditorModule.h`:18 — `FMetaHumanCharacterMigrationEditorModule`.
 
 Related plugins (UE 5.8, under `Engine/Plugins/`):
-- `MetaHuman/MetaHumanCoreTechLib/Source/MetaHumanCoreTechLib/Public/MetaHumanCharacterBodyIdentity.h`:89 — `FMetaHumanCharacterBodyConstraint`.
-- `MetaHuman/MetaHumanCoreTechLib/Source/MetaHumanCoreTechLib/Public/MetaHumanCharacterIdentity.h`:41 — `EAlignmentOptions`, `FFitToTargetOptions`.
-- `MetaHuman/MetaHumanSDK/Source/MetaHumanSDKRuntime/Public/MetaHumanTypes.h`:53 — `EMetaHumanQualityLevel`.
-- `MetaHuman/MetaHumanSDK/Source/MetaHumanSDKRuntime/Public/MetaHumanBodyType.h`:10 — `EMetaHumanBodyType`.
-- `MetaHuman/MetaHumanSDK/Source/MetaHumanSDKEditor/Public/Cloud/MetaHumanServiceRequest.h`:20 — `EMetaHumanServiceRequestResult`, `ServiceAuthentication`.
-- `MetaHuman/MetaHumanSDK/Source/MetaHumanSDKEditor/Public/Cloud/MetaHumanARServiceRequest.h`:86 — `FAutoRigServiceRequest`.
-- `Experimental/MetaHuman/MetaHumanCharacterUAF/Source/MetaHumanCharacterUAFEditor/Private/MetaHumanCharacterUAFProjectSettings.h`:12 — `UMetaHumanCharacterUAFProjectSettings`.
+- `MetaHuman/MetaHumanCoreTechLib/Source/MetaHumanCoreTechLib/Public/MetaHumanCharacterBodyIdentity.h`:90 — `FMetaHumanCharacterBodyConstraint`.
+- `MetaHuman/MetaHumanCoreTechLib/Source/MetaHumanCoreTechLib/Public/MetaHumanCharacterIdentity.h`:42 — `EAlignmentOptions`, `FFitToTargetOptions`.
+- `MetaHuman/MetaHumanSDK/Source/MetaHumanSDKRuntime/Public/MetaHumanTypes.h`:54 — `EMetaHumanQualityLevel`.
+- `MetaHuman/MetaHumanSDK/Source/MetaHumanSDKRuntime/Public/MetaHumanBodyType.h`:11 — `EMetaHumanBodyType`.
+- `MetaHuman/MetaHumanSDK/Source/MetaHumanSDKEditor/Public/Cloud/MetaHumanServiceRequest.h`:21 — `EMetaHumanServiceRequestResult`, `ServiceAuthentication`.
+- `MetaHuman/MetaHumanSDK/Source/MetaHumanSDKEditor/Public/Cloud/MetaHumanARServiceRequest.h`:87 — `FAutoRigServiceRequest`.
+- `Experimental/MetaHuman/MetaHumanCharacterUAF/Source/MetaHumanCharacterUAFEditor/Private/MetaHumanCharacterUAFProjectSettings.h`:13 — `UMetaHumanCharacterUAFProjectSettings`.
 
 Epic Python examples (UE 5.8): `Engine/Plugins/MetaHuman/MetaHumanCharacter/Content/Python/examples/`
 (`example_create_asset.py`, `example_auto_rig.py`, `example_assembly.py`, `example_modify_skin.py`,

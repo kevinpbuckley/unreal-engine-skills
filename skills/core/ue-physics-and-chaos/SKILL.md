@@ -242,30 +242,30 @@ internals differ from PhysX but the `UPrimitiveComponent` API is unchanged.
 ## References & source material
 
 Engine source (UE 5.9, under `Engine/Source/`):
-- `Runtime/Engine/Classes/Engine/EngineTypes.h` — `ECollisionChannel`:1103,
-  `ECollisionResponse`:1351, `ECollisionEnabled`:1811, `FCollisionResponseContainer`:1451.
-- `Runtime/Engine/Classes/Engine/HitResult.h` — `FHitResult`:20.
-- `Runtime/Engine/Classes/Components/PrimitiveComponent.h` — `OnComponentHit`:1461,
-  `OnComponentBeginOverlap`:1472, `SetGenerateOverlapEvents`:418, `SetSimulatePhysics`:1665,
-  `AddImpulse`:1696, `AddForce`:1763, `SetCollisionEnabled`:2034,
-  `SetCollisionProfileName`:2044, `SetCollisionObjectType`:2055,
-  `SetCollisionResponseToAllChannels`:2960, `GetBodyInstance`:2345,
-  `SetMassOverrideInKg`:2865.
-- `Runtime/Engine/Classes/PhysicsEngine/BodyInstance.h` — `LinearDamping`:629,
-  `AngularDamping`:633.
-- `Runtime/Engine/Classes/PhysicsEngine/ConstraintInstance.h` — `FConstraintInstance`:254,
-  `SetLinearLimits`:358, `InitConstraint`:949.
+- `Runtime/Engine/Classes/Engine/EngineTypes.h` — `ECollisionChannel`:1104,
+  `ECollisionResponse`:1352, `ECollisionEnabled`:1812, `FCollisionResponseContainer`:1452.
+- `Runtime/Engine/Classes/Engine/HitResult.h` — `FHitResult`:21.
+- `Runtime/Engine/Classes/Components/PrimitiveComponent.h` — `OnComponentHit`:1462,
+  `OnComponentBeginOverlap`:1473, `SetGenerateOverlapEvents`:419, `SetSimulatePhysics`:1666,
+  `AddImpulse`:1697, `AddForce`:1764, `SetCollisionEnabled`:2035,
+  `SetCollisionProfileName`:2045, `SetCollisionObjectType`:2056,
+  `SetCollisionResponseToAllChannels`:2961, `GetBodyInstance`:2346,
+  `SetMassOverrideInKg`:2866.
+- `Runtime/Engine/Classes/PhysicsEngine/BodyInstance.h` — `LinearDamping`:630,
+  `AngularDamping`:634.
+- `Runtime/Engine/Classes/PhysicsEngine/ConstraintInstance.h` — `FConstraintInstance`:255,
+  `SetLinearLimits`:359, `InitConstraint`:950.
 - `Runtime/Engine/Classes/PhysicsEngine/PhysicsConstraintComponent.h` —
-  `UPhysicsConstraintComponent`:24, `BreakConstraint`:142, `SetLinearPositionDrive`:151,
-  `SetAngularDriveMode`:213.
-- `Runtime/Engine/Classes/Engine/World.h` — `LineTraceSingleByChannel`:2162,
-  `LineTraceMultiByChannel`:2211, `SweepSingleByChannel`:2287, `SweepMultiByChannel`:2326,
-  `OverlapMultiByChannel`:2419.
-- `Runtime/Engine/Public/CollisionQueryParams.h` — `FCollisionQueryParams`:42,
-  `AddIgnoredActor`:243, `bTraceComplex`:51.
+  `UPhysicsConstraintComponent`:25, `BreakConstraint`:143, `SetLinearPositionDrive`:152,
+  `SetAngularDriveMode`:214.
+- `Runtime/Engine/Classes/Engine/World.h` — `LineTraceSingleByChannel`:2163,
+  `LineTraceMultiByChannel`:2212, `SweepSingleByChannel`:2288, `SweepMultiByChannel`:2327,
+  `OverlapMultiByChannel`:2420.
+- `Runtime/Engine/Public/CollisionQueryParams.h` — `FCollisionQueryParams`:43,
+  `AddIgnoredActor`:244, `bTraceComplex`:52.
 - `Runtime/PhysicsCore/Public/PhysicalMaterials/PhysicalMaterial.h` —
-  `UPhysicalMaterial`:103, `Friction`:115, `Restitution`:131, `Density`:147,
-  `SurfaceType`:181.
+  `UPhysicalMaterial`:104, `Friction`:116, `Restitution`:132, `Density`:148,
+  `SurfaceType`:182.
 
 Official docs (UE 5.8):
 - Collision Overview —

@@ -9,7 +9,7 @@ Grounded in UE 5.8 (`Engine/Plugins/EnhancedInput/Source/EnhancedInput/Public/`)
 Modifiers transform the raw `FInputActionValue` before it reaches triggers. They are applied
 **in array order** — mapping-level modifiers run first, then action-level modifiers.
 
-Base class: `UInputModifier` (`InputModifiers.h`:16). Override `ModifyRaw_Implementation` to
+Base class: `UInputModifier` (`InputModifiers.h`:17). Override `ModifyRaw_Implementation` to
 author a custom modifier (Blueprintable or C++):
 
 ```cpp
@@ -45,7 +45,7 @@ protected:
 | `UInputModifierFOVScaling` | FOV Scaling | Scales look input by the player's FOV |
 | `UInputModifierToWorldSpace` | To World Space | Converts input axes to world space (up/down→forward, left/right→right) |
 
-Sources: `InputModifiers.h`:108–440 (`DeadZone`:170, `Scalar`:213, `Negate`:253,
+Sources: `InputModifiers.h`:109–441 (`DeadZone`:170, `Scalar`:213, `Negate`:253,
 `Smooth`:275, `SwizzleAxis`:412).
 
 ### WASD modifier pattern (Axis2D from keyboard)
@@ -60,7 +60,7 @@ A single `IA_Move` (`Axis2D`) uses four modifier chains in the IMC:
 | S | Swizzle YXZ, Negate (Y) | −Y |
 
 `EInputAxisSwizzle::YXZ` swaps X and Y: a 1D key press (which reports on X) becomes a Y
-contribution. Source: `InputModifiers.h`:390–440.
+contribution. Source: `InputModifiers.h`:391–441.
 
 ---
 
@@ -70,7 +70,7 @@ Triggers decide **when** an action fires. They return `ETriggerState::{None, Ong
 Triggered}` each tick. The conversion to `ETriggerEvent` (the enum your handler receives)
 reflects the transition between states frame-to-frame.
 
-Base class: `UInputTrigger` (`InputTriggers.h`:113). Key base properties:
+Base class: `UInputTrigger` (`InputTriggers.h`:114). Key base properties:
 
 - `ActuationThreshold` (float, default 0.5): minimum magnitude for the input to be considered
   active. `IsActuated(Value)` returns `true` when `|Value| >= threshold`.
@@ -88,7 +88,7 @@ Base class: `UInputTrigger` (`InputTriggers.h`:113). Key base properties:
 Rules: if no triggers → fires whenever value is non-zero. If only implicits → all must fire.
 If only explicits → any one must fire. Mixed → all implicits AND at least one explicit.
 
-Source: `InputTriggers.h`:69–80 (`ETriggerType`); `InputAction.h`:159–164 (rule summary).
+Source: `InputTriggers.h`:70–81 (`ETriggerType`); `InputAction.h`:159–164 (rule summary).
 
 ### ETriggerEvent transitions
 
@@ -100,7 +100,7 @@ Source: `InputTriggers.h`:69–80 (`ETriggerType`); `InputAction.h`:159–164 (r
 | `Completed` | `Triggered → None` (was triggered, now released) |
 | `Canceled` | `Ongoing → None` (was in progress, aborted before triggering) |
 
-Source: `InputTriggers.h`:34–56 (`ETriggerEvent`).
+Source: `InputTriggers.h`:35–57 (`ETriggerEvent`).
 
 ### Built-in trigger classes
 
@@ -108,36 +108,36 @@ Source: `InputTriggers.h`:34–56 (`ETriggerEvent`).
 `Triggered` every tick the input exceeds the actuation threshold.
 
 **Pressed** (`UInputTriggerPressed`) — fires `Triggered` once on the first frame the threshold
-is exceeded. Holding does not re-fire. Source: `InputTriggers.h`:279.
+is exceeded. Holding does not re-fire. Source: `InputTriggers.h`:280.
 
 **Released** (`UInputTriggerReleased`) — fires `Triggered` once when input drops back below
-the threshold (i.e. the key is released). Source: `InputTriggers.h`:298.
+the threshold (i.e. the key is released). Source: `InputTriggers.h`:299.
 
 **Hold** (`UInputTriggerHold`) — fires `Triggered` after `HoldTimeThreshold` seconds of
 continuous actuation. Set `bIsOneShot = false` to re-fire every frame once the threshold is
-met. Source: `InputTriggers.h`:318 (`HoldTimeThreshold`:334).
+met. Source: `InputTriggers.h`:319 (`HoldTimeThreshold`:335).
 
 **Hold And Release** (`UInputTriggerHoldAndRelease`) — fires `Triggered` when the key is
-released after being held for at least `HoldTimeThreshold` seconds. Source: `InputTriggers.h`:347.
+released after being held for at least `HoldTimeThreshold` seconds. Source: `InputTriggers.h`:348.
 
 **Tap** (`UInputTriggerTap`) — fires `Triggered` if the key is pressed and released within
-`TapReleaseTimeThreshold` seconds (default 0.2s). Source: `InputTriggers.h`:365.
+`TapReleaseTimeThreshold` seconds (default 0.2s). Source: `InputTriggers.h`:366.
 
 **Repeated Tap** (`UInputTriggerRepeatedTap`) — fires `Triggered` after N taps within
 `RepeatDelay` seconds (default `NumberOfTapsWhichTriggerRepeat = 2` → double-tap).
-Source: `InputTriggers.h`:387.
+Source: `InputTriggers.h`:388.
 
 **Pulse** (`UInputTriggerPulse`) — fires `Triggered` repeatedly at an `Interval` (seconds)
 while the key is held. Optional `TriggerLimit` caps the number of fires (0 = unlimited).
-Source: `InputTriggers.h`:457.
+Source: `InputTriggers.h`:458.
 
 **Chorded Action** (`UInputTriggerChordAction`) — fires `Triggered` only when another action
 (`ChordAction`) is also currently triggering. This is an `Implicit` trigger, so the chorded
-action blocks the parent action when the chord is not met. Source: `InputTriggers.h`:494.
+action blocks the parent action when the chord is not met. Source: `InputTriggers.h`:495.
 
 **Combo** (`UInputTriggerCombo`) — fires after a sequence of actions is completed in
 order within per-step time windows. **Deprecated in 5.8** (`UE_DEPRECATED(5.8)`,
-`InputTriggers.h`:571) — avoid in new code.
+`InputTriggers.h`:572) — avoid in new code.
 
 ### Authoring a custom trigger
 
@@ -163,7 +163,7 @@ the mapping via `UInputMappingContext::MapKey` before adding the context.
 
 ### Timed trigger base class
 
-`UInputTriggerTimedBase` (`InputTriggers.h`:212) tracks `HeldDuration` automatically and
+`UInputTriggerTimedBase` (`InputTriggers.h`:213) tracks `HeldDuration` automatically and
 transitions to `Ongoing` on actuation. Subclass it for any hold-duration-based custom trigger;
 override `UpdateState_Implementation` to determine when to return `Triggered`.
 

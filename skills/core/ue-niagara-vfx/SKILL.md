@@ -228,17 +228,17 @@ for rare or once-per-level effects.
 ## References & source material
 
 Engine source (UE 5.9, `Engine/Plugins/FX/Niagara/Source/Niagara/`):
-- `Public/NiagaraComponent.h` — `UNiagaraComponent`: `Activate`:229, `Deactivate`:230,
-  `SetFloatParameter`:71, `SetColorParameter`:73, `SetVectorParameter`:72, `SetActorParameter`:74,
-  `SetVariableFloat`:538, `SetVariableVec3`:511, `SetVariableActor`:563,
-  `SetVariableBool`:556, `SetVariableInt`:547, `OnSystemFinished`:759, `bAutoDestroy`:179,
-  `SetAsset`:299, `SetEmitterEnable`:77.
+- `Public/NiagaraComponent.h` — `UNiagaraComponent`: `Activate`:230, `Deactivate`:231,
+  `SetFloatParameter`:72, `SetColorParameter`:74, `SetVectorParameter`:73, `SetActorParameter`:75,
+  `SetVariableFloat`:539, `SetVariableVec3`:512, `SetVariableActor`:564,
+  `SetVariableBool`:557, `SetVariableInt`:548, `OnSystemFinished`:760, `bAutoDestroy`:180,
+  `SetAsset`:300, `SetEmitterEnable`:78.
 - `Classes/NiagaraSystem.h` — `UNiagaraSystem` (derives `UFXSystemAsset`):238,
-  `GetExposedParameters`:368, `GetEmitterHandles`:313.
+  `GetExposedParameters`:369, `GetEmitterHandles`:314.
 - `Public/NiagaraFunctionLibrary.h` — `UNiagaraFunctionLibrary`:
-  `SpawnSystemAtLocation`:93, `SpawnSystemAttached`:96,
-  `OverrideSystemUserVariableSkeletalMeshComponent`:112,
-  `OverrideSystemUserVariableStaticMeshComponent`:102.
+  `SpawnSystemAtLocation`:94, `SpawnSystemAttached`:97,
+  `OverrideSystemUserVariableSkeletalMeshComponent`:113,
+  `OverrideSystemUserVariableStaticMeshComponent`:103.
 - `Classes/NiagaraDataInterface.h` — `UNiagaraDataInterface` base class.
 - `Classes/NiagaraDataInterfaceSkeletalMesh.h` — `UNiagaraDataInterfaceSkeletalMesh`.
 - `Public/NiagaraActor.h` — `ANiagaraActor` (actor wrapper, `SetDestroyOnSystemFinish`).

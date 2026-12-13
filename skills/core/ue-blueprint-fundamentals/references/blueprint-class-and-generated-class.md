@@ -14,15 +14,15 @@ Every Blueprint involves two cooperating objects:
 
 | Object | Header | Role |
 |---|---|---|
-| `UBlueprint` | `Engine/Blueprint.h`:394 | Editor-only asset; holds graphs, variable metadata, component templates, compile settings |
-| `UBlueprintGeneratedClass` | `Engine/BlueprintGeneratedClass.h`:429 | Runtime `UClass`; contains `FProperty`s, `UFunction`s, component template arrays, timelines |
+| `UBlueprint` | `Engine/Blueprint.h`:395 | Editor-only asset; holds graphs, variable metadata, component templates, compile settings |
+| `UBlueprintGeneratedClass` | `Engine/BlueprintGeneratedClass.h`:430 | Runtime `UClass`; contains `FProperty`s, `UFunction`s, component template arrays, timelines |
 
-`UBlueprint` inherits from `UBlueprintCore` (`Engine/BlueprintCore.h`:13), which holds two
+`UBlueprint` inherits from `UBlueprintCore` (`Engine/BlueprintCore.h`:14), which holds two
 critical pointers:
 
-- `SkeletonGeneratedClass` (`BlueprintCore.h`:21) — a lightweight class regenerated on every save
+- `SkeletonGeneratedClass` (`BlueprintCore.h`:22) — a lightweight class regenerated on every save
   used by the editor for autocomplete and type resolution. It is incomplete (no bytecode).
-- `GeneratedClass` (`BlueprintCore.h`:25) — the fully compiled class used at runtime.
+- `GeneratedClass` (`BlueprintCore.h`:26) — the fully compiled class used at runtime.
 
 At runtime, only `UBlueprintGeneratedClass` exists (the `UBlueprint` is editor-only data). When
 you place or spawn a Blueprint actor, the engine instantiates the `UBlueprintGeneratedClass` just
@@ -30,32 +30,32 @@ like any other `UClass`.
 
 ## Blueprint types
 
-`EBlueprintType` (`Blueprint.h`:61) enumerates the asset kinds:
+`EBlueprintType` (`Blueprint.h`:62) enumerates the asset kinds:
 
 | Enum value | Editor name | Purpose |
 |---|---|---|
-| `BPTYPE_Normal` (`:64`) | Blueprint Class | Standard gameplay class |
-| `BPTYPE_LevelScript` (`:72`) | Level Blueprint | Level-wide event graph; one per level |
-| `BPTYPE_MacroLibrary` (`:68`) | Blueprint Macro Library | Shared macro graphs, editor-only |
-| `BPTYPE_Interface` (`:70`) | Blueprint Interface | Function signatures only (no implementation) |
-| `BPTYPE_FunctionLibrary` (`:74`) | Blueprint Function Library | Static utility functions |
-| `BPTYPE_Const` (`:66`) | Const Blueprint Class | All methods treated as const; no state mutation |
+| `BPTYPE_Normal` (`:65`) | Blueprint Class | Standard gameplay class |
+| `BPTYPE_LevelScript` (`:73`) | Level Blueprint | Level-wide event graph; one per level |
+| `BPTYPE_MacroLibrary` (`:69`) | Blueprint Macro Library | Shared macro graphs, editor-only |
+| `BPTYPE_Interface` (`:71`) | Blueprint Interface | Function signatures only (no implementation) |
+| `BPTYPE_FunctionLibrary` (`:75`) | Blueprint Function Library | Static utility functions |
+| `BPTYPE_Const` (`:67`) | Const Blueprint Class | All methods treated as const; no state mutation |
 
-The `EBlueprintType` is stored in `UBlueprint::BlueprintType` (`Blueprint.h`:408).
+The `EBlueprintType` is stored in `UBlueprint::BlueprintType` (`Blueprint.h`:409).
 
 ## What UBlueprint stores
 
 Key fields of `UBlueprint` (all `WITH_EDITORONLY_DATA` where noted):
 
-- `ParentClass` (`:404`) — the C++ or Blueprint parent this BP derives from.
-- `UbergraphPages` (`:535`) — the event graph pages that get merged into a single uber-graph.
-- `FunctionGraphs` (`:539`) — user-authored function graphs.
-- `MacroGraphs` (`:547`) — macro graphs.
-- `SimpleConstructionScript` (`:530`) — the component tree authored in the Components panel.
-- `ComponentTemplates` (`:564`) — component template objects (also stored on `UBlueprintGeneratedClass`).
-- `bRunConstructionScriptOnDrag` (`:445`) — whether the Construction Script reruns while dragging
+- `ParentClass` (`:405`) — the C++ or Blueprint parent this BP derives from.
+- `UbergraphPages` (`:536`) — the event graph pages that get merged into a single uber-graph.
+- `FunctionGraphs` (`:540`) — user-authored function graphs.
+- `MacroGraphs` (`:548`) — macro graphs.
+- `SimpleConstructionScript` (`:531`) — the component tree authored in the Components panel.
+- `ComponentTemplates` (`:565`) — component template objects (also stored on `UBlueprintGeneratedClass`).
+- `bRunConstructionScriptOnDrag` (`:446`) — whether the Construction Script reruns while dragging
   the actor in the editor (can be expensive for heavy scripts).
-- `CompileMode` (`:496`) — `EBlueprintCompileMode`: Default, Development, or FinalRelease.
+- `CompileMode` (`:497`) — `EBlueprintCompileMode`: Default, Development, or FinalRelease.
 
 ## What UBlueprintGeneratedClass stores
 
@@ -104,7 +104,7 @@ current graph state.
 
 The generated class is named `<BlueprintName>_C`. Its CDO is `Default__<BlueprintName>_C`.
 These names appear in log output and are used by redirectors. The pattern is baked into
-`UBlueprint::GetBlueprintClassNames()` (`Blueprint.h`:809).
+`UBlueprint::GetBlueprintClassNames()` (`Blueprint.h`:810).
 
 ## Version notes
 

@@ -13,7 +13,7 @@ A target file describes one runnable artifact UBT can build. Every project needs
 
 Each inherits `TargetRules` and sets properties in its constructor.
 
-## TargetType enum (`TargetRules.cs`:21)
+## TargetType enum (`TargetRules.cs`:22)
 
 | Value | Artifact | Link style |
 |---|---|---|
@@ -38,12 +38,12 @@ You rarely override `LinkType` for game targets.
 
 | Property | Line | Notes |
 |---|---|---|
-| `Type` | 765 | `TargetType` value — set this first. |
-| `DefaultBuildSettings` | 771 | `BuildSettingsVersion` — controls which default flags UBT applies. Use `V7` for UE 5.8 projects. |
+| `Type` | 766 | `TargetType` value — set this first. |
+| `DefaultBuildSettings` | 772 | `BuildSettingsVersion` — controls which default flags UBT applies. Use `V7` for UE 5.8 projects. |
 | `IncludeOrderVersion` | 188 (`EngineIncludeOrderVersion` enum) | Sets which set of deprecated include guards to enable. Use `Latest` (= `Unreal5_8`) for new code. |
-| `ExtraModuleNames` | 2944 | Module names compiled into this target beyond the engine defaults. Add your primary game module here. |
-| `bBuildEditor` | 1230 | True for `TargetType.Editor`. Read-only; use `if (Target.bBuildEditor)` in `Build.cs`. |
-| `bCompileAgainstEditor` | 1462 | True for Editor targets; can be set for Program targets that need editor code. |
+| `ExtraModuleNames` | 2947 | Module names compiled into this target beyond the engine defaults. Add your primary game module here. |
+| `bBuildEditor` | 1231 | True for `TargetType.Editor`. Read-only; use `if (Target.bBuildEditor)` in `Build.cs`. |
+| `bCompileAgainstEditor` | 1463 | True for Editor targets; can be set for Program targets that need editor code. |
 
 ## Minimal Target.cs pair
 
@@ -119,20 +119,20 @@ even if the `Build.cs` guard is inadvertently missing.
 defaults for legacy projects. New 5.9 projects get `V8` (= `Latest`); `V8` stops compiling root `Tests` folders by default.
 
 The `EngineIncludeOrderVersion` enum has an entry per engine release; `Latest` always points
-to the current release (`Unreal5_9` in 5.9, `TargetRules.cs`:260).
+to the current release (`Unreal5_9` in 5.9, `TargetRules.cs`:261).
 
 ## Source references
 
 All paths under:
 `C:\Program Files\Epic Games\UE_5.9\Engine\Source\Programs\UnrealBuildTool\Configuration\Rules\`
 
-- `TargetRules.cs`:21 — `public enum TargetType`
-- `TargetRules.cs`:53 — `public enum TargetLinkType`
-- `TargetRules.cs`:123 — `public enum BuildSettingsVersion`
-- `TargetRules.cs`:200 — `public enum EngineIncludeOrderVersion`
-- `TargetRules.cs`:765 — `Type` property
-- `TargetRules.cs`:771 — `DefaultBuildSettings` property
-- `TargetRules.cs`:2944 — `ExtraModuleNames`
+- `TargetRules.cs`:22 — `public enum TargetType`
+- `TargetRules.cs`:54 — `public enum TargetLinkType`
+- `TargetRules.cs`:124 — `public enum BuildSettingsVersion`
+- `TargetRules.cs`:201 — `public enum EngineIncludeOrderVersion`
+- `TargetRules.cs`:766 — `Type` property
+- `TargetRules.cs`:772 — `DefaultBuildSettings` property
+- `TargetRules.cs`:2947 — `ExtraModuleNames`
 
 Official docs:
 - UBT Targets reference — <https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-build-tool-target-reference>

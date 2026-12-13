@@ -65,7 +65,7 @@ cost in shipping builds. Always use it instead of passing a bare `FName`.
 
 ## FHitResult fields
 
-`FHitResult` (`Engine/Classes/Engine/HitResult.h`:20) key members:
+`FHitResult` (`Engine/Classes/Engine/HitResult.h`:21) key members:
 
 | Field | Type | Meaning |
 |---|---|---|

@@ -42,12 +42,12 @@ decision in UE gameplay code.
 | `AHUD` | owning client only | legacy canvas overlay (prefer UMG for real UI) | local |
 
 Class hierarchy (verified in 5.8 source):
-- `AGameModeBase : public AInfo` (`GameModeBase.h`:47); `AGameMode : public AGameModeBase` (`GameMode.h`:35).
-- `AGameStateBase : public AInfo` (`GameStateBase.h`:32); `AGameState : public AGameStateBase` (`GameState.h`:16).
-- `APlayerController : public AController` (`PlayerController.h`:273); `AController : public AActor` (`Controller.h`:40).
-- `APawn : public AActor` (`Pawn.h`:43); `ACharacter : public APawn` (`Character.h`:338).
-- `APlayerState : public AInfo` (`PlayerState.h`:41); `AHUD : public AActor` (`HUD.h`:36).
-- `UGameInstance : public UObject, public FExec` (`Engine/GameInstance.h`:151).
+- `AGameModeBase : public AInfo` (`GameModeBase.h`:48); `AGameMode : public AGameModeBase` (`GameMode.h`:36).
+- `AGameStateBase : public AInfo` (`GameStateBase.h`:33); `AGameState : public AGameStateBase` (`GameState.h`:17).
+- `APlayerController : public AController` (`PlayerController.h`:274); `AController : public AActor` (`Controller.h`:41).
+- `APawn : public AActor` (`Pawn.h`:44); `ACharacter : public APawn` (`Character.h`:339).
+- `APlayerState : public AInfo` (`PlayerState.h`:42); `AHUD : public AActor` (`HUD.h`:37).
+- `UGameInstance : public UObject, public FExec` (`Engine/GameInstance.h`:155).
 
 **Base vs non-base:** `AGameModeBase` and `AGameStateBase` are the lean modern defaults.
 `AGameMode`/`AGameState` add the match-state machine (`MatchState`, `WaitingToStart`,
@@ -72,19 +72,19 @@ Key accessors verified in 5.8 source:
 - `GetWorld()->GetGameState<T>()` — replicated on all machines.
 - `GetWorld()->GetAuthGameMode<T>()` — **server only**; returns null on clients.
 - `GetGameInstance<T>()` — available via any `UObject` with a valid outer chain.
-- `AController::GetPawn()` (`Controller.h`:233); `APawn::GetController()` (`Pawn.h`:264).
-- `APawn::GetPlayerState<T>()` (`Pawn.h`:193); `AController::PlayerState` (`Controller.h`:50).
+- `AController::GetPawn()` (`Controller.h`:234); `APawn::GetController()` (`Pawn.h`:265).
+- `APawn::GetPlayerState<T>()` (`Pawn.h`:194); `AController::PlayerState` (`Controller.h`:51).
 
 ## Server spawn and login flow
 
 On the server, `AGameModeBase` drives the sequence when a player joins:
 
-1. `InitGame` (`GameModeBase.h`:62) — called before any actor `PreInitializeComponents`; spawn helper classes here.
-2. `PreLogin` (`GameModeBase.h`:293) — reject players by setting `ErrorMessage` before any state is allocated.
-3. `Login` (`GameModeBase.h`:323) — creates and returns the `APlayerController`; spawns `APlayerState`.
-4. `PostLogin(PC)` (`GameModeBase.h`:326) — first safe place to call replicated functions on the PC.
-5. `HandleStartingNewPlayer(PC)` (`GameModeBase.h`:361) — override in Blueprint or C++ to control what happens next.
-6. `RestartPlayer(PC)` (`GameModeBase.h`:435) → `FindPlayerStart` → `SpawnDefaultPawnAtTransform` → `PC->Possess(Pawn)`.
+1. `InitGame` (`GameModeBase.h`:63) — called before any actor `PreInitializeComponents`; spawn helper classes here.
+2. `PreLogin` (`GameModeBase.h`:294) — reject players by setting `ErrorMessage` before any state is allocated.
+3. `Login` (`GameModeBase.h`:324) — creates and returns the `APlayerController`; spawns `APlayerState`.
+4. `PostLogin(PC)` (`GameModeBase.h`:327) — first safe place to call replicated functions on the PC.
+5. `HandleStartingNewPlayer(PC)` (`GameModeBase.h`:362) — override in Blueprint or C++ to control what happens next.
+6. `RestartPlayer(PC)` (`GameModeBase.h`:436) → `FindPlayerStart` → `SpawnDefaultPawnAtTransform` → `PC->Possess(Pawn)`.
 
 Full login flow with seamless travel and `OnPostLogin` details:
 [references/init-and-login-flow.md](references/init-and-login-flow.md).
@@ -92,7 +92,7 @@ Full login flow with seamless travel and `OnPostLogin` details:
 ## Possession
 
 `AController::Possess(APawn*)` is `final` in 5.8; override `OnPossess` instead
-(`Controller.h`:299). The symmetric unpossess override is `OnUnPossess` (`Controller.h`:306).
+(`Controller.h`:300). The symmetric unpossess override is `OnUnPossess` (`Controller.h`:307).
 
 ```cpp
 // Override OnPossess to react to possession — NOT Possess() which is final
@@ -144,7 +144,7 @@ AMyGameMode::AMyGameMode()
 ```
 
 These five `TSubclassOf<>` properties are declared on `AGameModeBase` with
-`EditAnywhere, NoClear, BlueprintReadOnly` (`GameModeBase.h`:87–108). Assign them in the
+`EditAnywhere, NoClear, BlueprintReadOnly` (`GameModeBase.h`:88–109). Assign them in the
 constructor so Blueprint subclasses can still override them in Blueprints editor defaults.
 
 Then wire the GameMode per-project (Project Settings → Maps & Modes →
@@ -168,8 +168,8 @@ If it must survive a level load → `UGameInstance` or `UGameInstanceSubsystem`
 ## GameInstance and subsystems
 
 `UGameInstance` is created once on engine launch and destroyed when the application exits,
-surviving all level transitions. Override `Init` (`GameInstance.h`:217) and
-`Shutdown` (`GameInstance.h`:224) for setup/teardown. Access it from any actor via
+surviving all level transitions. Override `Init` (`GameInstance.h`:221) and
+`Shutdown` (`GameInstance.h`:228) for setup/teardown. Access it from any actor via
 `GetGameInstance<UMyGameInstance>()`.
 
 For modular, dependency-isolated systems with the same lifetime:
@@ -188,7 +188,7 @@ public:
 UMyOnlineSubsystem* Sub = GetGameInstance()->GetSubsystem<UMyOnlineSubsystem>();
 ```
 
-`GetSubsystem<T>()` is declared on `UGameInstance` (`GameInstance.h`:440). See `ue-subsystems`.
+`GetSubsystem<T>()` is declared on `UGameInstance` (`GameInstance.h`:444). See `ue-subsystems`.
 
 ## PlayerState — per-player replicated data
 
@@ -211,8 +211,8 @@ public:
 ```
 
 Built-in replicated fields on `APlayerState`: `Score` (getter `GetScore`, setter `SetScore`,
-`PlayerState.h`:312/318), `PlayerNamePrivate` (accessed via `GetPlayerName`/`SetPlayerName`,
-`PlayerState.h`:235/228), `PlayerId`, `CompressedPing`, `bIsSpectator`, `bIsABot`.
+`PlayerState.h`:313/318), `PlayerNamePrivate` (accessed via `GetPlayerName`/`SetPlayerName`,
+`PlayerState.h`:236/228), `PlayerId`, `CompressedPing`, `bIsSpectator`, `bIsABot`.
 
 ## Network roles
 
@@ -236,13 +236,13 @@ The idiomatic setup:
 ## Gotchas
 
 - **`GetAuthGameMode()` on a client** returns null; always guard with `HasAuthority()`.
-- **`Possess` is `final`** since UE 4.22; override `OnPossess`/`OnUnPossess` (`Controller.h`:299/306).
+- **`Possess` is `final`** since UE 4.22; override `OnPossess`/`OnUnPossess` (`Controller.h`:300/306).
 - **Persistent state on the Pawn** is lost on death/respawn; use `APlayerState` or `APlayerController`.
 - **Possession ≠ spawn**: a controller can possess different pawns over time; don't assume 1:1 lifetime.
 - **`AGameMode` vs `AGameModeBase` mismatch**: `MatchState` machinery only exists in `AGameMode`;
   don't reference it from an `AGameModeBase` subclass.
 - **`DispatchPostLogin` deprecated in 5.6**: override `OnPostLogin(AController*)` instead
-  (`GameModeBase.h`:334 — note the UE_DEPRECATED annotation at :329).
+  (`GameModeBase.h`:335 — note the UE_DEPRECATED annotation at :330).
 - **HUD for modern UI**: `AHUD` is legacy canvas drawing; build real UI with UMG (see `ue-umg-and-slate`).
 - **`APlayerState` outlives the pawn**: the state persists in `GameState.PlayerArray` even when
   the pawn is destroyed; that is by design so scores survive death.
@@ -260,28 +260,28 @@ The idiomatic setup:
 ## References & source material
 
 Engine source (UE 5.9, under `Engine/Source/Runtime/Engine/Classes/`):
-- `GameFramework/GameModeBase.h` — `AGameModeBase`:47, `InitGame`:62, `InitGameState`:69,
-  `DefaultPawnClass`:108, `PlayerControllerClass`:96, `PlayerStateClass`:100, `GameStateClass`:92,
-  `HUDClass`:104, `PreLogin`:293, `Login`:323, `PostLogin`:326, `OnPostLogin`:334,
-  `HandleStartingNewPlayer`:361, `RestartPlayer`:435, `SpawnDefaultPawnAtTransform`:461,
-  `ChoosePlayerStart`:405, `GetDefaultPawnClassForController`:84.
-- `GameFramework/GameMode.h` — `AGameMode`:35, `MatchState` namespace:16, `GetMatchState`:43,
-  `StartMatch`:51, `EndMatch`:55, `SetMatchState`:72.
-- `GameFramework/GameStateBase.h` — `AGameStateBase`:32, `PlayerArray`:55, `GetServerWorldTimeSeconds`:72,
-  `HasBegunPlay`:76, `AddPlayerState`:112, `RemovePlayerState`:115.
-- `GameFramework/GameState.h` — `AGameState`:16, `MatchState`:35, `ElapsedTime`:57.
-- `GameFramework/Controller.h` — `AController`:40, `PlayerState`:50, `GetPawn()`:233,
-  `Possess` (final):284, `UnPossess` (final):288, `OnPossess`:299, `OnUnPossess`:306.
-- `GameFramework/PlayerController.h` — `APlayerController`:273, `PlayerCameraManager`:298,
-  `MyHUD`:291, `SetInputMode`:1657, `SetShowMouseCursor`:2207.
-- `GameFramework/Pawn.h` — `APawn`:43, `GetController()`:264, `GetPlayerState<T>()`:193,
-  `PossessedBy`:374, `UnPossessed`:381.
-- `GameFramework/Character.h` — `ACharacter`:338.
-- `GameFramework/PlayerState.h` — `APlayerState`:41, `Score`:49, `GetScore`:312, `SetScore`:318,
-  `PlayerNamePrivate`:162, `GetPlayerName`:235, `SetPlayerName`:228.
-- `GameFramework/HUD.h` — `AHUD`:36, `PlayerOwner`:42, `bShowHUD`:50.
-- `Engine/GameInstance.h` — `UGameInstance`:151, `Init`:217, `Shutdown`:224,
-  `GetSubsystem<T>()`:440.
+- `GameFramework/GameModeBase.h` — `AGameModeBase`:48, `InitGame`:63, `InitGameState`:70,
+  `DefaultPawnClass`:109, `PlayerControllerClass`:97, `PlayerStateClass`:101, `GameStateClass`:93,
+  `HUDClass`:105, `PreLogin`:294, `Login`:324, `PostLogin`:327, `OnPostLogin`:335,
+  `HandleStartingNewPlayer`:362, `RestartPlayer`:436, `SpawnDefaultPawnAtTransform`:462,
+  `ChoosePlayerStart`:406, `GetDefaultPawnClassForController`:85.
+- `GameFramework/GameMode.h` — `AGameMode`:36, `MatchState` namespace:16, `GetMatchState`:44,
+  `StartMatch`:52, `EndMatch`:56, `SetMatchState`:73.
+- `GameFramework/GameStateBase.h` — `AGameStateBase`:33, `PlayerArray`:56, `GetServerWorldTimeSeconds`:73,
+  `HasBegunPlay`:77, `AddPlayerState`:113, `RemovePlayerState`:116.
+- `GameFramework/GameState.h` — `AGameState`:17, `MatchState`:36, `ElapsedTime`:58.
+- `GameFramework/Controller.h` — `AController`:41, `PlayerState`:51, `GetPawn()`:234,
+  `Possess` (final):284, `UnPossess` (final):288, `OnPossess`:300, `OnUnPossess`:307.
+- `GameFramework/PlayerController.h` — `APlayerController`:274, `PlayerCameraManager`:299,
+  `MyHUD`:292, `SetInputMode`:1658, `SetShowMouseCursor`:2208.
+- `GameFramework/Pawn.h` — `APawn`:44, `GetController()`:265, `GetPlayerState<T>()`:194,
+  `PossessedBy`:375, `UnPossessed`:382.
+- `GameFramework/Character.h` — `ACharacter`:339.
+- `GameFramework/PlayerState.h` — `APlayerState`:42, `Score`:50, `GetScore`:313, `SetScore`:319,
+  `PlayerNamePrivate`:163, `GetPlayerName`:236, `SetPlayerName`:229.
+- `GameFramework/HUD.h` — `AHUD`:37, `PlayerOwner`:43, `bShowHUD`:51.
+- `Engine/GameInstance.h` — `UGameInstance`:155, `Init`:221, `Shutdown`:228,
+  `GetSubsystem<T>()`:444.
 
 Official docs (UE 5.8, all fetched and confirmed live):
 - Gameplay Framework overview —

@@ -37,7 +37,7 @@ the Slate widget synced through `SynchronizeProperties()`.
 ### UTextBlock
 
 `SetText` / `GetText` use `FText` (for localization). Direct access to the `Text` UPROPERTY
-is deprecated since 5.1 (`TextBlock.h`:28-31):
+is deprecated since 5.1 (`TextBlock.h`:29-32):
 
 ```cpp
 if (ScoreText)
@@ -48,8 +48,8 @@ if (ScoreText)
 
 ### UButton
 
-`OnClicked` (`Button.h`:76) is a `FOnButtonClickedEvent` (`DECLARE_DYNAMIC_MULTICAST_DELEGATE`
-at `Button.h`:18). Any `UFUNCTION()` method with no parameters can be bound:
+`OnClicked` (`Button.h`:77) is a `FOnButtonClickedEvent` (`DECLARE_DYNAMIC_MULTICAST_DELEGATE`
+at `Button.h`:19). Any `UFUNCTION()` method with no parameters can be bound:
 
 ```cpp
 StartButton->OnClicked.AddDynamic(this, &UMyHUDWidget::OnStartClicked);
@@ -60,7 +60,7 @@ click-able elements (e.g. an `HorizontalBox` with icon + text).
 
 ## Panel widgets (layout containers)
 
-Panels inherit from `UPanelWidget` (`PanelWidget.h`:14) and hold a typed `Slots` array:
+Panels inherit from `UPanelWidget` (`PanelWidget.h`:15) and hold a typed `Slots` array:
 
 | Class | Layout behavior | Slot type |
 |---|---|---|
@@ -77,7 +77,7 @@ Panels inherit from `UPanelWidget` (`PanelWidget.h`:14) and hold a typed `Slots`
 
 ### Adding children at runtime
 
-`UPanelWidget::AddChild` (`PanelWidget.h`:59) returns a `UPanelSlot*` that must be cast to
+`UPanelWidget::AddChild` (`PanelWidget.h`:60) returns a `UPanelSlot*` that must be cast to
 the concrete slot type to set layout properties:
 
 ```cpp
@@ -95,15 +95,15 @@ if (Slot)
 
 ## UWidgetTree
 
-`UWidgetTree` (`WidgetTree.h`:19) owns the widget instances for a `UUserWidget`. Its primary
+`UWidgetTree` (`WidgetTree.h`:20) owns the widget instances for a `UUserWidget`. Its primary
 APIs:
 
-- `ConstructWidget<T>(Class, Name)` (:106) — create a widget owned by this tree. Use for
+- `ConstructWidget<T>(Class, Name)` (:107) — create a widget owned by this tree. Use for
   dynamically built sub-trees. For `UUserWidget` subclasses, redirects to `CreateWidget`.
-- `FindWidget(FName)` (:34) — find by name.
-- `ForEachWidget(Predicate)` (:78) — iterate all widgets in the tree.
-- `GetAllWidgets(Array)` (:65) — collect all widgets recursively.
-- `RootWidget` (:150) — the top-level widget of the tree.
+- `FindWidget(FName)` (:35) — find by name.
+- `ForEachWidget(Predicate)` (:79) — iterate all widgets in the tree.
+- `GetAllWidgets(Array)` (:66) — collect all widgets recursively.
+- `RootWidget` (:151) — the top-level widget of the tree.
 
 Direct use of `UWidgetTree` is only needed when building a widget hierarchy entirely from C++
 without a Widget Blueprint. The usual pattern is to author layout in the Widget Blueprint and
@@ -113,12 +113,12 @@ let `BindWidget` give C++ typed access to pre-built widgets.
 
 ```cpp
 // Read children:
-int32 Count = Panel->GetChildrenCount();       // PanelWidget.h:28
-UWidget* Child = Panel->GetChildAt(0);         // PanelWidget.h:36
-TArray<UWidget*> All = Panel->GetAllChildren();// PanelWidget.h:40
+int32 Count = Panel->GetChildrenCount();       // PanelWidget.h:29
+UWidget* Child = Panel->GetChildAt(0);         // PanelWidget.h:37
+TArray<UWidget*> All = Panel->GetAllChildren();// PanelWidget.h:41
 
 // Modify:
-Panel->RemoveChildAt(0);                       // PanelWidget.h:52
+Panel->RemoveChildAt(0);                       // PanelWidget.h:53
 Panel->RemoveChild(MyWidget);
 ```
 

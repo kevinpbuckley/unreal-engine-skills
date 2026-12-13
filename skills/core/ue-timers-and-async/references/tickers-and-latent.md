@@ -7,7 +7,7 @@ timer-skew semantics, use cases, and an overview of latent actions
 
 ## FTSTicker
 
-Declared at `Runtime/Core/Public/Containers/Ticker.h`:26. The class is **thread-safe**
+Declared at `Runtime/Core/Public/Containers/Ticker.h`:27. The class is **thread-safe**
 for `AddTicker`/`RemoveTicker`, but all callbacks fire on the ticking thread (the game
 thread for `FTSTicker::GetCoreTicker()`).
 
@@ -70,7 +70,7 @@ public:
 ```
 
 `FTSTickerObjectBase` registers the ticker in its constructor and unregisters in its
-destructor (verified: `Ticker.h`:148-150). No manual handle bookkeeping needed.
+destructor (verified: `Ticker.h`:149-151). No manual handle bookkeeping needed.
 
 ### When not to use FTSTicker
 
@@ -78,7 +78,7 @@ destructor (verified: `Ticker.h`:148-150). No manual handle bookkeeping needed.
   dilation and is cleaned up automatically when the world tears down.
 - For one-time next-frame deferral: use `SetTimerForNextTick` (game-thread actors) or
   `ExecuteOnGameThread(DebugName, Functor)` from off-thread (wrapper around
-  `FTSTicker::GetCoreTicker().AddTicker` with `return false` — verified `Ticker.h`:168).
+  `FTSTicker::GetCoreTicker().AddTicker` with `return false` — verified `Ticker.h`:169).
 
 ### FTicker (removed)
 

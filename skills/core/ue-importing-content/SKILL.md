@@ -264,33 +264,33 @@ Engine > Interchange** or pass it via `FImportAssetParameters::OverridePipelines
 Engine source (UE 5.9):
 
 Core Interchange (under `Engine/Source/Runtime/Interchange/`):
-- `Engine/Public/InterchangeManager.h` — `UInterchangeManager` singleton, `ImportAsset`:648,
-  `ImportAssetAsync`:682, `ReimportAsset`:711, `CreateSourceData`:804, `CanReimport`:634,
-  `GetTranslatorForSourceData`:835, `FImportAssetParameters`:407.
-- `Core/Public/InterchangeTranslatorBase.h` — `UInterchangeTranslatorBase`:63,
-  `Translate()`:98, `GetSupportedFormats()`:90, `CanImportSourceData()`:70.
-- `Core/Public/InterchangePipelineBase.h` — `UInterchangePipelineBase`:219,
-  `ExecutePipeline`:603, `ExecutePostFactoryPipeline`:612, `ExecutePostImportPipeline`:620,
-  `EInterchangePipelineContext`:46, `EInterchangePipelineTask`:37.
-- `Core/Public/InterchangeFactoryBase.h` — `UInterchangeFactoryBase`:70,
-  `BeginImportAsset_GameThread`:150, `ImportAsset_Async`:178, `EndImportAsset_GameThread`:194,
-  `SetupObject_GameThread`:289, `BuildObject_GameThread`:302, `FinalizeObject_GameThread`:318.
-- `Core/Public/InterchangeSourceData.h` — `UInterchangeSourceData`:22, `GetFilename()`,
+- `Engine/Public/InterchangeManager.h` — `UInterchangeManager` singleton, `ImportAsset`:649,
+  `ImportAssetAsync`:683, `ReimportAsset`:712, `CreateSourceData`:805, `CanReimport`:635,
+  `GetTranslatorForSourceData`:836, `FImportAssetParameters`:408.
+- `Core/Public/InterchangeTranslatorBase.h` — `UInterchangeTranslatorBase`:64,
+  `Translate()`:99, `GetSupportedFormats()`:91, `CanImportSourceData()`:71.
+- `Core/Public/InterchangePipelineBase.h` — `UInterchangePipelineBase`:220,
+  `ExecutePipeline`:604, `ExecutePostFactoryPipeline`:613, `ExecutePostImportPipeline`:621,
+  `EInterchangePipelineContext`:47, `EInterchangePipelineTask`:38.
+- `Core/Public/InterchangeFactoryBase.h` — `UInterchangeFactoryBase`:71,
+  `BeginImportAsset_GameThread`:151, `ImportAsset_Async`:179, `EndImportAsset_GameThread`:195,
+  `SetupObject_GameThread`:290, `BuildObject_GameThread`:303, `FinalizeObject_GameThread`:319.
+- `Core/Public/InterchangeSourceData.h` — `UInterchangeSourceData`:23, `GetFilename()`,
   `SetFilename()`, `GetFileContentHash()`.
-- `Engine/Public/InterchangeAssetImportData.h` — `UInterchangeAssetImportData`:20,
-  `GetFromObject()`:118, `GetNodeContainer()`:142, `GetPipelines()`:151,
-  `GetTranslatorSettings()`:167.
-- `Engine/Public/InterchangeProjectSettings.h` — `FInterchangePipelineStack`:31.
+- `Engine/Public/InterchangeAssetImportData.h` — `UInterchangeAssetImportData`:21,
+  `GetFromObject()`:119, `GetNodeContainer()`:143, `GetPipelines()`:152,
+  `GetTranslatorSettings()`:168.
+- `Engine/Public/InterchangeProjectSettings.h` — `FInterchangePipelineStack`:32.
 
 Interchange plugin (under `Engine/Plugins/Interchange/Runtime/Source/`):
-- `Import/Public/Fbx/InterchangeFbxTranslator.h` — `UInterchangeFbxTranslator`:81,
-  `UInterchangeFbxTranslatorSettings`:34 (`bConvertScene`, `bConvertSceneUnit`,
+- `Import/Public/Fbx/InterchangeFbxTranslator.h` — `UInterchangeFbxTranslator`:82,
+  `UInterchangeFbxTranslatorSettings`:35 (`bConvertScene`, `bConvertSceneUnit`,
   `bForceFrontXAxis`, `EInterchangeCoordinateSystemPolicy`).
-- `Import/Public/Gltf/InterchangeGltfTranslator.h` — `UInterchangeGLTFTranslator`:26.
-- `Pipelines/Public/InterchangeGenericMeshPipeline.h` — `UInterchangeGenericMeshPipeline`:53
+- `Import/Public/Gltf/InterchangeGltfTranslator.h` — `UInterchangeGLTFTranslator`:27.
+- `Pipelines/Public/InterchangeGenericMeshPipeline.h` — `UInterchangeGenericMeshPipeline`:54
   (`bImportStaticMeshes`, `CombineStaticMeshesBehavior`, `bBuildNanite`, `bGenerateLightmapUVs`,
   `bCollision`, `bImportSkeletalMeshes`, `SkeletalMeshImportContentType`).
-- `Pipelines/Public/InterchangeGenericTexturePipeline.h` — `UInterchangeGenericTexturePipeline`:19
+- `Pipelines/Public/InterchangeGenericTexturePipeline.h` — `UInterchangeGenericTexturePipeline`:20
   (`bImportTextures`, `bDetectNormalMapTexture`, `bFlipNormalMapGreenChannel`, `bImportUDIMs`).
 - `Pipelines/Public/InterchangeGenericAnimationPipeline.h` — animation settings.
 - `FactoryNodes/Public/InterchangeStaticMeshFactoryNode.h` — `UInterchangeStaticMeshFactoryNode`.
@@ -298,13 +298,13 @@ Interchange plugin (under `Engine/Plugins/Interchange/Runtime/Source/`):
 - `FactoryNodes/Public/InterchangeTextureFactoryNode.h` — `UInterchangeTextureFactoryNode`.
 
 Legacy FBX (under `Engine/Source/Editor/UnrealEd/Classes/Factories/`):
-- `Factory.h` — `UFactory`:46 (base class for all legacy import factories).
+- `Factory.h` — `UFactory`:47 (base class for all legacy import factories).
 - `FbxImportUI.h` — `UFbxImportUI`, `EFBXImportType`.
 - `FbxStaticMeshImportData.h`, `FbxSkeletalMeshImportData.h`, `FbxTextureImportData.h`
   — per-type legacy settings structs.
 
 Runtime Engine:
-- `Engine/Classes/EditorFramework/AssetImportData.h` — `UAssetImportData`:71,
+- `Engine/Classes/EditorFramework/AssetImportData.h` — `UAssetImportData`:72,
   `FAssetImportInfo::FSourceFile` (path, timestamp, MD5 hash).
 
 Official docs (UE 5.8, all fetched and verified):

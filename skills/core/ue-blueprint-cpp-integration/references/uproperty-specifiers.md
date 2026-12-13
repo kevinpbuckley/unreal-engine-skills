@@ -100,15 +100,15 @@ Metadata is editor-only — never write game logic that depends on it.
 All specifiers below are in `Runtime/CoreUObject/Public/UObject/ObjectMacros.h`:
 
 - `UP` namespace (UPROPERTY enum), lines ~1086–1214:
-  `BlueprintAssignable`:1146, `EditAnywhere`:1158, `EditInstanceOnly`:1161,
-  `EditDefaultsOnly`:1164, `VisibleAnywhere`:1167, `VisibleInstanceOnly`:1170,
-  `VisibleDefaultsOnly`:1173, `BlueprintReadOnly`:1176, `BlueprintGetter`:1179,
-  `BlueprintReadWrite`:1182, `BlueprintSetter`:1185, `BlueprintCallable` (delegate):1197.
+  `BlueprintAssignable`:1147, `EditAnywhere`:1159, `EditInstanceOnly`:1162,
+  `EditDefaultsOnly`:1165, `VisibleAnywhere`:1168, `VisibleInstanceOnly`:1171,
+  `VisibleDefaultsOnly`:1174, `BlueprintReadOnly`:1177, `BlueprintGetter`:1180,
+  `BlueprintReadWrite`:1183, `BlueprintSetter`:1186, `BlueprintCallable` (delegate):1197.
 
 - Property meta tags (`UM` namespace, "Metadata usable in UPROPERTY" enum, lines ~1335–1626):
-  `AllowPrivateAccess`:1351, `ExposeOnSpawn`:1434, `ClampMin`/`ClampMax`,
+  `AllowPrivateAccess`:1352, `ExposeOnSpawn`:1435, `ClampMin`/`ClampMax`,
   `UIMin`/`UIMax`, `EditCondition`, `DisplayName`, `DisplayAfter`, `DisplayPriority`,
   `AllowedClasses`, `AllowAbstract`, `BlueprintBaseOnly`, `MakeEditWidget`.
 
 - CPF flags (property flags used at runtime, `EPropertyFlags`), lines ~430–495:
-  `CPF_BlueprintReadOnly`:438, `CPF_BlueprintCallable`:478, `CPF_ExposeOnSpawn`:482.
+  `CPF_BlueprintReadOnly`:439, `CPF_BlueprintCallable`:479, `CPF_ExposeOnSpawn`:483.

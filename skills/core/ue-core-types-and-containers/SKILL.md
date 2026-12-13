@@ -145,8 +145,8 @@ B.Appendf(TEXT(" X=%.1f"), Loc.X);
 FString Result(B);
 ```
 
-`TStringBuilder<N>` is the alias defined at `Containers/StringFwd.h`:32 for
-`TStringBuilderWithBuffer<TCHAR, N>` (`Misc/StringBuilder.h`:496).
+`TStringBuilder<N>` is the alias defined at `Containers/StringFwd.h`:33 for
+`TStringBuilderWithBuffer<TCHAR, N>` (`Misc/StringBuilder.h`:497).
 
 See [references/strings-and-text.md](references/strings-and-text.md) for the full
 conversion matrix, `FStringView`, string tables, encoding rules, and `NSLOCTEXT` vs
@@ -254,33 +254,33 @@ See [references/utility-types.md](references/utility-types.md) for usage rules, 
 ## References & source material
 
 Engine source (UE 5.9, under `Engine/Source/Runtime/Core/Public/`):
-- `Containers/Array.h`:738 — `TArray<T>` template class; `Contains`:1728, `Reserve`:3239,
-  `Sort`:3625.
+- `Containers/Array.h`:739 — `TArray<T>` template class; `Contains`:1729, `Reserve`:3240,
+  `Sort`:3626.
 - `Containers/Map.h` (via `Map.h.inl`) — `TMap<K,V>`; uses sparse-array + hash bucket
   backing.
 - `Containers/Set.h` — `TSet<T>`.
-- `Containers/Queue.h`:47 — `TQueue<T>`, `Enqueue`:123, `Dequeue`:80, `IsEmpty`:206.
+- `Containers/Queue.h`:48 — `TQueue<T>`, `Enqueue`:124, `Dequeue`:81, `IsEmpty`:207.
 - `Containers/ArrayView.h` — `TArrayView<T>`.
-- `Containers/ContainerAllocationPolicies.h`:1328 — `TInlineAllocator`; :1530 — `TFixedAllocator`.
-- `Containers/StaticArray.h`:25 — `TStaticArray<T,N>`.
+- `Containers/ContainerAllocationPolicies.h`:1329 — `TInlineAllocator`; :1531 — `TFixedAllocator`.
+- `Containers/StaticArray.h`:26 — `TStaticArray<T,N>`.
 - `Containers/UnrealString.h` (impl in `UnrealString.h.inl`:58) — `FString`; `Printf`:1376,
   `Format`:1418, `FromInt`:1992.
-- `Containers/StringFwd.h`:23 — `FStringBuilderBase`; :32 — `TStringBuilder<N>` alias.
-- `Misc/StringBuilder.h`:78 — `TStringBuilderBase`; `Append`:238, `Appendf`:407.
-- `UObject/NameTypes.h`:631 — `FName`; `ToString`:700.
-- `Internationalization/Text.h`:406 — `FText`; `Format`:675, `FromString`:520,
-  `EqualTo`:599, `AsNumber`:428.
-- `Misc/Optional.h`:47 — `TOptional<T>`; `IsSet`:379, `GetValue`:390, `Get`:427.
-- `Misc/TVariant.h`:43 — `TVariant<T,Ts...>`; `IsType`:125, `Get`:133, `TryGet`:161.
-- `Templates/Tuple.h`:531 — `TTuple<...>`; `MakeTuple`:45, `Get<N>()`:245.
-- `Math/MathFwd.h`:47 — type aliases: `FVector`, `FQuat`:50, `FTransform`:53, `FRotator`:57.
-- `Math/Vector.h`:50 — `TVector<T>`; `Dist`:1015, `DotProduct`:263, `CrossProduct`:238,
-  `GetSafeNormal`:647, `Normalize`:630.
-- `Math/Quat.h`:38 — `TQuat<T>`; `Slerp`:658, `MakeFromEuler`:374.
-- `Math/TransformVectorized.h`:61 — `TTransform<T>`; `GetLocation`:599, `GetScale3D`:1245,
-  `TransformPosition`:562, `InverseTransformPosition`:567.
-- `Math/UnrealMathUtility.h` — `FMath`; `Clamp`:592, `Lerp`:1123, `FInterpTo`:1509,
-  `FInterpConstantTo`:1490, `RandRange`:289.
+- `Containers/StringFwd.h`:24 — `FStringBuilderBase`; :33 — `TStringBuilder<N>` alias.
+- `Misc/StringBuilder.h`:79 — `TStringBuilderBase`; `Append`:239, `Appendf`:408.
+- `UObject/NameTypes.h`:632 — `FName`; `ToString`:701.
+- `Internationalization/Text.h`:407 — `FText`; `Format`:676, `FromString`:521,
+  `EqualTo`:600, `AsNumber`:429.
+- `Misc/Optional.h`:48 — `TOptional<T>`; `IsSet`:380, `GetValue`:391, `Get`:428.
+- `Misc/TVariant.h`:44 — `TVariant<T,Ts...>`; `IsType`:126, `Get`:134, `TryGet`:162.
+- `Templates/Tuple.h`:532 — `TTuple<...>`; `MakeTuple`:46, `Get<N>()`:246.
+- `Math/MathFwd.h`:48 — type aliases: `FVector`, `FQuat`:51, `FTransform`:54, `FRotator`:58.
+- `Math/Vector.h`:51 — `TVector<T>`; `Dist`:1016, `DotProduct`:264, `CrossProduct`:239,
+  `GetSafeNormal`:648, `Normalize`:631.
+- `Math/Quat.h`:39 — `TQuat<T>`; `Slerp`:659, `MakeFromEuler`:375.
+- `Math/TransformVectorized.h`:62 — `TTransform<T>`; `GetLocation`:600, `GetScale3D`:1246,
+  `TransformPosition`:563, `InverseTransformPosition`:568.
+- `Math/UnrealMathUtility.h` — `FMath`; `Clamp`:593, `Lerp`:1124, `FInterpTo`:1510,
+  `FInterpConstantTo`:1491, `RandRange`:290.
 
 Official docs (UE 5.8):
 - Containers overview — <https://dev.epicgames.com/documentation/unreal-engine/containers-in-unreal-engine>

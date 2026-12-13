@@ -99,16 +99,16 @@ directly as polyline points. Write dense, already-evaluated polylines.
 ## Source references (UE 5.9)
 
 Engine source (UE 5.9, line numbers re-mapped from 5.8 — all paths under `Engine/Plugins/`):
-- `Runtime/HairStrands/Source/HairStrandsEditor/Private/HairStrandsFactory.cpp`:197 — import
-  priority; 239-243 — automated/unattended; 253-258 — task options; 290-293 — interpolation
-  reset; 331-356 — dialog and `SaveConfig`; 435-458 — `FactoryCanImport`, `GetTranslator`.
-- `Runtime/HairStrands/Source/HairStrandsCore/Public/GroomImportOptions.h`:15-22 —
+- `Runtime/HairStrands/Source/HairStrandsEditor/Private/HairStrandsFactory.cpp`:198 — import
+  priority; 240-244 — automated/unattended; 254-259 — task options; 291-294 — interpolation
+  reset; 332-357 — dialog and `SaveConfig`; 436-459 — `FactoryCanImport`, `GetTranslator`.
+- `Runtime/HairStrands/Source/HairStrandsCore/Public/GroomImportOptions.h`:16-23 —
   `UGroomImportOptions`.
-- `Runtime/HairStrands/Source/HairStrandsCore/Public/GroomSettings.h`:14-25 —
+- `Runtime/HairStrands/Source/HairStrandsCore/Public/GroomSettings.h`:15-26 —
   `FGroomConversionSettings`.
-- `Importers/AlembicHairImporter/Source/AlembicHairTranslator/Private/AlembicHairTranslator.cpp`:41-45,
-  490-500 — `groom_` GeomParams; 706-739 — transforms; 744-835 — widths and UVs; 939, 995-998 —
-  conversion; 1078-1144 — `CanTranslate`.
+- `Importers/AlembicHairImporter/Source/AlembicHairTranslator/Private/AlembicHairTranslator.cpp`:42-46,
+  490-500 — `groom_` GeomParams; 707-740 — transforms; 745-836 — widths and UVs; 939, 996-999 —
+  conversion; 1079-1145 — `CanTranslate`.
 - `Importers/AlembicImporter/Source/AlembicImporter/Private/AlembicImportFactory.cpp`:73-77 —
   geometry importer priority.
 - `Runtime/HairStrands/Source/HairStrandsCore/Private/HairAttributes.cpp`:10-38 — attribute names.
@@ -123,7 +123,7 @@ Engine source (UE 5.9, line numbers re-mapped from 5.8 — all paths under `Engi
 
 Shaders and engine:
 - `Engine/Shaders/Shared/HairStrandsDefinitions.h`:28-30 — per-curve point and curve limits.
-- `Engine/Source/Editor/UnrealEd/Private/Factories/Factory.cpp`:37, 406-416 — `ImportPriority`.
+- `Engine/Source/Editor/UnrealEd/Private/Factories/Factory.cpp`:38, 407-417 — `ImportPriority`.
 - `Engine/Source/Developer/AssetTools/Private/AssetTools.cpp`:3009-3010, 3597-3600, 4038-4069 —
   factory selection and the Interchange bypass; 3702-3742 — non-automated specified factory.
 - `Engine/Plugins/Importers/AlembicHairImporter/AlembicHairImporter.uplugin` and

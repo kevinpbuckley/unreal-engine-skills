@@ -24,9 +24,9 @@ Enable it in Edit → Plugins → Animation → Pose Search.
 - **`UPoseSearchSchema`** — defines which features are extracted (bone positions/velocities,
   trajectory points, tags).
 - **`UPoseSearchLibrary`** — Blueprint/C++ library with the search entry point
-  (`PoseSearchLibrary.h`:141).
+  (`PoseSearchLibrary.h`:142).
 - **`FMotionMatchingState`** — per-character state that persists the current search result
-  between frames (`PoseSearchLibrary.h`:56).
+  between frames (`PoseSearchLibrary.h`:57).
 
 ### AnimGraph integration
 
@@ -133,9 +133,9 @@ a full Motion Matching database for deterministic asset selection.
 
 ## Related
 
-- `PoseSearchLibrary.h`: `UPoseSearchLibrary`:141, `FMotionMatchingState`:56.
-- `MotionWarpingComponent.h`: `UMotionWarpingComponent`:107,
-  `AddOrUpdateWarpTargetFromTransform`:196, `bSearchForWindowsInAnimsWithinMontages`:119.
+- `PoseSearchLibrary.h`: `UPoseSearchLibrary`:142, `FMotionMatchingState`:57.
+- `MotionWarpingComponent.h`: `UMotionWarpingComponent`:108,
+  `AddOrUpdateWarpTargetFromTransform`:197, `bSearchForWindowsInAnimsWithinMontages`:120.
 - Official doc: [Motion Matching](https://dev.epicgames.com/documentation/unreal-engine/motion-matching-in-unreal-engine)
 - Official doc: [Dynamic Asset Selection](https://dev.epicgames.com/documentation/unreal-engine/dynamic-asset-selection-in-unreal-engine)
 - Official doc: [Locomotion](https://dev.epicgames.com/documentation/unreal-engine/locomotion-in-unreal-engine)

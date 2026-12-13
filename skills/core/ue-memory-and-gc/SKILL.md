@@ -158,16 +158,16 @@ TStrongObjectPtr<UMyData> Held(NewObject<UMyData>());
 ```
 
 `FGCObject` is declared in
-`Runtime/CoreUObject/Public/UObject/GCObject.h`:128.
+`Runtime/CoreUObject/Public/UObject/GCObject.h`:129.
 `TStrongObjectPtr` is declared in
-`Runtime/Core/Public/UObject/StrongObjectPtrTemplates.h`:25.
+`Runtime/Core/Public/UObject/StrongObjectPtrTemplates.h`:26.
 
 **Important:** `TStrongObjectPtr` cannot be used inside a `UCLASS` as a `UPROPERTY`; using it
 inside a UObject without `UPROPERTY` creates cycles that the GC cannot collect. Reserve it for
 genuinely non-UObject owners (subsystem helpers, RAII guards, test fixtures).
 
 `FGCObject` instances are **not trivially relocatable** — don't put them in `TArray` by value.
-See the `TIsTriviallyRelocatable` specialization in `GCObject.h`:227.
+See the `TIsTriviallyRelocatable` specialization in `GCObject.h`:228.
 
 ## Creating, destroying, and the root set
 
@@ -191,13 +191,13 @@ MyActor->Destroy();
 ```
 
 `AddToRoot`/`RemoveFromRoot`/`MarkAsGarbage` are declared in
-`Runtime/CoreUObject/Public/UObject/UObjectBaseUtility.h`:231, 237, 207.
+`Runtime/CoreUObject/Public/UObject/UObjectBaseUtility.h`:232, 237, 207.
 
 `NewObject` overloads are declared in
-`Runtime/CoreUObject/Public/UObject/UObjectGlobals.h`:1936.
+`Runtime/CoreUObject/Public/UObject/UObjectGlobals.h`:1937.
 
 `CollectGarbage` / `TryCollectGarbage` (force a GC pass) are declared in
-`Runtime/CoreUObject/Public/UObject/UObjectGlobals.h`:953.
+`Runtime/CoreUObject/Public/UObject/UObjectGlobals.h`:954.
 
 ## Non-UObject memory — plain C++ smart pointers
 
@@ -265,14 +265,14 @@ Full smart-pointer guide with thread-safety notes and `TSharedFromThis`:
 Engine source (UE 5.9, under `Engine/Source/`):
 - `Runtime/CoreUObject/Public/UObject/ObjectPtr.h` — `TObjectPtr<T>` / `FObjectPtr`.
 - `Runtime/CoreUObject/Public/UObject/WeakObjectPtr.h` — `TWeakObjectPtr<T>`, `FWeakObjectPtr`.
-- `Runtime/Core/Public/UObject/StrongObjectPtrTemplates.h` — `TStrongObjectPtr<T>`:25.
-- `Runtime/CoreUObject/Public/UObject/GCObject.h` — `FGCObject`:128,
-  `AddReferencedObjects`:196, `GetReferencerName`:199.
-- `Runtime/CoreUObject/Public/UObject/UObjectBaseUtility.h` — `MarkAsGarbage`:207,
-  `AddToRoot`:231, `RemoveFromRoot`:237.
+- `Runtime/Core/Public/UObject/StrongObjectPtrTemplates.h` — `TStrongObjectPtr<T>`:26.
+- `Runtime/CoreUObject/Public/UObject/GCObject.h` — `FGCObject`:129,
+  `AddReferencedObjects`:197, `GetReferencerName`:200.
+- `Runtime/CoreUObject/Public/UObject/UObjectBaseUtility.h` — `MarkAsGarbage`:208,
+  `AddToRoot`:232, `RemoveFromRoot`:238.
 - `Runtime/CoreUObject/Public/UObject/Object.h` — `IsValid`:1891.
-- `Runtime/CoreUObject/Public/UObject/UObjectGlobals.h` — `NewObject`:1936,
-  `CollectGarbage`:953, `TryCollectGarbage`:963.
+- `Runtime/CoreUObject/Public/UObject/UObjectGlobals.h` — `NewObject`:1937,
+  `CollectGarbage`:954, `TryCollectGarbage`:964.
 - `Runtime/CoreUObject/Public/UObject/SoftObjectPtr.h` — `TSoftObjectPtr<T>`.
 - `Runtime/CoreUObject/Public/UObject/GarbageCollection.h` — GC internals, `CollectGarbage` flags.
 - `Runtime/Core/Public/Templates/SharedPointer.h` — `TSharedPtr`/`TSharedRef`/`TWeakPtr`.

@@ -48,7 +48,7 @@ A `UPhysicsAsset` holds:
   and `EPhysicsType` (simulated / kinematic / default).
 - **`FConstraintInstance[]`** — twist/swing limits and drives between bones.
 - **`FPhysicsAssetSolverSettings`** — RBAN solver iteration counts
-  (`PhysicsAsset.h`:30).
+  (`PhysicsAsset.h`:31).
 
 Assign at runtime:
 

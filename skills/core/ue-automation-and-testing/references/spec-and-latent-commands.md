@@ -167,11 +167,11 @@ Key macros (all in `AutomationTest.h`):
 ## Source citations (UE 5.9)
 
 `Runtime/Core/Public/Misc/AutomationTest.h`:
-- `FAutomationSpecBase`:3123 — spec base class.
-- `Describe`:3615, `xDescribe`:3571 — scope definition.
-- `BeforeEach`:3835, `AfterEach`:3912 — setup/teardown.
-- `It`:3660, `LatentIt` (overloads at :3687, :3696, :3705).
-- `IAutomationLatentCommand`:591 — latent command base.
-- `DEFINE_LATENT_AUTOMATION_COMMAND`:4270.
-- `ADD_LATENT_AUTOMATION_COMMAND`:4561.
-- `UE_RETURN_ON_ERROR`:82.
+- `FAutomationSpecBase`:3127 — spec base class.
+- `Describe`:3619, `xDescribe`:3575 — scope definition.
+- `BeforeEach`:3839, `AfterEach`:3916 — setup/teardown.
+- `It`:3660, `LatentIt` (overloads at :3691, :3700, :3709).
+- `IAutomationLatentCommand`:592 — latent command base.
+- `DEFINE_LATENT_AUTOMATION_COMMAND`:4274.
+- `ADD_LATENT_AUTOMATION_COMMAND`:4565.
+- `UE_RETURN_ON_ERROR`:83.

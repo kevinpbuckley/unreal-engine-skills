@@ -18,7 +18,7 @@ UE supports two VT types that serve different purposes:
 
 The standard VT form for regular textures: large textures (e.g., 16k or 32k terrain
 albedo) stream pages on demand rather than loading the full mip chain. Enabled globally
-with `r.VirtualTextures 1` (project restart required; `RendererSettings.h`:417).
+with `r.VirtualTextures 1` (project restart required; `RendererSettings.h`:418).
 
 SVT is most beneficial for:
 - Terrain layers with very high source resolution.
@@ -63,7 +63,7 @@ VSM uses a **virtual address space** of 16k × 16k for directional lights (a cli
 covering multiple view-centered cascades) and per-light pages for local lights. Only pages
 that correspond to visible shadow-receiving surfaces are allocated and rendered each frame.
 
-### Page structure (`VirtualShadowMapArray.h`:73–79)
+### Page structure (`VirtualShadowMapArray.h`:74–80)
 
 | Constant | Value | Meaning |
 |---|---|---|
@@ -83,7 +83,7 @@ used for the main view, meaning:
   LOD or simplified shadow mesh.
 - The VSM page requests for shadowing are driven by the camera view's visible surface set;
   only pages needed to shadow visible receivers are allocated.
-- The `FNaniteVirtualShadowMapRenderPass` struct (`VirtualShadowMapArray.h`:48) collects
+- The `FNaniteVirtualShadowMapRenderPass` struct (`VirtualShadowMapArray.h`:49) collects
   Nanite shadow draws for batched execution.
 
 For non-Nanite meshes, VSM uses the conventional shadow mesh pass (fallback mesh if

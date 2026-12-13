@@ -22,9 +22,9 @@ Each cycle has three phases:
    `bPerformFullPurge=true`) it completes in one pass.
 
 `CollectGarbage(EObjectFlags KeepFlags, bool bPerformFullPurge)` is the manual trigger:
-`Runtime/CoreUObject/Public/UObject/UObjectGlobals.h`:953.
+`Runtime/CoreUObject/Public/UObject/UObjectGlobals.h`:954.
 `TryCollectGarbage` (non-blocking version):
-`Runtime/CoreUObject/Public/UObject/UObjectGlobals.h`:963.
+`Runtime/CoreUObject/Public/UObject/UObjectGlobals.h`:964.
 
 ## Root set
 
@@ -40,7 +40,7 @@ membership:
 | `RF_Standalone` flag | objects with this flag are kept alive even without UPROPERTY references |
 
 `AddToRoot` / `RemoveFromRoot` / `IsRooted` are declared in
-`Runtime/CoreUObject/Public/UObject/UObjectBaseUtility.h`:231, 237, 247.
+`Runtime/CoreUObject/Public/UObject/UObjectBaseUtility.h`:232, 237, 247.
 
 **`AddToRoot` is global and permanent until `RemoveFromRoot`** — the object survives every GC
 cycle. Missing the matching `RemoveFromRoot` is a common permanent leak.
@@ -89,7 +89,7 @@ nor the `RF_BeginDestroyed` flag set:
 
 `MarkAsGarbage` asserts `!IsRooted()` — you must `RemoveFromRoot()` before marking rooted objects
 as garbage:
-`Runtime/CoreUObject/Public/UObject/UObjectBaseUtility.h`:207.
+`Runtime/CoreUObject/Public/UObject/UObjectBaseUtility.h`:208.
 
 ## Version note
 

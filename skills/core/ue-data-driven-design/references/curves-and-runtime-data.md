@@ -7,8 +7,8 @@ Deep dive for [../SKILL.md](../SKILL.md). Covers `UCurveFloat`, `UCurveTable`,
 
 ## UCurveFloat
 
-`UCurveFloat` (`CurveFloat.h`:30) is `UCLASS(BlueprintType, MinimalAPI)` and inherits from
-`UCurveBase`. It wraps a `FRichCurve FloatCurve`:36, an interpolated keyframe sequence.
+`UCurveFloat` (`CurveFloat.h`:31) is `UCLASS(BlueprintType, MinimalAPI)` and inherits from
+`UCurveBase`. It wraps a `FRichCurve FloatCurve`:37, an interpolated keyframe sequence.
 
 ```cpp
 UPROPERTY(EditAnywhere, Category="Tuning")
@@ -20,7 +20,7 @@ float GetXPRequired(int32 Level) const
 }
 ```
 
-`GetFloatValue(float InTime)`:44 evaluates the curve at the given input. The `FRichCurve`
+`GetFloatValue(float InTime)`:45 evaluates the curve at the given input. The `FRichCurve`
 supports several interpolation modes per tangent pair: `RCIM_Constant`, `RCIM_Linear`,
 `RCIM_Cubic`. The default is Cubic with auto-tangents.
 
@@ -29,8 +29,8 @@ on a curve reference.
 
 ## UCurveTable
 
-`UCurveTable` (`CurveTable.h`:40) stores multiple named curves in one asset, keyed by `FName`.
-The internal map is `TMap<FName, FRealCurve*>`:76, where `FRealCurve` is the common base of
+`UCurveTable` (`CurveTable.h`:41) stores multiple named curves in one asset, keyed by `FName`.
+The internal map is `TMap<FName, FRealCurve*>`:77, where `FRealCurve` is the common base of
 `FRichCurve` and `FSimpleCurve`.
 
 ```cpp
@@ -45,17 +45,17 @@ float GetWeaponDamage(FName WeaponName, float Range) const
 ```
 
 API:
-- `FindCurve(RowName, Context)`:131 — returns `FRealCurve*` (common base; works for both modes).
-- `FindRichCurve(RowName, Context)`:150 — asserts if the table is in `SimpleCurves` mode.
-- `FindSimpleCurve(RowName, Context)`:161 — asserts if the table is in `RichCurves` mode.
-- `GetCurveTableMode()`:57 — returns `ECurveTableMode` (`Empty`, `SimpleCurves`, `RichCurves`).
+- `FindCurve(RowName, Context)`:132 — returns `FRealCurve*` (common base; works for both modes).
+- `FindRichCurve(RowName, Context)`:151 — asserts if the table is in `SimpleCurves` mode.
+- `FindSimpleCurve(RowName, Context)`:162 — asserts if the table is in `RichCurves` mode.
+- `GetCurveTableMode()`:58 — returns `ECurveTableMode` (`Empty`, `SimpleCurves`, `RichCurves`).
 
 `SimpleCurves` mode only supports two keyframes (linear interpolation between two points), so
 use `RichCurves` mode (the default) when you need tangent control.
 
 ## FCurveTableRowHandle
 
-`FCurveTableRowHandle` (`CurveTable.h`:262) is the picker equivalent of `FDataTableRowHandle`
+`FCurveTableRowHandle` (`CurveTable.h`:263) is the picker equivalent of `FDataTableRowHandle`
 for curves. Expose it in `UPROPERTY` so designers can select the table and curve name:
 
 ```cpp
@@ -68,12 +68,12 @@ float GetDamage(float Distance) const
 }
 ```
 
-`Eval(XValue, Context)`:305 returns 0.f if the handle points to nothing; `IsNull()`:286 checks
-for an unset handle; `GetRichCurve(Context)`:295 returns the `FRichCurve*` for advanced use.
+`Eval(XValue, Context)`:306 returns 0.f if the handle points to nothing; `IsNull()`:287 checks
+for an unset handle; `GetRichCurve(Context)`:296 returns the `FRichCurve*` for advanced use.
 
 ## FRuntimeFloatCurve
 
-`FRuntimeFloatCurve` (`CurveFloat.h`:12) is a `USTRUCT` that embeds a `FRichCurve` inline
+`FRuntimeFloatCurve` (`CurveFloat.h`:13) is a `USTRUCT` that embeds a `FRichCurve` inline
 *and* optionally points to an external `UCurveFloat`. The intent is to give designers the
 flexibility to author the curve directly in the Details panel or swap in a shared asset.
 
@@ -90,12 +90,12 @@ float GetCurrentSpeed(float ElapsedTime) const
 ```
 
 Fields in `FRuntimeFloatCurve`:
-- `EditorCurveData FRichCurve`:17 — the inline keyframe data (editor-only; see note below).
-- `ExternalCurve TObjectPtr<UCurveFloat>`:20 — if set, runtime evaluation uses this instead.
+- `EditorCurveData FRichCurve`:18 — the inline keyframe data (editor-only; see note below).
+- `ExternalCurve TObjectPtr<UCurveFloat>`:21 — if set, runtime evaluation uses this instead.
 
-`GetRichCurve()`:25 — mutable accessor; returns the external curve's `FloatCurve` if
+`GetRichCurve()`:26 — mutable accessor; returns the external curve's `FloatCurve` if
 `ExternalCurve` is set, otherwise returns `&EditorCurveData`.
-`GetRichCurveConst()`:26 — const version; prefer this in `const` methods.
+`GetRichCurveConst()`:27 — const version; prefer this in `const` methods.
 
 **Important**: `EditorCurveData` is marked `UPROPERTY()` without `EditAnywhere` — it stores
 the curve but the edit widget is shown because `FRuntimeFloatCurve` implements

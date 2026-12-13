@@ -46,7 +46,7 @@ All families use the same naming pattern. Supported suffixes and their meanings:
 The maximum is **9 parameters** (all families). `_RetVal` prefixes the suffix for
 single-cast only: `DECLARE_DELEGATE_RetVal`, `DECLARE_DELEGATE_RetVal_OneParam`, etc.
 Multicast and dynamic delegates cannot have return values (enforced by
-`TMulticastDelegate`'s `static_assert` in `DelegateSignatureImpl.inl:1095`).
+`TMulticastDelegate`'s `static_assert` in `DelegateSignatureImpl.inl:1096`).
 
 ### Dynamic delegate — named params
 
@@ -91,7 +91,7 @@ class EventName : public TMulticastDelegate<void()>
 };
 ```
 
-Only `OwnerType` can call `Broadcast`. The comment in `DelegateCombinations.h:30`
+Only `OwnerType` can call `Broadcast`. The comment in `DelegateCombinations.h:31`
 marks it deprecated: "consider deprecated for new delegates, use normal multicast instead."
 Preferred modern approach — declare a plain `DECLARE_MULTICAST_DELEGATE`, keep it
 `private`, and expose a const registration accessor:
@@ -112,13 +112,13 @@ private:
 };
 ```
 
-The `TMulticastDelegateRegistration` accessor pattern (from `DelegateSignatureImpl.inl:739`)
+The `TMulticastDelegateRegistration` accessor pattern (from `DelegateSignatureImpl.inl:740`)
 deletes `Broadcast`, making it impossible for callers to fire the event accidentally.
 
 ## Thread-safe multicast
 
 `DECLARE_TS_MULTICAST_DELEGATE*` uses `FDefaultTSDelegateUserPolicy`, which wraps the
-invocation list in a read-write lock (`DelegateCombinations.h:26`). Use this when:
+invocation list in a read-write lock (`DelegateCombinations.h:27`). Use this when:
 - Bindings are added/removed from a background thread while the game thread broadcasts.
 - Multiple threads broadcast concurrently (uncommon but valid).
 
@@ -128,7 +128,7 @@ or `AsyncTask` if they touch shared state.
 ## `FDelegateHandle`
 
 `Add*` on multicast delegates returns an `FDelegateHandle` — a `uint64` ID that
-uniquely identifies one binding (`IDelegateInstance.h:15`). Use it for precise removal:
+uniquely identifies one binding (`IDelegateInstance.h:16`). Use it for precise removal:
 
 ```cpp
 FDelegateHandle Handle = OnHealthChanged.AddUObject(this, &AHud::OnHealth);

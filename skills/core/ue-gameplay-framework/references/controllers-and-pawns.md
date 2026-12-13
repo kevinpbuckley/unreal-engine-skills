@@ -8,14 +8,14 @@ lifecycle, the possession API, what belongs in the controller vs the pawn, the `
 
 ## AController
 
-`AController` (`Controller.h`:40) is an abstract, `NotBlueprintable` base for both
+`AController` (`Controller.h`:41) is an abstract, `NotBlueprintable` base for both
 `APlayerController` and `AAIController`. Key design points:
 
 - Non-physical: no mesh, no collision, no transform that matters for gameplay.
-- Owns a `TObjectPtr<APawn> Pawn` (`Controller.h`:71, private; accessed via `GetPawn()`:233).
-- Owns a `TObjectPtr<APlayerState> PlayerState` (`Controller.h`:50); AI controllers may have a
+- Owns a `TObjectPtr<APawn> Pawn` (`Controller.h`:72, private; accessed via `GetPawn()`:234).
+- Owns a `TObjectPtr<APlayerState> PlayerState` (`Controller.h`:51); AI controllers may have a
   PlayerState too (`bIsABot` will be true).
-- Broadcasts `OnPossessedPawnChanged` (`Controller.h`:62) on both server and clients whenever
+- Broadcasts `OnPossessedPawnChanged` (`Controller.h`:63) on both server and clients whenever
   the possessed pawn changes.
 
 `AController::ControlRotation` drives the viewing/aiming direction; it is separate from the
@@ -23,17 +23,17 @@ pawn's actor rotation and is what camera-pitch-input modifies.
 
 ## Possession API
 
-`Possess` and `UnPossess` are `virtual final` since UE 4.22 (`Controller.h`:284/288). The
+`Possess` and `UnPossess` are `virtual final` since UE 4.22 (`Controller.h`:285/288). The
 intended override points are:
 
 | Override | When it fires |
 |---|---|
-| `OnPossess(APawn*)` (`Controller.h`:299) | after the pawn is attached; pawn and PlayerState are valid |
-| `OnUnPossess()` (`Controller.h`:306) | before the pawn reference is cleared |
-| `APawn::PossessedBy(AController*)` (`Pawn.h`:374) | symmetric, fires on the pawn |
-| `APawn::UnPossessed()` (`Pawn.h`:381) | pawn side of unpose |
+| `OnPossess(APawn*)` (`Controller.h`:300) | after the pawn is attached; pawn and PlayerState are valid |
+| `OnUnPossess()` (`Controller.h`:307) | before the pawn reference is cleared |
+| `APawn::PossessedBy(AController*)` (`Pawn.h`:375) | symmetric, fires on the pawn |
+| `APawn::UnPossessed()` (`Pawn.h`:382) | pawn side of unpose |
 
-Blueprint equivalents: `ReceivePossess` / `ReceiveUnPossess` (`Controller.h`:293/303).
+Blueprint equivalents: `ReceivePossess` / `ReceiveUnPossess` (`Controller.h`:294/303).
 
 ```cpp
 void AMyController::OnPossess(APawn* InPawn)
@@ -44,27 +44,27 @@ void AMyController::OnPossess(APawn* InPawn)
 }
 ```
 
-`bCanPossessWithoutAuthority` (`Controller.h`:112) controls whether non-authority instances may
+`bCanPossessWithoutAuthority` (`Controller.h`:113) controls whether non-authority instances may
 possess (useful in split-screen / local multiplayer edge cases).
 
 ## APlayerController responsibilities
 
-`APlayerController` (`PlayerController.h`:273) is the bridge between human input and a pawn. It
+`APlayerController` (`PlayerController.h`:274) is the bridge between human input and a pawn. It
 persists through the entire play session while pawns come and go.
 
 Owned objects (all accessed through the PC):
-- `PlayerCameraManager` (`PlayerController.h`:298) — manages view/FOV/post-process blending.
-- `MyHUD` (`PlayerController.h`:291) — the legacy `AHUD` instance; null for AI controllers.
-- `Player` (`PlayerController.h`:283) — `ULocalPlayer` (local) or `UNetConnection` (remote).
+- `PlayerCameraManager` (`PlayerController.h`:299) — manages view/FOV/post-process blending.
+- `MyHUD` (`PlayerController.h`:292) — the legacy `AHUD` instance; null for AI controllers.
+- `Player` (`PlayerController.h`:284) — `ULocalPlayer` (local) or `UNetConnection` (remote).
 
 ### Input and UI
 
 ```cpp
 // Show a cursor for menu interaction; hide for gameplay
-SetShowMouseCursor(true);           // PlayerController.h:2207
+SetShowMouseCursor(true);           // PlayerController.h:2208
 
 // Switch input mode — UI-only, game-only, or game+UI
-SetInputMode(FInputModeUIOnly());   // PlayerController.h:1657
+SetInputMode(FInputModeUIOnly());   // PlayerController.h:1658
 ```
 
 For input binding in 5.8, prefer Enhanced Input (`ue-enhanced-input`) over the legacy
@@ -74,7 +74,7 @@ For input binding in 5.8, prefer Enhanced Input (`ue-enhanced-input`) over the l
 ### Camera management
 
 The `APlayerCameraManager` is spawned during `PostInitializeComponents` of the PlayerController
-via `SpawnPlayerCameraManager` (`PlayerController.h`:1987). It reads the pawn's
+via `SpawnPlayerCameraManager` (`PlayerController.h`:1988). It reads the pawn's
 `GetActorEyesViewPoint` and blend targets to compute the final view. Override
 `CalcCamera` on your pawn/character (inherits from `AActor`) to supply a custom view point.
 
@@ -102,12 +102,12 @@ movement. `ACharacter` adds the capsule + skeletal mesh + CMC bundle and the ful
 prediction stack. See `ue-character-and-movement` for `UCharacterMovementComponent` detail.
 
 Key pawn accessors:
-- `GetMovementComponent()` (`Pawn.h`:56) — returns the first `UPawnMovementComponent`; override
+- `GetMovementComponent()` (`Pawn.h`:57) — returns the first `UPawnMovementComponent`; override
   for type-specific access.
-- `GetController()` (`Pawn.h`:264/610) — inline; returns null when not possessed.
-- `GetPlayerState<T>()` (`Pawn.h`:193) — convenience template forwarding through the controller.
+- `GetController()` (`Pawn.h`:265/610) — inline; returns null when not possessed.
+- `GetPlayerState<T>()` (`Pawn.h`:194) — convenience template forwarding through the controller.
 - `IsLocallyControlled()` — true on the machine that has authority over input.
-- `bUseControllerRotationPitch/Yaw/Roll` (`Pawn.h`:73/77/81) — synchronize pawn rotation to
+- `bUseControllerRotationPitch/Yaw/Roll` (`Pawn.h`:74/77/81) — synchronize pawn rotation to
   controller rotation channels.
 
 ## APlayerState data design
@@ -122,8 +122,8 @@ Built-in replicated fields (all declared with `Replicated`/`ReplicatedUsing` on 
 
 | Field | Accessor | Header |
 |---|---|---|
-| `Score` | `GetScore()` / `SetScore()` | `PlayerState.h`:312/318 |
-| `PlayerNamePrivate` | `GetPlayerName()` / `SetPlayerName()` | `PlayerState.h`:235/228 |
+| `Score` | `GetScore()` / `SetScore()` | `PlayerState.h`:313/318 |
+| `PlayerNamePrivate` | `GetPlayerName()` / `SetPlayerName()` | `PlayerState.h`:236/228 |
 | `PlayerId` (unique per session) | `GetPlayerId()` | `PlayerState.h` |
 | `CompressedPing` | `GetCompressedPing()` | `PlayerState.h` |
 | `bIsSpectator` | `IsSpectator()` | `PlayerState.h` |
@@ -152,22 +152,22 @@ public:
 When a player disconnects, `AGameModeBase` moves their `PlayerState` to
 `AGameStateBase::InactivePlayerArray` (managed internally) so it can be matched and restored if
 the player reconnects within the idle timeout. During seamless travel, PlayerState instances
-carry across the transition; `bFromPreviousLevel` (`PlayerState.h`:98) flags them until the
+carry across the transition; `bFromPreviousLevel` (`PlayerState.h`:99) flags them until the
 player fully transitions.
 
 ## AHUD
 
-`AHUD` (`HUD.h`:36) is the legacy canvas-based overlay system. Each
-`APlayerController` owns one (`PlayerController.h`:291). It draws to a 2D canvas before the
+`AHUD` (`HUD.h`:37) is the legacy canvas-based overlay system. Each
+`APlayerController` owns one (`PlayerController.h`:292). It draws to a 2D canvas before the
 frame is presented. Override `DrawHUD()` (declared on `AHUD`) to issue canvas draw calls.
 
 For any non-trivial UI — menus, health bars, inventory — use UMG (`UUserWidget`) instead.
 `AHUD` is still useful for quick debug overlays and for hosting `DrawDebugX` calls that don't
-belong in a widget. The `bShowHUD` flag (`HUD.h`:50) toggles all rendering.
+belong in a widget. The `bShowHUD` flag (`HUD.h`:51) toggles all rendering.
 
 Key `AHUD` members:
-- `PlayerOwner` (`HUD.h`:42) — back-pointer to the owning `APlayerController`.
-- `PostRenderedActors` (`HUD.h`:79) — actors that want a `PostRender` call for world-space
+- `PlayerOwner` (`HUD.h`:43) — back-pointer to the owning `APlayerController`.
+- `PostRenderedActors` (`HUD.h`:80) — actors that want a `PostRender` call for world-space
   debug overlays.
 
 See `ue-umg-and-slate` for UMG widget architecture.

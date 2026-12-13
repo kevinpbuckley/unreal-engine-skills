@@ -13,11 +13,11 @@ When `UGameEngine::LoadMap` completes:
 1. The `AGameModeBase` instance is spawned. Its class is resolved by (priority, last wins):
    URL `?game=`, World Settings override, `GlobalDefaultGameMode` in `DefaultEngine.ini`.
 2. `AGameModeBase::InitGame(MapName, Options, ErrorMessage)` fires **before** any actor's
-   `PreInitializeComponents` — the earliest safe hook for GameMode setup (`GameModeBase.h`:62).
-3. `AGameModeBase::InitGameState()` (`GameModeBase.h`:69) spawns the `AGameStateBase` instance
+   `PreInitializeComponents` — the earliest safe hook for GameMode setup (`GameModeBase.h`:63).
+3. `AGameModeBase::InitGameState()` (`GameModeBase.h`:70) spawns the `AGameStateBase` instance
    using `GameStateClass`, then calls `AGameStateBase::PostInitializeComponents`.
 4. The world calls `BeginPlay` on all already-loaded actors.
-5. `AGameModeBase::StartPlay()` (`GameModeBase.h`:159) triggers `BeginPlay` for deferred actors
+5. `AGameModeBase::StartPlay()` (`GameModeBase.h`:160) triggers `BeginPlay` for deferred actors
    and, for `AGameMode` subclasses, transitions from `EnteringMap` → `WaitingToStart`.
 
 ## Player login sequence (server)
@@ -39,71 +39,71 @@ PreLogin
 
 ### PreLogin
 
-`PreLogin(Options, Address, UniqueId, ErrorMessage)` (`GameModeBase.h`:293) is called before
+`PreLogin(Options, Address, UniqueId, ErrorMessage)` (`GameModeBase.h`:294) is called before
 any state is allocated for the player. Set `ErrorMessage` to a non-empty string to reject the
-connection. Async variant: `PreLoginAsync` (`GameModeBase.h`:303) — must call `OnComplete` or
+connection. Async variant: `PreLoginAsync` (`GameModeBase.h`:304) — must call `OnComplete` or
 the connection will hang.
 
 ### Login
 
-`Login(NewPlayer, InRemoteRole, Portal, Options, UniqueId, ErrorMessage)` (`GameModeBase.h`:323)
+`Login(NewPlayer, InRemoteRole, Portal, Options, UniqueId, ErrorMessage)` (`GameModeBase.h`:324)
 creates the `APlayerController` via `SpawnPlayerController` and creates the `APlayerState` via
 `PlayerStateClass`. Returning null from `Login` (or setting `ErrorMessage`) fails the login.
 Avoid heavy game logic here; it runs before the controller is fully net-initialized.
 
 ### PostLogin / OnPostLogin
 
-`PostLogin(NewPlayer)` (`GameModeBase.h`:326) is called after the controller is net-initialized.
+`PostLogin(NewPlayer)` (`GameModeBase.h`:327) is called after the controller is net-initialized.
 This is the first place replicated functions on the `PlayerController` can be called safely.
 
-In 5.8 the old `DispatchPostLogin(AController*)` is deprecated (`GameModeBase.h`:329) with a
+In 5.8 the old `DispatchPostLogin(AController*)` is deprecated (`GameModeBase.h`:330) with a
 UE_DEPRECATED(5.6) annotation. Override `OnPostLogin(AController* NewPlayer)` (protected
-virtual, `GameModeBase.h`:334) for server-side post-login logic. The Blueprint event
-`K2_PostLogin(APlayerController*)` (`GameModeBase.h`:339) fires from the same path for BP overrides.
+virtual, `GameModeBase.h`:335) for server-side post-login logic. The Blueprint event
+`K2_PostLogin(APlayerController*)` (`GameModeBase.h`:340) fires from the same path for BP overrides.
 
 ### HandleStartingNewPlayer
 
-`HandleStartingNewPlayer(PC)` (`GameModeBase.h`:361) is the primary override point for
+`HandleStartingNewPlayer(PC)` (`GameModeBase.h`:362) is the primary override point for
 controlling what happens to new players. It is a `BlueprintNativeEvent`, so override
 `HandleStartingNewPlayer_Implementation` in C++. By default it calls `RestartPlayer`.
 
 Override use cases:
-- Skip spawning for spectators (`MustSpectate` check, `GameModeBase.h`:365).
+- Skip spawning for spectators (`MustSpectate` check, `GameModeBase.h`:366).
 - Defer spawning until a lobby countdown completes.
 - Spawn a spectator pawn first, then transition to gameplay pawn.
 
 ### RestartPlayer and spawn
 
-`RestartPlayer(NewPlayer)` (`GameModeBase.h`:435) is the canonical respawn entry point. It:
+`RestartPlayer(NewPlayer)` (`GameModeBase.h`:436) is the canonical respawn entry point. It:
 1. Calls `PlayerCanRestart(PC)` — a `BlueprintNativeEvent`; return false to block.
-2. Calls `FindPlayerStart(Controller, IncomingName)` (`GameModeBase.h`:416), which calls the
-   `BlueprintNativeEvent` `ChoosePlayerStart` (`GameModeBase.h`:405) for custom selection.
+2. Calls `FindPlayerStart(Controller, IncomingName)` (`GameModeBase.h`:417), which calls the
+   `BlueprintNativeEvent` `ChoosePlayerStart` (`GameModeBase.h`:406) for custom selection.
 3. Calls `SpawnDefaultPawnFor(Controller, StartSpot)` → or `SpawnDefaultPawnAtTransform` for
-   transform-based spawn (`GameModeBase.h`:461).
+   transform-based spawn (`GameModeBase.h`:462).
 4. Calls `PC->Possess(Pawn)`, which internally calls `OnPossess` / `PossessedBy`.
-5. Calls `SetPlayerDefaults(Pawn)` (`GameModeBase.h`:472) — override to initialize health,
+5. Calls `SetPlayerDefaults(Pawn)` (`GameModeBase.h`:473) — override to initialize health,
    ammo, etc. on a freshly spawned/respawned pawn.
 
 For transform-only spawn (no PlayerStart actor): call `RestartPlayerAtTransform(PC, Transform)`
-(`GameModeBase.h`:443) directly.
+(`GameModeBase.h`:444) directly.
 
 ## Seamless travel
 
 Seamless travel (`ServerTravel` with `?listen` or `UWorld::SeamlessTravel`) keeps the server
 running while clients transition. The GameMode hooks:
 
-- `GetSeamlessTravelActorList(bToTransition, ActorList)` (`GameModeBase.h`:239) — return actors
+- `GetSeamlessTravelActorList(bToTransition, ActorList)` (`GameModeBase.h`:240) — return actors
   that should persist through the transition (PlayerControllers and their pawns move
   automatically; add game-logic actors here).
-- `PostSeamlessTravel()` (`GameModeBase.h`:268) — called on the *new* GameMode after all clients
+- `PostSeamlessTravel()` (`GameModeBase.h`:269) — called on the *new* GameMode after all clients
   have arrived; re-initialize players that carried over.
-- `HandleSeamlessTravelPlayer(Controller)` (`GameModeBase.h`:262) — called for each controller
+- `HandleSeamlessTravelPlayer(Controller)` (`GameModeBase.h`:263) — called for each controller
   that arrives after the server; re-run any per-player init that Login/PostLogin did.
-- `SwapPlayerControllers(OldPC, NewPC)` (`GameModeBase.h`:248) — called when the new GameMode
+- `SwapPlayerControllers(OldPC, NewPC)` (`GameModeBase.h`:249) — called when the new GameMode
   has a different `PlayerControllerClass`; handles replacing the controller instance.
 
 PlayerState instances are preserved through seamless travel: `bFromPreviousLevel`
-(`PlayerState.h`:98) is set until the transition completes.
+(`PlayerState.h`:99) is set until the transition completes.
 
 ## Common respawn patterns
 
@@ -175,13 +175,13 @@ void AMyActor::TryRespawnPlayer(APlayerController* PC)
 ## GameInstance Init and Shutdown
 
 `UGameInstance` lifecycle hooks:
-- `Init()` (`GameInstance.h`:217) — called once when the game instance is created (after engine
+- `Init()` (`GameInstance.h`:221) — called once when the game instance is created (after engine
   init, before the first map loads). Set up cross-session systems, load config, initialize
   subsystems manually if needed.
-- `Shutdown()` (`GameInstance.h`:224) — called on clean exit; release resources, flush saves.
+- `Shutdown()` (`GameInstance.h`:228) — called on clean exit; release resources, flush saves.
 - `ReceiveInit` / `ReceiveShutdown` — Blueprint-callable equivalents (UFUNCTION
   BlueprintImplementableEvent).
 
-`OnPawnControllerChangedDelegates` (`GameInstance.h`:191) fires whenever any pawn's controller
+`OnPawnControllerChangedDelegates` (`GameInstance.h`:195) fires whenever any pawn's controller
 is set, making it a lightweight cross-system hook for ability system or analytics integrations
 that need to react to possession changes without coupling to individual actors.

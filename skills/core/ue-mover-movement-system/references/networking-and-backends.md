@@ -8,19 +8,19 @@ replicated state. Paths are relative to
 
 `UMoverComponent` contains *what* to simulate; a **backend liaison** decides
 *when and under which netcode*. The liaison is an actor component implementing
-`IMoverBackendLiaisonInterface` (`Backends/MoverBackendLiaison.h:24`),
+`IMoverBackendLiaisonInterface` (`Backends/MoverBackendLiaison.h:93`),
 instantiated automatically from `UMoverComponent::BackendClass`
-(`MoverComponent.h:206`, default `UMoverNetworkPredictionLiaisonComponent`,
-set in `MoverComponent.cpp:111`). It calls back into the component:
-`ProduceInput` → simulation → `FinalizeFrame` (`MoverComponent.h:186-201`;
+(`MoverComponent.h:208`, default `UMoverNetworkPredictionLiaisonComponent`,
+set in `MoverComponent.cpp:128`). It calls back into the component:
+`ProduceInput` → simulation → `FinalizeFrame` (`MoverComponent.h:179-203`;
 in 5.8 the rollback/restore path lives in the backend simulation objects
 rather than on the component).
 
 | Backend | Class | Character component | Modes | Notes |
 |---------|-------|--------------------|-------|-------|
-| Network Prediction (default) | `UMoverNetworkPredictionLiaisonComponent` (`Backends/MoverNetworkPredictionLiaison.h:29`) | `UCharacterMoverComponent` | `UWalkingMode` etc. | kinematic; client prediction + server authority + rollback via the Network Prediction plugin |
-| Chaos networked physics | `UChaosMoverBackendComponent` (ChaosMover plugin, `ChaosMover/Backends/ChaosMoverBackend.h:28`) | `UChaosCharacterMoverComponent` (`ChaosMover/Character/ChaosCharacterMoverComponent.h:21`) | `ChaosWalkingMode` etc. (`ChaosMover/Character/Modes/`) | movement solved in the physics thread; interacts properly with simulated rigid bodies; uses Chaos physics resimulation |
-| Standalone | `UMoverStandaloneLiaisonComponent` (`Backends/MoverStandaloneLiaison.h:100`) | either | any | no networking; lowest overhead for single-player / offline actors |
+| Network Prediction (default) | `UMoverNetworkPredictionLiaisonComponent` (`Backends/MoverNetworkPredictionLiaison.h:30`) | `UCharacterMoverComponent` | `UWalkingMode` etc. | kinematic; client prediction + server authority + rollback via the Network Prediction plugin |
+| Chaos networked physics | `UChaosMoverBackendComponent` (ChaosMover plugin, `ChaosMover/Backends/ChaosMoverBackend.h:28`) | `UChaosCharacterMoverComponent` (`ChaosMover/Character/ChaosCharacterMoverComponent.h:22`) | `ChaosWalkingMode` etc. (`ChaosMover/Character/Modes/`) | movement solved in the physics thread; interacts properly with simulated rigid bodies; uses Chaos physics resimulation |
+| Standalone | `UMoverStandaloneLiaisonComponent` (`Backends/MoverStandaloneLiaison.h:127`) | either | any | no networking; lowest overhead for single-player / offline actors |
 | Pathed physics | `ChaosPathedMovementControllerComponent` (`ChaosMover/PathedMovement/`) | — | `ChaosPathedMovementMode` | mover-based movers for platforms/doors following paths |
 
 Notes:
@@ -47,7 +47,7 @@ Everything the simulation needs is in three snapshot structs
 - **Sync state** — `FMoverSyncState` (`:228`): mode name + layered moves +
   modifiers + state collection (always contains `FMoverDefaultSyncState`).
   Replicated; compared for reconciliation.
-- **Aux state** — `FMoverAuxStateContext` (`:357`): rarely-changing auxiliary
+- **Aux state** — `FMoverAuxStateContext` (`:492`): rarely-changing auxiliary
   input to the sim (reserved for slow-changing data; often empty).
 
 The flow per network role:
@@ -59,21 +59,21 @@ The flow per network role:
 - **Authority (server)**: simulate authoritatively from received (or locally
   produced) inputs.
 - **Simulated proxy (other clients)**: interpolate/extrapolate replicated sync
-  states; `bSyncInputsForSimProxy` (`MoverComponent.h:941`) optionally ships
+  states; `bSyncInputsForSimProxy` (`MoverComponent.h:1179`) optionally ships
   inputs too (useful for anim graphs reading intent).
 
-Reacting to rollbacks: `OnPostSimulationRollback` (`MoverComponent.h:124`)
+Reacting to rollbacks: `OnPostSimulationRollback` (`MoverComponent.h:127`)
 fires with the timestep rolled back to and the expunged one — use it to reset
 FX/audio/cosmetics that were predicted wrongly. `FMoverTimeStep`
-(`MoverTypes.h:149`) carries `bIsResimulating`; gate one-shot cosmetic effects
+(`MoverTypes.h:212`) carries `bIsResimulating`; gate one-shot cosmetic effects
 on it inside sim-adjacent delegates (`OnPreSimulationTick`, `OnPostMovement`).
 
 ### Smoothing
 
 With fixed-tick simulation, render frames fall between sim frames.
-`SmoothingMode` (`MoverComponent.h:929`, `EMoverSmoothingMode`) defaults to
+`SmoothingMode` (`MoverComponent.h:1166`, `EMoverSmoothingMode`) defaults to
 `VisualComponentOffset`: the **primary visual component** (typically the mesh —
-`SetPrimaryVisualComponent`, `MoverComponent.h:522`) is offset smoothly while
+`SetPrimaryVisualComponent`, `MoverComponent.h:601`) is offset smoothly while
 the root collision snaps at sim rate. Corrections on simulated proxies are
 absorbed the same way.
 
@@ -120,8 +120,8 @@ struct FMyMovementFlags : public FMoverDataStructBase   // MoverTypes.h:203
   `InputCmdResult.InputCollection.FindOrAddMutableDataByType<FMyMovementFlags>()`.
   Custom modes read it from `StartState.InputCmd.InputCollection`.
 - **As sync state**: add the type to
-  `UMoverComponent::PersistentSyncStateDataTypes` (`MoverComponent.h:221`,
-  `FMoverDataPersistence`, `MoverTypes.h:442`) so every frame carries it
+  `UMoverComponent::PersistentSyncStateDataTypes` (`MoverComponent.h:230`,
+  `FMoverDataPersistence`, `MoverTypes.h:265`) so every frame carries it
   (optionally copied forward from the prior frame). Modes then read from the
   start state and write to `OutputState.SyncState.SyncStateCollection`.
 
@@ -149,7 +149,7 @@ tolerances, and only on fields the server actually simulates.
   (`ChaosMover/Character/Modes/`), which solve movement inside the Chaos
   physics thread; the updated component must simulate physics.
 - Instant effects should go through `ScheduleInstantMovementEffect`
-  (`MoverComponent.h:402`) so all endpoints apply them on the same physics
+  (`MoverComponent.h:476`) so all endpoints apply them on the same physics
   frame (delay via `UNetworkPhysicsSettingsComponent`).
 - Stance/jump equivalents live in `ChaosMover/Character/Modifiers/` and
   `ChaosMover/Character/Transitions/`.

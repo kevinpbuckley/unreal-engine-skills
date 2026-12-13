@@ -54,7 +54,7 @@ out-of-class definition.
 
 ## Verbosity semantics in detail
 
-`ELogVerbosity::Type` is a `uint8` enum in `LogVerbosity.h`:16.
+`ELogVerbosity::Type` is a `uint8` enum in `LogVerbosity.h`:17.
 
 | Value | Integer | Console | Log file | Notes |
 |---|---|---|---|---|
@@ -77,11 +77,11 @@ levels compiled in.
 - `CompileTimeVerbosity` = `Warning` (3) — `Log`/`Verbose`/`VeryVerbose` calls for this
   category are **removed by the preprocessor** unconditionally, in all build types. Runtime
   changes cannot restore them.
-- This check is done via `if constexpr` inside `UE_PRIVATE_LOG` (`LogMacros.h`:337), so
+- This check is done via `if constexpr` inside `UE_PRIVATE_LOG` (`LogMacros.h`:338), so
   there is no runtime overhead for suppressed levels.
 
 Monolithic builds can additionally define `COMPILED_IN_MINIMUM_VERBOSITY` to apply a global
-floor across all categories (`LogMacros.h`:93–98).
+floor across all categories (`LogMacros.h`:94–99).
 
 ## Runtime verbosity controls
 
@@ -93,7 +93,7 @@ Log LogMyModule Log           ; restore to Log
 Log all Error                 ; suppress everything to Error
 ```
 
-`UE_SET_LOG_VERBOSITY(CategoryName, Verbosity)` is the C++ equivalent (`LogMacros.h`:267).
+`UE_SET_LOG_VERBOSITY(CategoryName, Verbosity)` is the C++ equivalent (`LogMacros.h`:268).
 
 ### Command line
 
@@ -118,7 +118,7 @@ ELogVerbosity::Type Current = UE_GET_LOG_VERBOSITY(LogMyModule);
 ```
 
 `UE_LOG_ACTIVE` checks both compile-time and runtime suppression. Declared in
-`LogMacros.h`:262.
+`LogMacros.h`:263.
 
 ## Built-in engine categories
 

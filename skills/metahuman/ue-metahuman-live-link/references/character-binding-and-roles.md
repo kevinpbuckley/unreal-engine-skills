@@ -10,24 +10,24 @@ it in your own AnimBP with `FAnimNode_LiveLinkPose` and a remap asset, and when
 
 ## Roles and data structs
 
-A role (`ULiveLinkRole`, `Engine/Source/Runtime/LiveLinkInterface/Public/LiveLinkRole.h`:17)
+A role (`ULiveLinkRole`, `Engine/Source/Runtime/LiveLinkInterface/Public/LiveLinkRole.h`:18)
 declares three `UScriptStruct`s: static data, frame data, Blueprint data. Relevant roles:
 
 | Role | Static / frame structs | Used by |
 |---|---|---|
-| `ULiveLinkBasicRole` (`Roles/LiveLinkBasicRole.h`:20) | `FLiveLinkBaseStaticData` (`LiveLinkTypes.h`:256) / `FLiveLinkBaseFrameData` (:216) — `PropertyNames` + `PropertyValues` | **All MetaHuman Live Link subjects**, legacy ARKit face |
-| `ULiveLinkAnimationRole` (`Roles/LiveLinkAnimationRole.h`:23) | skeleton + transforms + curves | Body mocap (Vicon, Xsens, …), Live Link Hub skeleton subjects |
+| `ULiveLinkBasicRole` (`Roles/LiveLinkBasicRole.h`:21) | `FLiveLinkBaseStaticData` (`LiveLinkTypes.h`:257) / `FLiveLinkBaseFrameData` (:217) — `PropertyNames` + `PropertyValues` | **All MetaHuman Live Link subjects**, legacy ARKit face |
+| `ULiveLinkAnimationRole` (`Roles/LiveLinkAnimationRole.h`:24) | skeleton + transforms + curves | Body mocap (Vicon, Xsens, …), Live Link Hub skeleton subjects |
 | `ULiveLinkTransformRole` (`Roles/LiveLinkTransformRole.h`) | single transform | Head/prop trackers |
 
-`FLiveLinkSubjectRepresentation` (`LiveLinkRole.h`:35) = `FLiveLinkSubjectName Subject` +
+`FLiveLinkSubjectRepresentation` (`LiveLinkRole.h`:36) = `FLiveLinkSubjectName Subject` +
 `TSubclassOf<ULiveLinkRole> Role`; it is what `ULiveLinkComponentController` and the
 `EvaluateLiveLinkFrame` Blueprint node take. A subject can be *translated* to another role
-through `ULiveLinkFrameTranslator`s on its settings (`LiveLinkSubjectSettings.h`:87); check with
-`ILiveLinkClient::DoesSubjectSupportsRole_AnyThread` (`ILiveLinkClient.h`:165).
+through `ULiveLinkFrameTranslator`s on its settings (`LiveLinkSubjectSettings.h`:88); check with
+`ILiveLinkClient::DoesSubjectSupportsRole_AnyThread` (`ILiveLinkClient.h`:166).
 
-`FLiveLinkBaseFrameData` also carries `WorldTime` (:222), `MetaData` (`FLiveLinkMetaData`:
-`StringMetaData` + `SceneTime`, :197-205) and `PropertyValues` (:230).
-`FLiveLinkBaseStaticData::FindPropertyValue(FrameData, Name, OutValue)` (:265) is the lookup.
+`FLiveLinkBaseFrameData` also carries `WorldTime` (:223), `MetaData` (`FLiveLinkMetaData`:
+`StringMetaData` + `SceneTime`, :198-206) and `PropertyValues` (:231).
+`FLiveLinkBaseStaticData::FindPropertyValue(FrameData, Name, OutValue)` (:266) is the lookup.
 
 ## What a MetaHuman subject contains
 
@@ -42,9 +42,9 @@ MHFDSVersion                           MetaHuman facial data version (1 for loca
 DisableFaceOverride                    1 for local sources
 ```
 
-(`MetaHumanLocalLiveLinkSubject.cpp`:198-210; `LiveLinkFaceSource.cpp`:477-495.) Frame metadata
+(`MetaHumanLocalLiveLinkSubject.cpp`:199-211; `LiveLinkFaceSource.cpp`:478-496.) Frame metadata
 `StringMetaData["HeadPoseMode"]` is the `EMetaHumanLiveLinkHeadPoseMode` bitmask and
-`["IsNeutralFrame"]` marks the calibration frame (`MetaHumanLocalLiveLinkSubject.cpp`:258-259).
+`["IsNeutralFrame"]` marks the calibration frame (`MetaHumanLocalLiveLinkSubject.cpp`:259-260).
 
 The raw control names are the MetaHuman DNA's raw controls — the same names a MetaHuman
 Animator performance exports as curves — so the face rig (RigLogic post-process AnimBP) can
@@ -54,11 +54,11 @@ consume them directly as anim curves. There is no body data in these subjects.
 
 ### What the generated Blueprint provides
 
-The MetaHuman SDK verifier (`MetaHumanSDK/Source/MetaHumanSDKEditor/Private/Verification/VerifyMetaHumanCharacter.cpp`:476-510)
+The MetaHuman SDK verifier (`MetaHumanSDK/Source/MetaHumanSDKEditor/Private/Verification/VerifyMetaHumanCharacter.cpp`:477-511)
 expects the character Blueprint to have:
 
 - a skeletal mesh component named **`Face`** (component name from
-  `UMetaHumanComponentBase::FaceComponentName`, `MetaHumanComponentBase.h`:126) whose mesh has
+  `UMetaHumanComponentBase::FaceComponentName`, `MetaHumanComponentBase.h`:127) whose mesh has
   a post-process AnimBP and `Face_ControlBoard_CtrlRig` as default animating rig;
 - a construction script calling `SetLeaderPoseComponent` (Face follows Body);
 - a function graph named **`LiveLinkSetup`** (warning 1021 if missing).
@@ -71,14 +71,14 @@ subject name into it; the Python/C++ equivalent is below.
 ### ABP_MH_LiveLink
 
 `/MetaHumanCharacter/Animation/ABP_MH_LiveLink` is the AnimBP the editor's own Live Link
-preview uses (`MetaHumanInvisibleDrivingActor.cpp`:21). It exposes:
+preview uses (`MetaHumanInvisibleDrivingActor.cpp`:22). It exposes:
 
 - **`LLink_Face_Subj`** — `FLiveLinkSubjectName` variable; the editor sets it by reflection
-  (`MetaHumanInvisibleDrivingActor.cpp`:55-64). This is the one property you must set.
+  (`MetaHumanInvisibleDrivingActor.cpp`:56-65). This is the one property you must set.
 - A **Live Link Pose** node (`FAnimNode_LiveLinkPose`) fed by that subject, with an
   **`ARKit_Mapping`** `ULiveLinkRemapAsset` for the ARKit stream.
 - An **Evaluate Live Link Frame** (`ULiveLinkBlueprintLibrary::EvaluateLiveLinkFrameWithSpecificRole`,
-  `LiveLinkBlueprintLibrary.h`:206) with **`ULiveLinkBasicRole`** reading `HeadYaw`,
+  `LiveLinkBlueprintLibrary.h`:207) with **`ULiveLinkBasicRole`** reading `HeadYaw`,
   `HeadPitch`, `HeadRoll` and `HeadControlSwitch`, driving the head via layered bone blends.
 
 Consequence: the character needs no `ULiveLinkComponentController`; the AnimBP pulls the
@@ -105,7 +105,7 @@ bool SetMetaHumanLiveLinkSubject(AActor* MetaHuman, FName Subject)
 
     FStructProperty* Prop = CastField<FStructProperty>(Anim->GetClass()->FindPropertyByName(TEXT("LLink_Face_Subj")));
     if (!Prop || Prop->Struct != FLiveLinkSubjectName::StaticStruct()) { return false; }
-    Prop->ContainerPtrToValuePtr<FLiveLinkSubjectName>(Anim)->Name = Subject;   // same as MetaHumanInvisibleDrivingActor.cpp:60-64
+    Prop->ContainerPtrToValuePtr<FLiveLinkSubjectName>(Anim)->Name = Subject;   // same as MetaHumanInvisibleDrivingActor.cpp:61-65
     return true;
 }
 ```
@@ -114,7 +114,7 @@ If the Face component is still running `ABP_Face` (the non-Live-Link face AnimBP
 mostly `AnimNode_CopyPoseFromMesh` from the body), switch it first:
 `Face->SetAnimInstanceClass(LoadClass<UAnimInstance>(nullptr, TEXT("/MetaHumanCharacter/Animation/ABP_MH_LiveLink.ABP_MH_LiveLink_C")))`
 — that is what `AMetaHumanInvisibleDrivingActor::InitLiveLinkAnimInstance` does
-(`MetaHumanInvisibleDrivingActor.cpp`:85-92). Calling the Blueprint's own `LiveLinkSetup`
+(`MetaHumanInvisibleDrivingActor.cpp`:86-93). Calling the Blueprint's own `LiveLinkSetup`
 function (`CallFunctionByNameWithArguments` / Python `call_method`) does both when present.
 
 ### Body and head
@@ -131,23 +131,23 @@ not add up.
 
 | Pin / property | Line | Notes |
 |---|---|---|
-| `InputPose` | :29 | Pose to layer onto. |
-| `LiveLinkSubjectName` | :32 | `PinShownByDefault` — bind to a variable so game code can swap subjects. |
-| `bDoLiveLinkEvaluation` | :35 | Transient toggle; false freezes to the cached frame. |
-| `RetargetAsset` | :44 | `TSubclassOf<ULiveLinkRetargetAsset>`; default `ULiveLinkRemapAsset`. |
+| `InputPose` | :30 | Pose to layer onto. |
+| `LiveLinkSubjectName` | :33 | `PinShownByDefault` — bind to a variable so game code can swap subjects. |
+| `bDoLiveLinkEvaluation` | :36 | Transient toggle; false freezes to the cached frame. |
+| `RetargetAsset` | :45 | `TSubclassOf<ULiveLinkRetargetAsset>`; default `ULiveLinkRemapAsset`. |
 
 Evaluation path: the node asks the client for the subject's role; Animation Role →
-`BuildPoseFromAnimData` (:68); **Basic Role → `BuildPoseFromCurveData`** (:71), which calls
-`ULiveLinkRetargetAsset::BuildPoseAndCurveFromBaseData` (`LiveLinkRemapAsset.h`:38) and writes
+`BuildPoseFromAnimData` (:69); **Basic Role → `BuildPoseFromCurveData`** (:72), which calls
+`ULiveLinkRetargetAsset::BuildPoseAndCurveFromBaseData` (`LiveLinkRemapAsset.h`:39) and writes
 each `PropertyValues[i]` into the output curve named `PropertyNames[i]`. That is why a MetaHuman
 subject "just works": the raw control names become anim curves the RigLogic post-process AnimBP
 reads.
 
-`ULiveLinkRemapAsset` (`LiveLinkRemapAsset.h`:26) is Blueprintable — override
+`ULiveLinkRemapAsset` (`LiveLinkRemapAsset.h`:27) is Blueprintable — override
 `GetRemappedCurveName` to map ARKit names (`jawOpen`) to rig controls, or override
 `GetRemappedBoneName` for Animation Role subjects. `ULiveLinkInstance`
-(`LiveLinkInstance.h`:41) is a ready-made `UAnimInstance` whose graph is a single Live Link
-Pose node, with `SetSubject()` (:48) and `SetRetargetAsset()` (:54) — handy for a bare
+(`LiveLinkInstance.h`:42) is a ready-made `UAnimInstance` whose graph is a single Live Link
+Pose node, with `SetSubject()` (:49) and `SetRetargetAsset()` (:55) — handy for a bare
 skeletal mesh actor driven by a Transform- or Animation-role subject, less so for MetaHumans
 because it bypasses the body/face layering.
 
@@ -168,18 +168,18 @@ camera-, light- or lens-role subject on the same actor (head tracker, witness ca
 
 | Member | Line | Notes |
 |---|---|---|
-| `SubjectRepresentation` | :32 | Subject + role; use `SetSubjectRepresentation` (:90) so `ControllerMap` is rebuilt. |
-| `ControllerMap` | :41 | `TMap<TSubclassOf<ULiveLinkRole>, TObjectPtr<ULiveLinkControllerBase>>`, instanced; one controller per role in the role's hierarchy. |
-| `bUpdateInEditor` / `bUpdateInPreviewEditor` | :44 / :70 | Tick outside PIE. |
-| `bEvaluateLiveLink` | :66 | Runtime pause. |
-| `bDisableEvaluateLiveLinkWhenSpawnable` | :62 | Default true: a Sequencer spawnable plays its recorded track instead of live data. |
-| `OnLiveLinkUpdated` | :48 | Blueprint event per new frame. |
-| `SetControllerClassForRole` | :82 | Choose a specific `ULiveLinkControllerBase` subclass. |
-| `GetControlledComponent` / `SetControlledComponent` | :100 / :104 | The component a controller drives. |
+| `SubjectRepresentation` | :33 | Subject + role; use `SetSubjectRepresentation` (:91) so `ControllerMap` is rebuilt. |
+| `ControllerMap` | :42 | `TMap<TSubclassOf<ULiveLinkRole>, TObjectPtr<ULiveLinkControllerBase>>`, instanced; one controller per role in the role's hierarchy. |
+| `bUpdateInEditor` / `bUpdateInPreviewEditor` | :45 / :71 | Tick outside PIE. |
+| `bEvaluateLiveLink` | :67 | Runtime pause. |
+| `bDisableEvaluateLiveLinkWhenSpawnable` | :63 | Default true: a Sequencer spawnable plays its recorded track instead of live data. |
+| `OnLiveLinkUpdated` | :49 | Blueprint event per new frame. |
+| `SetControllerClassForRole` | :83 | Choose a specific `ULiveLinkControllerBase` subclass. |
+| `GetControlledComponent` / `SetControlledComponent` | :101 / :105 | The component a controller drives. |
 
-Controllers (`ULiveLinkControllerBase`, `LiveLinkControllerBase.h`:20): `Tick(DeltaTime, const FLiveLinkSubjectFrameData&)`
-(:38), `IsRoleSupported` (:44), `GetDesiredComponentClass` (:49), `ComponentPicker` (:101).
-Engine-provided: `ULiveLinkTransformController` (`Controllers/LiveLinkTransformController.h`:60 —
+Controllers (`ULiveLinkControllerBase`, `LiveLinkControllerBase.h`:21): `Tick(DeltaTime, const FLiveLinkSubjectFrameData&)`
+(:39), `IsRoleSupported` (:45), `GetDesiredComponentClass` (:50), `ComponentPicker` (:102).
+Engine-provided: `ULiveLinkTransformController` (`Controllers/LiveLinkTransformController.h`:61 —
 `bWorldTransform`, `bUseLocation/Rotation/Scale`, `bSweep`, `bTeleport`),
 `ULiveLinkLightController`, `ULiveLinkCameraController` (LiveLinkCamera plugin),
 `ULiveLinkLensController` (LiveLinkLens plugin). None supports `ULiveLinkBasicRole`; to consume
@@ -188,35 +188,35 @@ face curves outside an AnimBP write a `ULiveLinkControllerBase` subclass whose
 
 ## Blueprint/Python-side evaluation
 
-`ULiveLinkBlueprintLibrary` (`LiveLinkBlueprintLibrary.h`:29):
+`ULiveLinkBlueprintLibrary` (`LiveLinkBlueprintLibrary.h`:30):
 
-- `EvaluateLiveLinkFrameWithSpecificRole(SubjectName, Role, OutBlueprintData)` (:206) — the
+- `EvaluateLiveLinkFrameWithSpecificRole(SubjectName, Role, OutBlueprintData)` (:207) — the
   "Evaluate Live Link Frame" node; with `ULiveLinkBasicRole` the output is
-  `FLiveLinkBasicBlueprintData`, read with `GetPropertyValue(BasicData, Name, Value)` (:37).
+  `FLiveLinkBasicBlueprintData`, read with `GetPropertyValue(BasicData, Name, Value)` (:38).
   It is `CustomThunk` and `BlueprintInternalUseOnly`, so it is **not** callable from Python —
   evaluate in a Blueprint or in C++ with `EvaluateFrame_AnyThread`.
-- `GetLiveLinkSubjects(bIncludeDisabled, bIncludeVirtual)` (:148),
-  `GetLiveLinkEnabledSubjectNames` (:144), `GetLiveLinkSubjectRole` (:190),
-  `GetSpecificLiveLinkSubjectRole` (:186), `GetLiveLinkSubjectState` (:172),
-  `IsLiveLinkSubjectEnabled` (:166), `SetLiveLinkSubjectEnabled(Key, bool)` (:182),
-  `PauseSubject` / `UnpauseSubject` (:194/:198) — all plain `BlueprintCallable`, fine from Python.
+- `GetLiveLinkSubjects(bIncludeDisabled, bIncludeVirtual)` (:149),
+  `GetLiveLinkEnabledSubjectNames` (:145), `GetLiveLinkSubjectRole` (:191),
+  `GetSpecificLiveLinkSubjectRole` (:187), `GetLiveLinkSubjectState` (:173),
+  `IsLiveLinkSubjectEnabled` (:167), `SetLiveLinkSubjectEnabled(Key, bool)` (:183),
+  `PauseSubject` / `UnpauseSubject` (:195/:199) — all plain `BlueprintCallable`, fine from Python.
 - Source handles: `IsSourceStillValid`, `RemoveSource`, `GetSourceStatus`, `GetSourceType`,
-  `GetSourceMachineName` (:115-131) take the `FLiveLinkSourceHandle` returned by the MetaHuman
+  `GetSourceMachineName` (:116-132) take the `FLiveLinkSourceHandle` returned by the MetaHuman
   Blueprint libraries.
 
 ## Live Link Hub and rebroadcast
 
 `UMetaHumanLiveLinkSubjectSettings` derives from `ULiveLinkHubSubjectSettings`
-(`Engine/Plugins/Animation/LiveLink/Source/LiveLink/Public/LiveLinkHubSubjectSettings.h`:16),
-which adds `OutboundName` (:57) — the name clients see when the subject is rebroadcast — and a
+(`Engine/Plugins/Animation/LiveLink/Source/LiveLink/Public/LiveLinkHubSubjectSettings.h`:17),
+which adds `OutboundName` (:58) — the name clients see when the subject is rebroadcast — and a
 `TranslatorsProxy`. The MetaHuman sources can therefore run inside the **Live Link Hub**
 application and stream the solved curves to one or more editors or packaged games over Message
 Bus. On the receiving side the subject arrives through a `ULiveLinkMessageBusSource` with
 `ULiveLinkHubMessageBusSourceSettings`
-(`LiveLinkHubMessaging/Public/LiveLinkHubMessageBusSourceSettings.h`:11); it is still Basic
+(`LiveLinkHubMessaging/Public/LiveLinkHubMessageBusSourceSettings.h`:12); it is still Basic
 Role with the same property layout, so the character binding is identical. Enable
-`bRebroadcastSubject` (`LiveLinkSubjectSettings.h`:102) on the Hub side;
-`ULiveLinkHubMessagingSettings::bAllowReceivingFromUnreal` (`LiveLinkHubMessagingSettings.h`:44)
+`bRebroadcastSubject` (`LiveLinkSubjectSettings.h`:103) on the Hub side;
+`ULiveLinkHubMessagingSettings::bAllowReceivingFromUnreal` (`LiveLinkHubMessagingSettings.h`:45)
 governs the reverse direction.
 
 ---
@@ -224,39 +224,39 @@ governs the reverse direction.
 ## Source references (UE 5.9)
 
 `Engine/Source/Runtime/LiveLinkInterface/Public/`:
-- `LiveLinkRole.h`:17 — `ULiveLinkRole`; :35 `FLiveLinkSubjectRepresentation`.
-- `Roles/LiveLinkBasicRole.h`:20 — `ULiveLinkBasicRole`.
-- `Roles/LiveLinkAnimationRole.h`:23 — `ULiveLinkAnimationRole`.
+- `LiveLinkRole.h`:18 — `ULiveLinkRole`; :36 `FLiveLinkSubjectRepresentation`.
+- `Roles/LiveLinkBasicRole.h`:21 — `ULiveLinkBasicRole`.
+- `Roles/LiveLinkAnimationRole.h`:24 — `ULiveLinkAnimationRole`.
 - `Roles/LiveLinkTransformRole.h` — `ULiveLinkTransformRole`.
-- `LiveLinkTypes.h`:39 — `FLiveLinkSubjectName`; :77 `FLiveLinkSubjectKey`; :197 `FLiveLinkMetaData`; :216 `FLiveLinkBaseFrameData`; :256 `FLiveLinkBaseStaticData`; :265 `FindPropertyValue`; :526 `FLiveLinkSubjectFrameData`.
-- `LiveLinkSubjectSettings.h`:53 — `ULiveLinkSubjectSettings`; :79 `PreProcessors`; :83 `InterpolationProcessor`; :87 `Translators`; :91 `Remapper`; :102 `bRebroadcastSubject`.
-- `ILiveLinkClient.h`:165 — `DoesSubjectSupportsRole_AnyThread`; :282 `EvaluateFrame_AnyThread`.
+- `LiveLinkTypes.h`:40 — `FLiveLinkSubjectName`; :78 `FLiveLinkSubjectKey`; :198 `FLiveLinkMetaData`; :217 `FLiveLinkBaseFrameData`; :257 `FLiveLinkBaseStaticData`; :266 `FindPropertyValue`; :527 `FLiveLinkSubjectFrameData`.
+- `LiveLinkSubjectSettings.h`:54 — `ULiveLinkSubjectSettings`; :80 `PreProcessors`; :84 `InterpolationProcessor`; :88 `Translators`; :92 `Remapper`; :103 `bRebroadcastSubject`.
+- `ILiveLinkClient.h`:166 — `DoesSubjectSupportsRole_AnyThread`; :283 `EvaluateFrame_AnyThread`.
 
 `Engine/Source/Runtime/LiveLinkAnimationCore/Public/`:
-- `AnimNode_LiveLinkPose.h`:23 — `FAnimNode_LiveLinkPose`; :32 `LiveLinkSubjectName`; :44 `RetargetAsset`; :68 `BuildPoseFromAnimData`; :71 `BuildPoseFromCurveData`.
-- `LiveLinkRemapAsset.h`:26 — `ULiveLinkRemapAsset`; :38 `BuildPoseAndCurveFromBaseData`.
+- `AnimNode_LiveLinkPose.h`:24 — `FAnimNode_LiveLinkPose`; :33 `LiveLinkSubjectName`; :45 `RetargetAsset`; :69 `BuildPoseFromAnimData`; :72 `BuildPoseFromCurveData`.
+- `LiveLinkRemapAsset.h`:27 — `ULiveLinkRemapAsset`; :39 `BuildPoseAndCurveFromBaseData`.
 - `LiveLinkRetargetAsset.h` — `ULiveLinkRetargetAsset`.
-- `LiveLinkInstance.h`:41 — `ULiveLinkInstance`; :48 `SetSubject`; :54 `SetRetargetAsset`.
+- `LiveLinkInstance.h`:42 — `ULiveLinkInstance`; :49 `SetSubject`; :55 `SetRetargetAsset`.
 
 `Engine/Plugins/Animation/LiveLink/Source/`:
-- `LiveLinkComponents/Public/LiveLinkComponentController.h`:22 — `ULiveLinkComponentController`; :32 `SubjectRepresentation`; :41 `ControllerMap`; :90 `SetSubjectRepresentation`; :104 `SetControlledComponent`.
-- `LiveLinkComponents/Public/LiveLinkControllerBase.h`:20 — `ULiveLinkControllerBase`; :38 `Tick`; :44 `IsRoleSupported`; :94 `GetControllersForRole`.
-- `LiveLinkComponents/Public/Controllers/LiveLinkTransformController.h`:60 — `ULiveLinkTransformController`.
+- `LiveLinkComponents/Public/LiveLinkComponentController.h`:23 — `ULiveLinkComponentController`; :33 `SubjectRepresentation`; :42 `ControllerMap`; :91 `SetSubjectRepresentation`; :105 `SetControlledComponent`.
+- `LiveLinkComponents/Public/LiveLinkControllerBase.h`:21 — `ULiveLinkControllerBase`; :39 `Tick`; :45 `IsRoleSupported`; :95 `GetControllersForRole`.
+- `LiveLinkComponents/Public/Controllers/LiveLinkTransformController.h`:61 — `ULiveLinkTransformController`.
 - `LiveLinkComponents/Public/Controllers/LiveLinkLightController.h` — `ULiveLinkLightController`.
-- `LiveLink/Public/LiveLinkBlueprintLibrary.h`:29 — `ULiveLinkBlueprintLibrary`; :37 `GetPropertyValue`; :148 `GetLiveLinkSubjects`; :182 `SetLiveLinkSubjectEnabled`; :206 `EvaluateLiveLinkFrameWithSpecificRole`.
-- `LiveLink/Public/LiveLinkHubSubjectSettings.h`:16 — `ULiveLinkHubSubjectSettings`; :57 `OutboundName`.
+- `LiveLink/Public/LiveLinkBlueprintLibrary.h`:30 — `ULiveLinkBlueprintLibrary`; :38 `GetPropertyValue`; :149 `GetLiveLinkSubjects`; :183 `SetLiveLinkSubjectEnabled`; :207 `EvaluateLiveLinkFrameWithSpecificRole`.
+- `LiveLink/Public/LiveLinkHubSubjectSettings.h`:17 — `ULiveLinkHubSubjectSettings`; :58 `OutboundName`.
 
 `Engine/Plugins/Animation/LiveLinkHub/Source/`:
-- `LiveLinkHubMessaging/Public/LiveLinkHubMessageBusSourceSettings.h`:11 — `ULiveLinkHubMessageBusSourceSettings`.
-- `LiveLinkHubMessaging/Public/LiveLinkHubMessagingSettings.h`:14 — `ULiveLinkHubMessagingSettings`; :44 `bAllowReceivingFromUnreal`.
+- `LiveLinkHubMessaging/Public/LiveLinkHubMessageBusSourceSettings.h`:12 — `ULiveLinkHubMessageBusSourceSettings`.
+- `LiveLinkHubMessaging/Public/LiveLinkHubMessagingSettings.h`:15 — `ULiveLinkHubMessagingSettings`; :45 `bAllowReceivingFromUnreal`.
 
 `Engine/Plugins/MetaHuman/`:
-- `MetaHumanLiveLink/Source/MetaHumanLocalLiveLinkSource/Private/MetaHumanLocalLiveLinkSubject.cpp`:198 — static property names; :258 frame metadata.
-- `MetaHumanLiveLink/Source/LiveLinkFaceSource/Private/LiveLinkFaceSource.cpp`:477 — `PushStaticData`.
-- `MetaHumanLiveLink/Source/MetaHumanLiveLinkSource/Public/MetaHumanLiveLinkSubjectSettings.h`:141 — `EMetaHumanLiveLinkHeadPoseMode`.
-- `MetaHumanCharacter/Source/MetaHumanCharacterEditor/Public/MetaHumanInvisibleDrivingActor.h`:17 — `AMetaHumanInvisibleDrivingActor`; :27 `InitLiveLinkAnimInstance`; :44 `SetLiveLinkSubjectNameChanged`.
-- `MetaHumanCharacter/Source/MetaHumanCharacterEditor/Private/MetaHumanInvisibleDrivingActor.cpp`:21 — `ABP_MH_LiveLink` path; :55 `LLink_Face_Subj`; :85 `InitLiveLinkAnimInstance`.
-- `MetaHumanCharacter/Source/MetaHumanCharacterEditor/Private/SMetaHumanCharacterEditorPreviewSettingsView.h`:108 — `LiveLinkSubjectName` preview setting.
-- `MetaHumanSDK/Source/MetaHumanSDKEditor/Private/Verification/VerifyMetaHumanCharacter.cpp`:476 — `LiveLinkSetup` / `SetLeaderPoseComponent` checks.
-- `MetaHumanSDK/Source/MetaHumanSDKRuntime/Public/MetaHumanComponentBase.h`:126 — `FaceComponentName`; :134 `RigLogicLODThreshold`.
-- `MetaHumanSDK/Source/MetaHumanSDKRuntime/Public/MetaHumanComponentUE.h`:12 — `UMetaHumanComponentUE`.
+- `MetaHumanLiveLink/Source/MetaHumanLocalLiveLinkSource/Private/MetaHumanLocalLiveLinkSubject.cpp`:199 — static property names; :258 frame metadata.
+- `MetaHumanLiveLink/Source/LiveLinkFaceSource/Private/LiveLinkFaceSource.cpp`:478 — `PushStaticData`.
+- `MetaHumanLiveLink/Source/MetaHumanLiveLinkSource/Public/MetaHumanLiveLinkSubjectSettings.h`:142 — `EMetaHumanLiveLinkHeadPoseMode`.
+- `MetaHumanCharacter/Source/MetaHumanCharacterEditor/Public/MetaHumanInvisibleDrivingActor.h`:18 — `AMetaHumanInvisibleDrivingActor`; :28 `InitLiveLinkAnimInstance`; :45 `SetLiveLinkSubjectNameChanged`.
+- `MetaHumanCharacter/Source/MetaHumanCharacterEditor/Private/MetaHumanInvisibleDrivingActor.cpp`:22 — `ABP_MH_LiveLink` path; :56 `LLink_Face_Subj`; :86 `InitLiveLinkAnimInstance`.
+- `MetaHumanCharacter/Source/MetaHumanCharacterEditor/Private/SMetaHumanCharacterEditorPreviewSettingsView.h`:109 — `LiveLinkSubjectName` preview setting.
+- `MetaHumanSDK/Source/MetaHumanSDKEditor/Private/Verification/VerifyMetaHumanCharacter.cpp`:477 — `LiveLinkSetup` / `SetLeaderPoseComponent` checks.
+- `MetaHumanSDK/Source/MetaHumanSDKRuntime/Public/MetaHumanComponentBase.h`:127 — `FaceComponentName`; :135 `RigLogicLODThreshold`.
+- `MetaHumanSDK/Source/MetaHumanSDKRuntime/Public/MetaHumanComponentUE.h`:13 — `UMetaHumanComponentUE`.

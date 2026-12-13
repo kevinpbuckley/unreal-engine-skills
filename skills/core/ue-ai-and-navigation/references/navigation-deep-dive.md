@@ -7,8 +7,8 @@ and World Partition navigation mesh. Grounded in UE 5.8
 
 ## NavMesh generation fundamentals
 
-`UNavigationSystemV1` (declared at `NavigationSystem.h`:292) manages all navigation data in
-a world. It generates `ARecastNavMesh` (`NavMesh/RecastNavMesh.h`:651) from collision
+`UNavigationSystemV1` (declared at `NavigationSystem.h`:293) manages all navigation data in
+a world. It generates `ARecastNavMesh` (`NavMesh/RecastNavMesh.h`:652) from collision
 geometry by voxelizing the level and converting traversable regions into convex polygons.
 
 **Generation modes** (set in Project Settings → Navigation Mesh → Generation Mode):
@@ -49,7 +49,7 @@ MoveToActor(Target, AcceptRadius, true, true, true, false,
 
 ## Path following
 
-`UPathFollowingComponent` (at `AIModule/Classes/Navigation/PathFollowingComponent.h`:216)
+`UPathFollowingComponent` (at `AIModule/Classes/Navigation/PathFollowingComponent.h`:217)
 executes movement along a computed path. It is created automatically by `AAIController` and
 driven by `MoveToActor`/`MoveToLocation`.
 
@@ -92,7 +92,7 @@ objective). Use RVO for independent agents that happen to share space.
 ## Nav links
 
 **Simple links** connect two nav mesh areas that are physically separated (e.g. a ledge with
-a jump-down). Place an `ANavLinkProxy` (`AIModule/Classes/Navigation/NavLinkProxy.h`:34) in
+a jump-down). Place an `ANavLinkProxy` (`AIModule/Classes/Navigation/NavLinkProxy.h`:35) in
 the level, configure `PointLinks` (each is a pair of left/right endpoints). The nav system
 treats the link like a nav edge at the specified traversal cost.
 

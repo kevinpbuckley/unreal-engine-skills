@@ -6,19 +6,19 @@ transitions, and movement modifiers. Paths are relative to
 
 ## Anatomy of a movement mode
 
-`UBaseMovementMode` (`MovementMode.h:40`) is `Abstract, Within = MoverComponent,
+`UBaseMovementMode` (`MovementMode.h:41`) is `Abstract, Within = MoverComponent,
 Blueprintable, EditInlineNew, DefaultToInstanced`. Each simulation tick the
 active mode runs two phases, both `BlueprintNativeEvent`s:
 
-1. **`GenerateMove`** (`MovementMode.h:60`; since 5.8 it takes a leading
+1. **`GenerateMove`** (`MovementMode.h:61`; since 5.8 it takes a leading
    `FMoverSimContext&` parameter) — *pure planning*. Read the input
    cmd + starting sync state, output an `FProposedMove`
    (`MoveLibrary/MovementUtilsTypes.h`): `LinearVelocity`,
    `AngularVelocityDegrees`, `DirectionIntent`/`bHasDirIntent`,
    optional `PreferredMode`, and a `MixMode`. Do **not** move anything here —
    the result is mixed with layered-move proposals before execution.
-2. **`SimulationTick`** (`MovementMode.h:63`) — *execution*. Receives
-   `FSimulationTickParams` (`MoverSimulationTypes.h:478`) containing the mixed
+2. **`SimulationTick`** (`MovementMode.h:64`) — *execution*. Receives
+   `FSimulationTickParams` (`MoverSimulationTypes.h:262`) containing the mixed
    `ProposedMove`, the components (`MovingComps`), blackboard, start state and
    timestep. Sweep the updated component, resolve hits, and write the resulting
    transform/velocity into `OutputState.SyncState`.
@@ -33,10 +33,10 @@ Key properties (`MovementMode.h`):
 
 | Property | Line | Purpose |
 |----------|------|---------|
-| `SharedSettingsClasses` | 106 | settings classes this mode needs; MoverComponent auto-instances them into its `SharedSettings` array |
-| `Transitions` | 110 | mode-owned transition checks, evaluated in order |
-| `GameplayTags` | 114 | tags reported through `UMoverComponent::HasGameplayTag` while active (e.g. `Mover_IsOnGround`) |
-| `bSupportsAsync` | 121 | opt-in to async (off-game-thread) simulation |
+| `SharedSettingsClasses` | 112 | settings classes this mode needs; MoverComponent auto-instances them into its `SharedSettings` array |
+| `Transitions` | 116 | mode-owned transition checks, evaluated in order |
+| `GameplayTags` | 120 | tags reported through `UMoverComponent::HasGameplayTag` while active (e.g. `Mover_IsOnGround`) |
+| `bSupportsAsync` | 127 | opt-in to async (off-game-thread) simulation |
 
 ## Canonical custom mode (modeled on UFlyingMode)
 
@@ -154,7 +154,7 @@ via `QueueNextMode(TEXT("Gliding"))`.
 
 ### Mid-tick mode switches & substepping
 
-`FMovementModeTickEndState` (`MoverSimulationTypes.h:52`): setting
+`FMovementModeTickEndState` (`MoverSimulationTypes.h:56`): setting
 `NextModeName` plus a non-zero `RemainingMs` lets the *next* mode consume the
 remainder of this tick (that's how Walking hands off to Falling the moment the
 floor disappears). Setting `bEndedWithNoChanges` enables idle optimizations.
@@ -163,14 +163,14 @@ floor disappears). Setting `bEndedWithNoChanges` enables idle optimizations.
 
 All in `MoveLibrary/`:
 
-- `UMovementUtils` (`MovementUtils.h:136`) — `TrySafeMoveUpdatedComponent`,
+- `UMovementUtils` (`MovementUtils.h:111`) — `TrySafeMoveUpdatedComponent`,
   `TryMoveToSlideAlongSurface`, penetration resolution, velocity/orientation
   math, `ComputeControlledVelocity`-style helpers.
 - `UGroundMovementUtils` (`GroundMovementUtils.h`) — step-up/step-down, walkable
   surface handling.
 - `UAirMovementUtils` (`AirMovementUtils.h`) — `ComputeControlledFreeMove`,
   falling with air control.
-- `UFloorQueryUtils` (`FloorQueryUtils.h:133`) — `FindFloor`,
+- `UFloorQueryUtils` (`FloorQueryUtils.h:134`) — `FindFloor`,
   `ComputeFloorDist`; results cached on the blackboard under
   `CommonBlackboard::LastFloorResult`.
 - `UWaterMovementUtils`, `UBasedMovementUtils` (dynamic bases),
@@ -194,9 +194,9 @@ interpolation at `TurningRate`; supply your own for e.g. snappy 8-way turns.
 
 ## Transitions
 
-`UBaseMovementModeTransition` (`MovementModeTransition.h:38`) evaluates every
-tick and returns an `FTransitionEvalResult` (`:18`) — `NextMode = NAME_None`
-means no transition. `Trigger` (`:68`) fires when the transition is taken (play
+`UBaseMovementModeTransition` (`MovementModeTransition.h:39`) evaluates every
+tick and returns an `FTransitionEvalResult` (`:19`) — `NextMode = NAME_None`
+means no transition. `Trigger` (`:69`) fires when the transition is taken (play
 FX, write blackboard state).
 
 ```cpp
@@ -220,8 +220,8 @@ public:
 ```
 
 Evaluation order: the **active mode's own `Transitions` array first**
-(`MovementMode.h:110`), then the MoverComponent's global `Transitions`
-(`MoverComponent.h:215-217`); each list stops at the first success.
+(`MovementMode.h:116`), then the MoverComponent's global `Transitions`
+(`MoverComponent.h:217-219`); each list stops at the first success.
 Options: `bAllowModeReentry` (re-enter the current mode),
 `bFirstSubStepOnly` (skip when evaluating substeps after a mid-tick mode
 change), `bSupportsAsync`. Physics examples (ChaosMover plugin in 5.8):
@@ -233,7 +233,7 @@ change), `bSupportsAsync`. Physics examples (ChaosMover plugin in 5.8):
 
 ## Movement modifiers
 
-`FMovementModifierBase` (`MovementModifier.h:103`) is for **stateful,
+`FMovementModifierBase` (`MovementModifier.h:109`) is for **stateful,
 replicated adjustments that don't propose motion themselves** — they tweak the
 actor/settings around the simulation. Contrast: layered moves *generate*
 movement; modifiers *alter conditions* (capsule size, max speed, gravity
@@ -250,10 +250,10 @@ Queue/cancel via handle:
 ```cpp
 TSharedPtr<FMySlowModifier> Slow = MakeShared<FMySlowModifier>();
 Slow->DurationMs = -1.f;                       // until cancelled
-FMovementModifierHandle Handle = MoverComp->QueueMovementModifier(Slow);  // MoverComponent.h:352
+FMovementModifierHandle Handle = MoverComp->QueueMovementModifier(Slow);  // MoverComponent.h:374
 // later:
-MoverComp->CancelModifierFromHandle(Handle);   // MoverComponent.h:358
-MoverComp->IsModifierActiveOrQueued(Handle);   // :671
+MoverComp->CancelModifierFromHandle(Handle);   // MoverComponent.h:425
+MoverComp->IsModifierActiveOrQueued(Handle);   // :795
 ```
 
 ### FStanceModifier (crouch, the built-in example)
@@ -262,7 +262,7 @@ MoverComp->IsModifierActiveOrQueued(Handle);   // :671
 resizes the capsule (assumes the updated component *is* a capsule), applies
 movement-settings changes on start, reverts on end, and reports the
 `Mover_IsCrouching` tag. `UCharacterMoverComponent::Crouch/UnCrouch`
-(`CharacterMoverComponent.h:96-100`) queue/cancel it and broadcast
+(`CharacterMoverComponent.h:99-103`) queue/cancel it and broadcast
 `OnStanceChanged` when `bHandleStanceChanges` is enabled. `EStanceMode::Prone`
 exists but is not implemented in 5.8. Note the modifier reads "standing" values
 from the actor CDO when reverting — non-default capsule sizes set at runtime

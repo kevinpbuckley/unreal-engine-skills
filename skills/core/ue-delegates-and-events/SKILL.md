@@ -188,7 +188,7 @@ For `AddLambda` and `AddRaw`, store the returned `FDelegateHandle` and call
 
 `DECLARE_EVENT(OwnerType, EventName)` creates a `TMulticastDelegate` subclass whose
 `Broadcast` is only accessible to `OwnerType` (friend). It is marked deprecated in
-the source comment (`DelegateCombinations.h:30`) — prefer plain `DECLARE_MULTICAST_DELEGATE`
+the source comment (`DelegateCombinations.h:31`) — prefer plain `DECLARE_MULTICAST_DELEGATE`
 with a private broadcast method for the same encapsulation pattern.
 
 ## Thread-safe multicast
@@ -197,7 +197,7 @@ with a private broadcast method for the same encapsulation pattern.
 `FDefaultTSDelegateUserPolicy` — the invocation list is guarded by a read-write lock.
 Use it when bindings are added/removed or broadcast from multiple threads. The
 per-binding callbacks themselves are not thread-safe; synchronize their bodies
-separately. (`DelegateCombinations.h:26`)
+separately. (`DelegateCombinations.h:27`)
 
 ## Decision guide
 
@@ -233,19 +233,19 @@ Engine source (UE 5.9, under `Engine/Source/Runtime/Core/Public/`):
 - `Delegates/DelegateCombinations.h` — all `DECLARE_*` macros: single-cast:20,
   multicast:23, TS multicast:26, event:32, dynamic:35, dynamic multicast:38.
 - `Delegates/Delegate.h` — `TDelegate`/`TMulticastDelegate` concepts, binding table,
-  payload variable documentation; `UE_PRIVATE_DECLARE_DELEGATE`:206,
-  `UE_PRIVATE_DECLARE_MULTICAST_DELEGATE`:210, `UE_PRIVATE_DECLARE_EVENT`:222,
-  `UE_PRIVATE_DECLARE_DYNAMIC_DELEGATE`:232, `UE_PRIVATE_DECLARE_DYNAMIC_MULTICAST_DELEGATE`:240.
-  (The old `FUNC_DECLARE_*` forms are deprecated in 5.8, `:248`–`:253`.)
-- `Delegates/DelegateSignatureImpl.inl` — `TDelegateRegistration`/`TDelegate`:327,
-  `BindLambda`:138, `BindWeakLambda`:163, `BindUObject`:288; `TMulticastDelegateRegistration`:743,
-  `AddLambda`:823, `AddWeakLambda`:853, `AddUObject`:1020, `Remove`:1062,
-  `TMulticastDelegate::Broadcast`:1133, `TDynamicDelegate`:1161,
-  `TDynamicMulticastDelegate`:1288 (renamed from `TBaseDynamicDelegate`/
+  payload variable documentation; `UE_PRIVATE_DECLARE_DELEGATE`:207,
+  `UE_PRIVATE_DECLARE_MULTICAST_DELEGATE`:211, `UE_PRIVATE_DECLARE_EVENT`:223,
+  `UE_PRIVATE_DECLARE_DYNAMIC_DELEGATE`:233, `UE_PRIVATE_DECLARE_DYNAMIC_MULTICAST_DELEGATE`:241.
+  (The old `FUNC_DECLARE_*` forms are deprecated in 5.8, `:249`–`:254`.)
+- `Delegates/DelegateSignatureImpl.inl` — `TDelegateRegistration`/`TDelegate`:328,
+  `BindLambda`:139, `BindWeakLambda`:164, `BindUObject`:289; `TMulticastDelegateRegistration`:744,
+  `AddLambda`:824, `AddWeakLambda`:854, `AddUObject`:1021, `Remove`:1063,
+  `TMulticastDelegate::Broadcast`:1134, `TDynamicDelegate`:1162,
+  `TDynamicMulticastDelegate`:1289 (renamed from `TBaseDynamicDelegate`/
   `TBaseDynamicMulticastDelegate` in 5.8).
-- `Delegates/MulticastDelegateBase.h` — `TMulticastDelegateBase`, `Clear`:119,
-  `IsBound`:131, `RemoveAll`:173.
-- `Delegates/IDelegateInstance.h` — `FDelegateHandle`:15 (the handle type returned
+- `Delegates/MulticastDelegateBase.h` — `TMulticastDelegateBase`, `Clear`:120,
+  `IsBound`:132, `RemoveAll`:174.
+- `Delegates/IDelegateInstance.h` — `FDelegateHandle`:16 (the handle type returned
   by `Add*`; stores a `uint64` ID for O(N) lookup/removal).
 - `Templates/Function.h` — `TFunction<Ret(Args...)>` / `TUniqueFunction` for stored
   callables that are not event delegates.

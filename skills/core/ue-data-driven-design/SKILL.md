@@ -76,9 +76,9 @@ ItemTable->GetAllRows<FItemRow>(TEXT("All"), All);
 ```
 
 Key macro rule: the struct needs `USTRUCT(BlueprintType)` so Blueprint graphs can read rows;
-`FTableRowBase` is the mandatory base (`DataTable.h`:33).
+`FTableRowBase` is the mandatory base (`DataTable.h`:34).
 
-**`FDataTableRowHandle`** (`DataTable.h`:424) — a two-field struct (table + row name) you expose
+**`FDataTableRowHandle`** (`DataTable.h`:425) — a two-field struct (table + row name) you expose
 as a `UPROPERTY` so designers pick the exact row in the Details panel, eliminating string typos.
 
 ```cpp
@@ -87,7 +87,7 @@ UPROPERTY(EditAnywhere, BlueprintReadWrite) FDataTableRowHandle RewardRow;
 if (const FItemRow* R = RewardRow.GetRow<FItemRow>(TEXT("Reward"))) { ... }
 ```
 
-**`UCompositeDataTable`** (`CompositeDataTable.h`:13) — a `UDataTable` subclass that stacks
+**`UCompositeDataTable`** (`CompositeDataTable.h`:14) — a `UDataTable` subclass that stacks
 parent tables; higher-index parents win on duplicate row names. Use for DLC or per-platform row
 overrides without duplicating the base table. See
 [references/datatables-and-composite.md](references/datatables-and-composite.md).
@@ -115,9 +115,9 @@ public:
 };
 ```
 
-- `UDataAsset` (`DataAsset.h`:17) — base; creates assets in the Content Browser, hard-loaded
+- `UDataAsset` (`DataAsset.h`:18) — base; creates assets in the Content Browser, hard-loaded
   when the outer object is loaded.
-- `UPrimaryDataAsset` (`DataAsset.h`:47) — adds `GetPrimaryAssetId()` for `UAssetManager`
+- `UPrimaryDataAsset` (`DataAsset.h`:48) — adds `GetPrimaryAssetId()` for `UAssetManager`
   discovery, async loading, and bundle-based streaming. Use when you need lifecycle control or
   have many instances (hundreds of items). See `ue-asset-management`.
 
@@ -158,8 +158,8 @@ float GetSpeed(float T) const
 }
 ```
 
-`UCurveFloat` (`CurveFloat.h`:30) wraps a `FRichCurve` and is the standard designer-facing
-single-axis float curve. `FRuntimeFloatCurve` (`CurveFloat.h`:12) lets you bake the curve
+`UCurveFloat` (`CurveFloat.h`:31) wraps a `FRichCurve` and is the standard designer-facing
+single-axis float curve. `FRuntimeFloatCurve` (`CurveFloat.h`:13) lets you bake the curve
 inline or point at an external `UCurveFloat` asset.
 
 See [references/curves-and-runtime-data.md](references/curves-and-runtime-data.md).
@@ -193,7 +193,7 @@ Do not use this pattern for content-scale data (hundreds of records); use DataTa
 
 ## DeveloperSettings — Project Settings panel entries
 
-`UDeveloperSettings` (`DeveloperSettings.h`:23, module `DeveloperSettings`) auto-discovers the
+`UDeveloperSettings` (`DeveloperSettings.h`:24, module `DeveloperSettings`) auto-discovers the
 class and adds it to **Project Settings**. Ideal for cross-system tuning knobs and references to
 key data assets that the rest of the codebase needs to find.
 
@@ -274,7 +274,7 @@ assets that override it.
 ## Version notes
 
 - `UCompositeDataTable` has been stable since UE4. The `AppendParentTables`/`RemoveParentTable`
-  runtime API (CompositeDataTable.h:59–62) allows dynamic parent modification, but the comment in
+  runtime API (CompositeDataTable.h:60–63) allows dynamic parent modification, but the comment in
   the header warns this can cause hitches during gameplay.
 - `UDeveloperSettings` is in its own module (`DeveloperSettings`) since UE5; in UE4 it was part
   of `Engine`. Update `Build.cs` accordingly.
@@ -286,19 +286,19 @@ assets that override it.
 ## References & source material
 
 Engine source (UE 5.9, under `Engine/Source/Runtime/`):
-- `Engine/Classes/Engine/DataTable.h` — `FTableRowBase`:33, `UDataTable`:76,
-  `FindRow<T>`:219, `GetAllRows<T>`:199, `ForeachRow<T>`:232,
-  `FDataTableRowHandle`:424, `FDataTableCategoryHandle`:497.
-- `Engine/Classes/Engine/CompositeDataTable.h` — `UCompositeDataTable`:13,
-  `ParentTables`:83, `AppendParentTables`:59.
-- `Engine/Classes/Engine/DataAsset.h` — `UDataAsset`:17, `UPrimaryDataAsset`:47,
-  `GetPrimaryAssetId()`:53.
-- `Engine/Classes/Engine/CurveTable.h` — `UCurveTable`:40, `FindCurve`:131,
-  `FindRichCurve`:150, `FCurveTableRowHandle`:262.
-- `Engine/Classes/Curves/CurveFloat.h` — `FRuntimeFloatCurve`:12,
-  `UCurveFloat`:30, `GetFloatValue`:44.
-- `DeveloperSettings/Public/Engine/DeveloperSettings.h` — `UDeveloperSettings`:23,
-  `GetContainerName`:31, `GetCategoryName`:33, `GetSectionName`:35.
+- `Engine/Classes/Engine/DataTable.h` — `FTableRowBase`:34, `UDataTable`:77,
+  `FindRow<T>`:220, `GetAllRows<T>`:200, `ForeachRow<T>`:233,
+  `FDataTableRowHandle`:425, `FDataTableCategoryHandle`:498.
+- `Engine/Classes/Engine/CompositeDataTable.h` — `UCompositeDataTable`:14,
+  `ParentTables`:84, `AppendParentTables`:60.
+- `Engine/Classes/Engine/DataAsset.h` — `UDataAsset`:18, `UPrimaryDataAsset`:48,
+  `GetPrimaryAssetId()`:54.
+- `Engine/Classes/Engine/CurveTable.h` — `UCurveTable`:41, `FindCurve`:132,
+  `FindRichCurve`:151, `FCurveTableRowHandle`:263.
+- `Engine/Classes/Curves/CurveFloat.h` — `FRuntimeFloatCurve`:13,
+  `UCurveFloat`:31, `GetFloatValue`:45.
+- `DeveloperSettings/Public/Engine/DeveloperSettings.h` — `UDeveloperSettings`:24,
+  `GetContainerName`:32, `GetCategoryName`:34, `GetSectionName`:36.
 
 Official docs (UE 5.8):
 - Data Assets — <https://dev.epicgames.com/documentation/unreal-engine/data-assets-in-unreal-engine>

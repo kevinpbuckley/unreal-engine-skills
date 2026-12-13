@@ -35,13 +35,13 @@ inputs. Hair and Eye models expose strand/limbus-specific inputs.
 
 ## Material domains in depth
 
-`EMaterialDomain` (defined in `Public/MaterialDomain.h`:12) controls what the
+`EMaterialDomain` (defined in `Public/MaterialDomain.h`:13) controls what the
 material is evaluated for:
 
 - **`MD_Surface`** — the default. Evaluated per-pixel on meshes via the G-buffer
   (deferred) or directly (forward). All PBR inputs apply.
 - **`MD_DeferredDecal`** — projected onto surfaces. Blend mode is controlled by
-  `DecalBlendMode` (`Material.h`:490), not `BlendMode`. Decals can write to
+  `DecalBlendMode` (`Material.h`:491), not `BlendMode`. Decals can write to
   specific G-buffer channels.
 - **`MD_LightFunction`** — multiplied into a light's output. Only `Emissive Color`
   is used. Attach to a `ULightComponent` as a light function.
@@ -57,7 +57,7 @@ participates in.
 
 ## Material functions (`UMaterialFunctionInterface`)
 
-A **Material Function** (`Public/Materials/MaterialFunctionInterface.h`:58) is a
+A **Material Function** (`Public/Materials/MaterialFunctionInterface.h`:59) is a
 saved subgraph that appears as a single node in any material graph. Use them to:
 - Share complex node networks (e.g. a triplanar projection, a Fresnel calculation,
   a PBR blend) across many materials.
@@ -70,7 +70,7 @@ Functions expose **FunctionInput** and **FunctionOutput** pins. They are stored 
 graph. The engine ships with a large library of built-in functions (Blends,
 Gradients, Math, Texturing, World Position Offset, etc.).
 
-Source: `Public/Materials/MaterialFunctionInterface.h` — `UMaterialFunctionInterface`:58
+Source: `Public/Materials/MaterialFunctionInterface.h` — `UMaterialFunctionInterface`:59
 (stores the function graph; `GetInputs`, `GetOutputs`).
 
 ## Static Switch parameters

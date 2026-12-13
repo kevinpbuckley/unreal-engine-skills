@@ -178,7 +178,7 @@ AC->PlayQuantized(GetWorld(), Clock, Boundary, {});
 ```
 
 The Quartz subsystem (`UQuartzSubsystem`) lives in the Audio Mixer module.
-`UAudioComponent::PlayQuantized` is declared in `AudioComponent.h`:521.
+`UAudioComponent::PlayQuantized` is declared in `AudioComponent.h`:522.
 
 ## Triggering from gameplay & animation
 
@@ -219,45 +219,45 @@ appropriate steal rule.
   significantly in 5.4–5.5; output watching via `UMetasoundGeneratorHandle`
   was stabilised in 5.4.
 - `EVirtualizationMode::SeekRestart` is experimental as of UE 5.6–5.8
-  (`SoundBase.h`:76).
+  (`SoundBase.h`:77).
 - `FAudioComponentParam` (old named-parameter struct) was deprecated in UE 5.0;
   use `FAudioParameter` / `SetFloatParameter` etc. instead.
 - `OnGeneratorInstanceCreated` / `OnGeneratorInstanceDestroyed` on
   `UMetaSoundSource` deprecated in 5.6; use `OnGeneratorInstanceInfoCreated`
-  / `OnGeneratorInstanceInfoDestroyed` (`MetasoundSource.h`:338–344).
+  / `OnGeneratorInstanceInfoDestroyed` (`MetasoundSource.h`:339–345).
 
 ## References & source material
 
 Engine source (UE 5.9):
-- `Runtime/Engine/Classes/Components/AudioComponent.h` — `UAudioComponent`:167;
-  `Play`:517, `Stop`:583, `FadeIn`:500, `FadeOut`:511, `SetFloatParameter`:548,
-  `SetBoolParameter`:534, `SetIntParameter`:541, `SetWaveParameter`:622,
-  `OnAudioFinished`:456, `GetPlayState`:605, `SetSubmixSend`:644.
+- `Runtime/Engine/Classes/Components/AudioComponent.h` — `UAudioComponent`:168;
+  `Play`:518, `Stop`:584, `FadeIn`:501, `FadeOut`:512, `SetFloatParameter`:549,
+  `SetBoolParameter`:535, `SetIntParameter`:542, `SetWaveParameter`:623,
+  `OnAudioFinished`:457, `GetPlayState`:606, `SetSubmixSend`:645.
 - `Runtime/Engine/Public/Audio/SoundParameterControllerInterface.h` —
-  `ISoundParameterControllerInterface`:24, `SetTriggerParameter`:32.
-- `Runtime/Engine/Classes/Sound/SoundBase.h` — `USoundBase`:108,
-  `SoundClassObject`:117, `AttenuationSettings`:222, `ConcurrencySet`:188,
-  `VirtualizationMode`:170, `EVirtualizationMode`:57, `Duration` (the script-readable length;
+  `ISoundParameterControllerInterface`:25, `SetTriggerParameter`:33.
+- `Runtime/Engine/Classes/Sound/SoundBase.h` — `USoundBase`:109,
+  `SoundClassObject`:118, `AttenuationSettings`:223, `ConcurrencySet`:189,
+  `VirtualizationMode`:171, `EVirtualizationMode`:58, `Duration` (the script-readable length;
   `GetDuration()` is C++ only).
-- `Runtime/Engine/Classes/Sound/SoundWave.h` — `USoundWave`:422 (extends
+- `Runtime/Engine/Classes/Sound/SoundWave.h` — `USoundWave`:423 (extends
   `USoundBase`; leaf asset for raw PCM audio).
-- `Runtime/Engine/Classes/Sound/SoundCue.h` — `USoundCue`:90 (legacy node
+- `Runtime/Engine/Classes/Sound/SoundCue.h` — `USoundCue`:91 (legacy node
   graph over `USoundWave` assets).
-- `Runtime/Engine/Classes/Sound/SoundAttenuation.h` — `USoundAttenuation`:456,
-  `FSoundAttenuationSettings`:148.
-- `Runtime/Engine/Classes/Sound/SoundClass.h` — `USoundClass`, `FSoundClassProperties`:54.
+- `Runtime/Engine/Classes/Sound/SoundAttenuation.h` — `USoundAttenuation`:457,
+  `FSoundAttenuationSettings`:149.
+- `Runtime/Engine/Classes/Sound/SoundClass.h` — `USoundClass`, `FSoundClassProperties`:55.
 - `Runtime/Engine/Classes/Sound/SoundSubmix.h` — `USoundSubmix`, submix effects.
-- `Runtime/Engine/Classes/Sound/SoundConcurrency.h` — `FSoundConcurrencySettings`:74,
-  `EMaxConcurrentResolutionRule`:31.
-- `Runtime/Engine/Classes/Sound/AudioBus.h` — `UAudioBus`, `EAudioBusChannels`:13.
-- `Runtime/Engine/Classes/Kismet/GameplayStatics.h` — `PlaySound2D`:629,
-  `SpawnSound2D`:648, `PlaySoundAtLocation`:681, `SpawnSoundAtLocation`:703,
-  `SpawnSoundAttached`:727.
+- `Runtime/Engine/Classes/Sound/SoundConcurrency.h` — `FSoundConcurrencySettings`:75,
+  `EMaxConcurrentResolutionRule`:32.
+- `Runtime/Engine/Classes/Sound/AudioBus.h` — `UAudioBus`, `EAudioBusChannels`:14.
+- `Runtime/Engine/Classes/Kismet/GameplayStatics.h` — `PlaySound2D`:630,
+  `SpawnSound2D`:649, `PlaySoundAtLocation`:682, `SpawnSoundAtLocation`:704,
+  `SpawnSoundAttached`:728.
 - `Plugins/Runtime/Metasound/Source/MetasoundEngine/Public/MetasoundSource.h` —
-  `UMetaSoundSource`:89, `GetGeneratorForAudioComponent`:326,
-  `OnGeneratorInstanceInfoCreated`:343.
+  `UMetaSoundSource`:90, `GetGeneratorForAudioComponent`:327,
+  `OnGeneratorInstanceInfoCreated`:344.
 - `Plugins/Runtime/Metasound/Source/MetasoundEngine/Public/MetasoundBuilderSubsystem.h`
-  — `UMetaSoundBuilderSubsystem`, `UMetaSoundSourceBuilder`:71.
+  — `UMetaSoundBuilderSubsystem`, `UMetaSoundSourceBuilder`:72.
 
 Official docs (UE 5.8):
 - Working with Audio — <https://dev.epicgames.com/documentation/unreal-engine/working-with-audio-in-unreal-engine>

@@ -10,10 +10,10 @@ naming conventions, and the `UAsyncActionHandleSaveGame` Blueprint async node. G
 
 When you call `SaveGameToSlot`, the chain is:
 
-1. `UGameplayStatics::SaveGameToSlot` (GameplayStatics.h:1116) serializes the `USaveGame` object
+1. `UGameplayStatics::SaveGameToSlot` (GameplayStatics.h:1117) serializes the `USaveGame` object
    into a `TArray<uint8>` using tagged property serialization (FObjectAndNameAsStringProxyArchive
    is **not** used here — all non-transient UPROPERTYs are written).
-2. The byte array is handed to `ISaveGameSystem::SaveGame` (SaveGameSystem.h:52).
+2. The byte array is handed to `ISaveGameSystem::SaveGame` (SaveGameSystem.h:53).
 3. On PC, `FGenericSaveGameSystem` writes it to
    `<Project>/Saved/SaveGames/<SlotName>.sav` (SaveGameSystem.h:151-154).
 4. On console platforms, the engine module for that platform substitutes its own
@@ -40,7 +40,7 @@ bytes, then reconstitutes the `USaveGame` object using the engine's tagged prope
 | `DoesSaveGameExistAsync(...)` | non-blocking existence check |
 | `InitAsync(bUI, PlatformUserId, Callback)` | optional user-login-time initialization |
 
-`FBaseAsyncSaveGameSystem` (SaveGameSystem.h:178) is the preferred base for new platform
+`FBaseAsyncSaveGameSystem` (SaveGameSystem.h:179) is the preferred base for new platform
 implementations: it provides the synchronous wrappers automatically from the async methods.
 
 The async callbacks all marshal back to the game thread before firing. Do not touch gameplay

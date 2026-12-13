@@ -100,14 +100,14 @@ Macro reference (all in `Stats/Stats.h`):
 
 | Macro | Line | Purpose |
 |---|---|---|
-| `DECLARE_STATS_GROUP` | 209 | Group enabled by default |
-| `DECLARE_STATS_GROUP_VERBOSE` | 215 | Group disabled by default |
-| `DECLARE_CYCLE_STAT` | 130 | Cycle counter, file-scoped |
-| `DECLARE_CYCLE_STAT_EXTERN` | 171 | Cycle counter, multi-file |
-| `SCOPE_CYCLE_COUNTER` | 229 | Use a declared cycle stat |
-| `CONDITIONAL_SCOPE_CYCLE_COUNTER` | 235 | Conditional use |
-| `DECLARE_SCOPE_CYCLE_COUNTER` | 221 | Declare + use in one function |
-| `QUICK_SCOPE_CYCLE_COUNTER` | 226 | Temporary, no prior declaration |
+| `DECLARE_STATS_GROUP` | 210 | Group enabled by default |
+| `DECLARE_STATS_GROUP_VERBOSE` | 216 | Group disabled by default |
+| `DECLARE_CYCLE_STAT` | 131 | Cycle counter, file-scoped |
+| `DECLARE_CYCLE_STAT_EXTERN` | 172 | Cycle counter, multi-file |
+| `SCOPE_CYCLE_COUNTER` | 230 | Use a declared cycle stat |
+| `CONDITIONAL_SCOPE_CYCLE_COUNTER` | 236 | Conditional use |
+| `DECLARE_SCOPE_CYCLE_COUNTER` | 222 | Declare + use in one function |
+| `QUICK_SCOPE_CYCLE_COUNTER` | 227 | Temporary, no prior declaration |
 
 ## Stat file capture (legacy)
 

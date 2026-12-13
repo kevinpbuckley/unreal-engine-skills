@@ -40,7 +40,7 @@ Practical consequences:
 
 ### Invalidation Box
 
-`UInvalidationBox` (`Components/InvalidationBox.h`:19, `SetCanCache`:44) caches the
+`UInvalidationBox` (`Components/InvalidationBox.h`:20, `SetCanCache`:45) caches the
 rendered output of its child subtree; nothing under it is repainted until a child
 invalidates. Use around complex subtrees that change rarely (a stats panel, a settings
 page, a minimap frame). First tool to reach for — cheap, low memory, no visual change.
@@ -50,7 +50,7 @@ page, a minimap frame). First tool to reach for — cheap, low memory, no visual
 A widget that changes every frame (an ammo counter, a timer) defeats caching — it would
 invalidate its Invalidation Box constantly and pay caching overhead for nothing. Mark it
 **Is Volatile** (Details → Performance) or call `ForceVolatile(true)` in C++
-(`Components/Widget.h`:620, `bIsVolatile`:388). Volatile widgets skip paint caching but
+(`Components/Widget.h`:621, `bIsVolatile`:389). Volatile widgets skip paint caching but
 keep cached layout — geometry is recomputed each frame, layout is not.
 
 ### Global invalidation
@@ -62,15 +62,15 @@ negate it.
 
 ### Retainer Box
 
-`URetainerBox` (`Components/RetainerBox.h`:26) renders its children into a render target,
+`URetainerBox` (`Components/RetainerBox.h`:27) renders its children into a render target,
 then draws that texture. Two modes (constructor-time, not runtime-switchable):
-- **RenderOnInvalidation** (`RetainerBox.h`:42) — re-render only when a child invalidates.
-- **RenderOnPhase** (`RetainerBox.h`:49, `Phase`:60, `PhaseCount`:72) — re-render every
+- **RenderOnInvalidation** (`RetainerBox.h`:43) — re-render only when a child invalidates.
+- **RenderOnPhase** (`RetainerBox.h`:50, `Phase`:61, `PhaseCount`:73) — re-render every
   Nth frame; `PhaseCount=2, Phase=0` renders on even frames. Spread several retainers
   across phases to stagger their cost.
 
 Costs more memory than an Invalidation Box (a render target per retainer) — use it only
-after invalidation boxes aren't enough. Bonus: `GetEffectMaterial()` (`RetainerBox.h`:92)
+after invalidation boxes aren't enough. Bonus: `GetEffectMaterial()` (`RetainerBox.h`:93)
 lets you apply a material to the whole flattened subtree (desaturate a paused HUD, etc.).
 
 ## Event-driven updates — never property bindings
@@ -112,13 +112,13 @@ Timers, delegates, and animations cover almost every "per-frame" need.
 Creating and destroying `UUserWidget`s churns UObjects *and* their Slate trees. For
 dynamic lists/entries:
 
-- **`UListView` / `UTileView` / `UTreeView`** (`Components/ListView.h`:46,
-  `Components/ListViewBase.h`:592) — virtualized *and* pooled: only visible rows have
+- **`UListView` / `UTileView` / `UTreeView`** (`Components/ListView.h`:47,
+  `Components/ListViewBase.h`:593) — virtualized *and* pooled: only visible rows have
   live widgets, and rows are recycled as you scroll. Always the first choice for 20+
   items. Entry widgets implement `IUserObjectListEntry`; treat entries as views over
   their item object — reset all state in `OnListItemObjectSet`, because the widget you
   receive is recycled, not fresh.
-- **`FUserWidgetPool`** (`Blueprint/UserWidgetPool.h`:26) — the engine's pooling helper
+- **`FUserWidgetPool`** (`Blueprint/UserWidgetPool.h`:27) — the engine's pooling helper
   for everything else (damage numbers, markers, notifications):
 
 ```cpp
@@ -130,8 +130,8 @@ UDamageNumberWidget* Marker = MarkerPool.GetOrCreateInstance<UDamageNumberWidget
 MarkerPool.Release(Marker);   // back to the pool, Slate widget kept for reuse
 ```
 
-Key API: `GetOrCreateInstance` (`UserWidgetPool.h`:59), `Release`:79, `ReleaseAll`:85,
-`ResetPool`:88. **Gotcha:** call `ReleaseAllSlateResources()` (`UserWidgetPool.h`:97)
+Key API: `GetOrCreateInstance` (`UserWidgetPool.h`:60), `Release`:80, `ReleaseAll`:86,
+`ResetPool`:89. **Gotcha:** call `ReleaseAllSlateResources()` (`UserWidgetPool.h`:98)
 from the owning widget's `ReleaseSlateResources` override, or the pool's cached
 `SObjectWidget`s keep the UUserWidgets alive in a circular reference (leak).
 `NativeConstruct`/`NativeDestruct` fire as pooled instances are activated/released.
@@ -194,13 +194,13 @@ batching across the whole screen.
 
 ### Other layout rules
 
-- **`USpacer` (`Components/Spacer.h`:19) over `USizeBox` for raw spacing** — a Spacer is
-  just desired-size; a Size Box (`Components/SizeBox.h`:21) adds override/clamp logic and
+- **`USpacer` (`Components/Spacer.h`:20) over `USizeBox` for raw spacing** — a Spacer is
+  just desired-size; a Size Box (`Components/SizeBox.h`:22) adds override/clamp logic and
   is significantly more expensive.
-- **Never combine a Scale Box with a Size Box** (`Components/ScaleBox.h`:21) — the two
+- **Never combine a Scale Box with a Size Box** (`Components/ScaleBox.h`:22) — the two
   fight over desired size and can flip-flop layout every frame (a permanent Layout
   invalidation). Let content size itself, or pick one.
-- **Rich Text sparingly** — `URichTextBlock` (`Components/RichTextBlock.h`:39) runs a
+- **Rich Text sparingly** — `URichTextBlock` (`Components/RichTextBlock.h`:40) runs a
   parser + decorator framework and is far more expensive than `UTextBlock`. If you only
   need a second color/size, use a separate styled TextBlock.
 
@@ -226,7 +226,7 @@ Cheapest to most expensive — always pick the highest tier that can express the
 `UWidgetComponent` renders a full widget tree to its own render target per component —
 fine for a handful of interaction prompts, wrong for hundreds of nameplates/health bars
 (memory + per-target rendering). For mass in-world indicators use **`SMeshWidget`**
-(`Slate/SMeshWidget.h`:23) — instanced mesh rendering of UI elements in a single draw
+(`Slate/SMeshWidget.h`:24) — instanced mesh rendering of UI elements in a single draw
 call — or project world positions and draw pooled widgets in the HUD layer.
 
 ## Profiling toolbox
@@ -256,22 +256,22 @@ widget/subtree → fix with the rules above → re-measure.
 ## Sources
 
 Engine source (UE 5.9, under `Engine/Source/Runtime/UMG/Public/`):
-- `Components/InvalidationBox.h` — `UInvalidationBox`:19,
-  `GetCanCache`:37, `SetCanCache`:44.
-- `Components/RetainerBox.h` — `URetainerBox`:26,
-  `RenderOnInvalidation`:42, `RenderOnPhase`:49, `Phase`:60, `PhaseCount`:72,
-  `GetEffectMaterial`:92.
-- `Components/Widget.h` — `bIsVolatile`:388, `ForceVolatile`:620.
-- `Blueprint/UserWidgetPool.h` — `FUserWidgetPool`:26,
-  `GetOrCreateInstance`:59, `Release`:79, `ReleaseAll`:85, `ResetPool`:88,
-  `ReleaseInactiveSlateResources`:91, `ReleaseAllSlateResources`:97.
-- `Components/ListView.h` — `UListView`:46.
-- `Components/ListViewBase.h` — `UListViewBase`:592.
-- `Components/Spacer.h` — `USpacer`:19.
-- `Components/SizeBox.h` — `USizeBox`:21.
-- `Components/ScaleBox.h` — `UScaleBox`:21.
-- `Components/RichTextBlock.h` — `URichTextBlock`:39.
-- `Slate/SMeshWidget.h` — `SMeshWidget`:23.
+- `Components/InvalidationBox.h` — `UInvalidationBox`:20,
+  `GetCanCache`:38, `SetCanCache`:45.
+- `Components/RetainerBox.h` — `URetainerBox`:27,
+  `RenderOnInvalidation`:43, `RenderOnPhase`:50, `Phase`:61, `PhaseCount`:73,
+  `GetEffectMaterial`:93.
+- `Components/Widget.h` — `bIsVolatile`:389, `ForceVolatile`:621.
+- `Blueprint/UserWidgetPool.h` — `FUserWidgetPool`:27,
+  `GetOrCreateInstance`:60, `Release`:80, `ReleaseAll`:86, `ResetPool`:89,
+  `ReleaseInactiveSlateResources`:92, `ReleaseAllSlateResources`:98.
+- `Components/ListView.h` — `UListView`:47.
+- `Components/ListViewBase.h` — `UListViewBase`:593.
+- `Components/Spacer.h` — `USpacer`:20.
+- `Components/SizeBox.h` — `USizeBox`:22.
+- `Components/ScaleBox.h` — `UScaleBox`:22.
+- `Components/RichTextBlock.h` — `URichTextBlock`:40.
+- `Slate/SMeshWidget.h` — `SMeshWidget`:24.
 
 Official docs (verified):
 - UMG Best Practices —

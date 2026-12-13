@@ -18,24 +18,24 @@ become visible on the render thread at the next frame boundary.
 
 ```cpp
 // Scalar (float)
-void SetScalarParameterValue(FName ParameterName, float Value);          // :24
-void SetScalarParameterValueByInfo(                                       // :28
+void SetScalarParameterValue(FName ParameterName, float Value);          // :25
+void SetScalarParameterValueByInfo(                                       // :29
     const FMaterialParameterInfo& ParameterInfo, float Value);
 
 // Vector (FLinearColor / 4 floats)
-void SetVectorParameterValue(FName ParameterName, FLinearColor Value);   // :109
+void SetVectorParameterValue(FName ParameterName, FLinearColor Value);   // :110
 void SetVectorParameterValue(FName ParameterName, const FVector& Value); // inline
 void SetVectorParameterValue(FName ParameterName, const FVector4& Value);// inline
-void SetVectorParameterValueByInfo(                                       // :121
+void SetVectorParameterValueByInfo(                                       // :122
     const FMaterialParameterInfo& ParameterInfo, FLinearColor Value);
 
 // Texture
-void SetTextureParameterValue(FName ParameterName, UTexture* Value);     // :65
-void SetTextureParameterValueByInfo(                                      // :69
+void SetTextureParameterValue(FName ParameterName, UTexture* Value);     // :66
+void SetTextureParameterValueByInfo(                                      // :70
     const FMaterialParameterInfo& ParameterInfo, UTexture* Value);
 
 // Double-precision vector (for materials using LWC coordinates)
-void SetDoubleVectorParameterValue(FName ParameterName, FVector4 Value); // :117
+void SetDoubleVectorParameterValue(FName ParameterName, FVector4 Value); // :118
 ```
 
 Line numbers reference `MaterialInstanceDynamic.h` in UE 5.8.
@@ -43,9 +43,9 @@ Line numbers reference `MaterialInstanceDynamic.h` in UE 5.8.
 ### Parameter getters
 
 ```cpp
-float K2_GetScalarParameterValue(FName ParameterName);                   // :57
-FLinearColor K2_GetVectorParameterValue(FName ParameterName);            // :128
-UTexture* K2_GetTextureParameterValue(FName ParameterName);              // :85
+float K2_GetScalarParameterValue(FName ParameterName);                   // :58
+FLinearColor K2_GetVectorParameterValue(FName ParameterName);            // :129
+UTexture* K2_GetTextureParameterValue(FName ParameterName);              // :86
 ```
 
 The `K2_` prefix indicates Blueprint-callable variants. In C++ you can call
@@ -55,17 +55,17 @@ them directly by name.
 
 ```cpp
 // Create a standalone MID (does not assign to a component slot):
-static UMaterialInstanceDynamic* Create(                                 // :176
+static UMaterialInstanceDynamic* Create(                                 // :177
     UMaterialInterface* ParentMaterial, UObject* InOuter,
     FName Name = NAME_None);
 
 // Fast copy of scalar+vector from another MID or material interface:
-void CopyScalarAndVectorParameters(                                       // :202
+void CopyScalarAndVectorParameters(                                       // :203
     const UMaterialInterface& SourceMaterialToCopyFrom,
     EShaderPlatform ShaderPlatform);
 
 // Remove all overridden parameters:
-void ClearParameterValues();                                              // :187
+void ClearParameterValues();                                              // :188
 ```
 
 `CopyScalarAndVectorParameters` is the preferred way to snapshot parameter state
@@ -77,7 +77,7 @@ version.
 
 ```cpp
 // Lerp scalar and vector parameters between two material instances:
-void K2_InterpolateMaterialInstanceParams(                                // :144
+void K2_InterpolateMaterialInstanceParams(                                // :145
     UMaterialInstance* SourceA, UMaterialInstance* SourceB, float Alpha);
 ```
 
@@ -130,7 +130,7 @@ starting parent (can be `nullptr` to use the slot's current material).
 UMaterialInstanceDynamic* MID =
     UMaterialInstanceDynamic::Create(BaseMat, this);
 // … configure parameters …
-Mesh->SetMaterial(SlotIndex, MID);   // PrimitiveComponent.h:1604
+Mesh->SetMaterial(SlotIndex, MID);   // PrimitiveComponent.h:1605
 ```
 
 Use this when you need to configure parameters before the MID is visible on a
@@ -149,21 +149,21 @@ runtime.
 
 ## UMaterialParameterCollection — C++ runtime update
 
-`UKismetMaterialLibrary` (`Classes/Kismet/KismetMaterialLibrary.h`:22) exposes
+`UKismetMaterialLibrary` (`Classes/Kismet/KismetMaterialLibrary.h`:23) exposes
 collection parameter updates to both C++ and Blueprint.
 
 ```cpp
 #include "Kismet/KismetMaterialLibrary.h"
 
 // Set a scalar parameter in a collection:
-UKismetMaterialLibrary::SetScalarParameterValue(  // :30
+UKismetMaterialLibrary::SetScalarParameterValue(  // :31
     WorldContextObject,
     WetnessCollection,          // UPROPERTY TObjectPtr<UMaterialParameterCollection>
     TEXT("GlobalWetness"),
     0.85f);
 
 // Set a vector parameter:
-UKismetMaterialLibrary::SetVectorParameterValue(  // :34
+UKismetMaterialLibrary::SetVectorParameterValue(  // :35
     WorldContextObject,
     TODCollection,
     TEXT("SkyColor"),

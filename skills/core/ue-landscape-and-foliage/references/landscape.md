@@ -37,7 +37,7 @@ grayscale PNG, `.r8`, `.r16`, or `.raw` with companion JSON (width/height/bpp).
 ALandscape : ALandscapeProxy : APartitionActor
 ```
 
-`ALandscapeProxy` (abstract, `LandscapeProxy.h`:450) is the runtime class. All streaming
+`ALandscapeProxy` (abstract, `LandscapeProxy.h`:451) is the runtime class. All streaming
 landscape cells are `ALandscapeStreamingProxy` instances pointing back to their parent
 `ALandscape` via `LandscapeGuid`. The proxy holds:
 
@@ -49,7 +49,7 @@ landscape cells are `ALandscapeStreamingProxy` instances pointing back to their 
   runtime; required if you modify landscape material parameters from code.
 - `bUsedForNavigation` — opt out for distant/background landscapes to avoid navmesh cost.
 
-`ULandscapeComponent` (`LandscapeComponent.h`:431) extends `UPrimitiveComponent`. It owns
+`ULandscapeComponent` (`LandscapeComponent.h`:432) extends `UPrimitiveComponent`. It owns
 the heightmap texture and weightmap textures for its tile of terrain, drives the LOD
 selection per-component, and contributes to the landscape's collision.
 
@@ -58,7 +58,7 @@ selection per-component, and contributes to the landscape's collision.
 A landscape material uses one or more `LandscapeLayerBlend` material nodes, each referencing
 a named layer. For each such layer:
 
-1. Create a `ULandscapeLayerInfoObject` data asset (`LandscapeLayerInfoObject.h`:59).
+1. Create a `ULandscapeLayerInfoObject` data asset (`LandscapeLayerInfoObject.h`:60).
    - Assign a `UPhysicalMaterial` (optional) for surface-type queries at runtime.
    - `Hardness` influences paint blending; `bNoWeightBlend` forces binary 0/1 weight.
 2. Open the landscape's **Target Layers** panel and assign the created asset to the matching
@@ -87,8 +87,8 @@ Blueprint brushes provide a C++/Blueprint hook (`AddBrushToLayer`, `RemoveBrush`
 
 ## Landscape splines
 
-`ALandscapeSplineActor` (`LandscapeSplineActor.h`:14) owns a `ULandscapeSplinesComponent`
-(forward-declared in `LandscapeProxy.h`:38 as `SplineComponent`). Splines consist of:
+`ALandscapeSplineActor` (`LandscapeSplineActor.h`:15) owns a `ULandscapeSplinesComponent`
+(forward-declared in `LandscapeProxy.h`:39 as `SplineComponent`). Splines consist of:
 
 - `ULandscapeSplineControlPoint` — a positioned point with tangent handles.
 - `ULandscapeSplineSegment` — connects two control points; stores the painted falloff shape.
@@ -117,28 +117,67 @@ Caveats:
 
 ## Runtime C++ queries
 
-Direct landscape data access from gameplay code uses `ULandscapeInfo`, retrieved via
-`ALandscapeProxy::GetLandscapeInfo()` or the `ULandscapeInfoMap` subsystem.
+`ULandscapeInfo` indexes one landscape's components. Get it from
+`ALandscapeProxy::GetLandscapeInfo()` (`LandscapeProxy.h`:1244), or for a whole world from
+`ULandscapeInfoMap::GetLandscapeInfoMap(World)` (`LandscapeInfoMap.h`:38; a plain `UObject`,
+not a subsystem). Neither `ULandscapeInfo` nor `ALandscapeProxy` has a function that returns
+a paint layer weight at a location. The height comes from the proxy and works in a game
+build; a layer weight comes from the `ULandscapeComponent` under the location, and only in
+the editor.
 
 ```cpp
-// Querying landscape height and layer weight at a world location (editor/runtime):
 if (ALandscapeProxy* Proxy = Cast<ALandscapeProxy>(LandscapeActor))
 {
-    ULandscapeInfo* Info = Proxy->GetLandscapeInfo();
-    if (Info)
+    // Height: editor and game builds, answered by collision. World Z, unset off the landscape.
+    const TOptional<float> HeightZ = Proxy->GetHeightAtLocation(WorldLoc);
+
+#if WITH_EDITOR
+    // Layer weight: ULandscapeComponent::GetLayerWeightAtLocation is declared inside
+    // #if WITH_EDITOR, so this block does not compile in a game build.
+    if (const ULandscapeInfo* Info = Proxy->GetLandscapeInfo())
     {
-        // Height query requires landscape coord conversion:
-        FVector LandscapePos = Proxy->LandscapeActorToWorld().InverseTransformPosition(WorldLoc);
-        // Layer weight sampling requires ULandscapeInfo::GetLayerWeightAtLocation
-        // (available in editor; limited at runtime without cook-time bake).
-        float Weight = Info->GetLayerWeightAtLocation(WorldLoc, LayerInfoObj);
+        // Find the component under the location the way GetHeightAtLocation does.
+        const FVector Local = Proxy->LandscapeActorToWorld().InverseTransformPosition(WorldLoc);
+        const FIntPoint Key(FMath::FloorToInt32(Local.X / Proxy->ComponentSizeQuads),
+                            FMath::FloorToInt32(Local.Y / Proxy->ComponentSizeQuads));
+        if (ULandscapeComponent* Comp = Info->XYtoComponentMap.FindRef(Key))   // editor-only map
+        {
+            const float Weight = Comp->GetLayerWeightAtLocation(WorldLoc, LayerInfoObj);   // 0..1
+        }
     }
+#endif
 }
 ```
 
-For pure runtime slope/height queries (without editor-only APIs), trace against the
-landscape's collision (a `ULandscapeHeightfieldCollisionComponent`) using
-`GetWorld()->LineTraceSingleByChannel`.
+- `float ULandscapeComponent::GetLayerWeightAtLocation(const FVector& InLocation,
+  ULandscapeLayerInfoObject* LayerInfo, TArray<uint8>* LayerCache = NULL, bool
+  bUseEditingWeightmap = false)` (`LandscapeComponent.h`:1263, inside the `WITH_EDITOR` block;
+  body in `Private/LandscapeEdit.cpp`:2854). It takes a world location, blends the four
+  nearest weightmap samples and returns 0..1. It returns 0 when the component has no data for
+  that layer and when the location is not on that component, so a 0 from the wrong component
+  looks like an unpainted layer: pick the component first. For many samples on one component,
+  pass an empty `TArray<uint8>` as `LayerCache`: the first call fills it with that layer's
+  weightmap, so keep one cache per component and layer.
+- `ULandscapeInfo::XYtoComponentMap` (`LandscapeInfo.h`:191) is commented "valid in editor
+  only"; its key is the component's section base divided by `ComponentSizeQuads`
+  (`LandscapeProxy.h`:925). `XYtoCollisionComponentMap` (:193) is valid in a game too, and from
+  a collision component (for example a trace hit)
+  `ULandscapeHeightfieldCollisionComponent::GetRenderComponent()`
+  (`LandscapeHeightfieldCollisionComponent.h`:107) gives the matching `ULandscapeComponent`.
+- From Blueprint or editor Python, the component's `EditorGetPaintLayerWeightAtLocation(Location,
+  PaintLayer)` (`LandscapeComponent.h`:1023) and `EditorGetPaintLayerWeightByNameAtLocation(
+  Location, PaintLayerName)` (:1027) wrap the same call. Both return 0 in a game build
+  (`Private/LandscapeBlueprintSupport.cpp`:123, :112).
+- **In a game build there is no weightmap query.** Ask for the surface instead:
+  `ALandscapeProxy::GetPhysicalMaterialAtLocation(Location)` (`LandscapeProxy.h`:1102), or the
+  physical material of a trace hit. Collision stores the physical material of the dominant
+  layer at each vertex (`Private/LandscapeCollision.cpp`:1290), so give each layer info its
+  own physical material. If gameplay needs real weights, bake them into your own data in the
+  editor.
+
+For slope at run time, trace against the landscape's collision (a
+`ULandscapeHeightfieldCollisionComponent`) with `GetWorld()->LineTraceSingleByChannel` and
+read the hit normal.
 
 ## Height queries and what they see
 
@@ -182,16 +221,19 @@ surface: see [grounding-cliffs-and-rocks.md](grounding-cliffs-and-rocks.md).
 ## Key source paths (UE 5.9)
 
 All under `Engine/Source/Runtime/Landscape/Classes/`:
-- `Landscape.h` — `ALandscape`:276
-- `LandscapeProxy.h` — `ALandscapeProxy`:450; key fields at lines 491, 604, 682, 924–930;
+- `Landscape.h` — `ALandscape`:277
+- `LandscapeProxy.h` — `ALandscapeProxy`:451; key fields at lines 492, 605, 683, 925–931;
   `CollisionMipLevel`:848, `BodyInstance`:856, `bBakeMaterialPositionOffsetIntoCollision`:870,
-  `GetHeightAtLocation`:1101
+  `GetHeightAtLocation`:1101, `GetPhysicalMaterialAtLocation`:1102, `GetLandscapeInfo`:1244
 - `LandscapeHeightfieldCollisionComponent.h` — `EHeightfieldSource`:33,
   `ULandscapeHeightfieldCollisionComponent`:42, `GetHeight`:361
-- `LandscapeComponent.h` — `ULandscapeComponent`:431
-- `LandscapeLayerInfoObject.h` — `ULandscapeLayerInfoObject`:59
-- `LandscapeSplineActor.h` — `ALandscapeSplineActor`:14
-- `LandscapeInfo.h` — `ULandscapeInfo`
+- `LandscapeComponent.h` — `ULandscapeComponent`:432, `GetLayerWeightAtLocation`:1263
+  (`WITH_EDITOR` only), `EditorGetPaintLayerWeightAtLocation`:1023
+- `LandscapeLayerInfoObject.h` — `ULandscapeLayerInfoObject`:60
+- `LandscapeSplineActor.h` — `ALandscapeSplineActor`:15
+- `LandscapeInfo.h` — `ULandscapeInfo`, `XYtoComponentMap`:191 (editor only),
+  `XYtoCollisionComponentMap`:193
+- `LandscapeInfoMap.h` — `ULandscapeInfoMap::GetLandscapeInfoMap`:38
 - `LandscapeGrassType.h` — `ULandscapeGrassType`
 - `LandscapeNaniteComponent.h` — `ULandscapeNaniteComponent`
 
@@ -200,3 +242,6 @@ Under `Engine/Source/Runtime/Landscape/Private/`:
   `ULandscapeHeightfieldCollisionComponent::GetHeight`:2535, collision profile:2506
 - `Landscape.cpp` — render component `NoCollision`:319, proxy `BodyInstance` default:1783,
   Nanite components `NoCollision`:7345
+- `LandscapeEdit.cpp` — `ULandscapeComponent::GetLayerWeightAtLocation`:2854
+- `LandscapeBlueprintSupport.cpp` — `EditorGetPaintLayerWeightByNameAtLocation`:112,
+  `EditorGetPaintLayerWeightAtLocation`:123

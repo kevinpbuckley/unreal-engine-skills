@@ -91,7 +91,7 @@ if (Src->IsStreamingCompleted())
 ```
 
 Source: `Runtime/Engine/Classes/Components/WorldPartitionStreamingSourceComponent.h`:
-`EnableStreamingSource`:28, `DisableStreamingSource`:32, `IsStreamingCompleted`:44.
+`EnableStreamingSource`:29, `DisableStreamingSource`:33, `IsStreamingCompleted`:45.
 
 ### Checking WP state in C++
 
@@ -103,7 +103,7 @@ if (UWorldPartition* WP = GetWorld()->GetWorldPartition())
 UDataLayerManager* DLM = GetWorld()->GetDataLayerManager(); // null for non-WP worlds
 ```
 
-Source: `Runtime/Engine/Classes/Engine/World.h`:2956 (`GetWorldPartition`), :2963 (`GetDataLayerManager`).
+Source: `Runtime/Engine/Classes/Engine/World.h`:2957 (`GetWorldPartition`), :2964 (`GetDataLayerManager`).
 
 ## Data Layers
 
@@ -131,7 +131,7 @@ if (DLM)
 ```
 
 `EDataLayerRuntimeState` values: `Unloaded`, `Loaded`, `Activated`
-(`Runtime/Engine/Public/WorldPartition/DataLayer/DataLayerInstance.h`:23).
+(`Runtime/Engine/Public/WorldPartition/DataLayer/DataLayerInstance.h`:24).
 
 `UDataLayerSubsystem` exists for Blueprint compatibility but is deprecated since 5.3.
 Prefer `UDataLayerManager` in new C++ code.
@@ -154,8 +154,8 @@ Both types participate in World Partition Data Layers: actors inside the Level I
 inherit the Data Layer assigned to the Level Instance Actor.
 
 Source:
-- `Runtime/Engine/Public/LevelInstance/LevelInstanceActor.h`:18 — `ALevelInstance`
-- `Runtime/Engine/Public/PackedLevelActor/PackedLevelActor.h`:25 — `APackedLevelActor`
+- `Runtime/Engine/Public/LevelInstance/LevelInstanceActor.h`:19 — `ALevelInstance`
+- `Runtime/Engine/Public/PackedLevelActor/PackedLevelActor.h`:26 — `APackedLevelActor`
 
 See [references/level-instances.md](references/level-instances.md) for runtime-behavior
 differences, in-context editing workflow, and property overrides.
@@ -172,7 +172,7 @@ With World Partition enabled, every actor is serialized to its own file under
 - Non-OFPA actors inside a Level Instance fall back to Level Streaming mode at runtime.
 
 OFPA is enabled automatically with World Partition; set `bUseExternalActors = true`
-(`Runtime/Engine/Classes/Engine/Level.h`:445) to enable it on a non-partitioned level.
+(`Runtime/Engine/Classes/Engine/Level.h`:446) to enable it on a non-partitioned level.
 
 ## Legacy sublevel streaming
 
@@ -190,13 +190,13 @@ UGameplayStatics::UnloadStreamLevel(this, TEXT("Zone_Forest"),
     FLatentActionInfo(), /*bShouldBlockOnUnload*/ false);
 ```
 
-Source: `Runtime/Engine/Classes/Kismet/GameplayStatics.h`:306 (`LoadStreamLevel`), :314 (`UnloadStreamLevel`).
+Source: `Runtime/Engine/Classes/Kismet/GameplayStatics.h`:307 (`LoadStreamLevel`), :315 (`UnloadStreamLevel`).
 
 **Level Streaming Volumes** (`ALevelStreamingVolume`) trigger load/unload automatically
 when the player enters/exits; wired via the Levels window. Best for smaller games with
 discrete zones.
 
-`ULevelStreaming` (`Runtime/Engine/Classes/Engine/LevelStreaming.h`:138) is the underlying
+`ULevelStreaming` (`Runtime/Engine/Classes/Engine/LevelStreaming.h`:139) is the underlying
 object that tracks each sublevel's load state; `UWorld::StreamingLevels` holds the array.
 
 See [references/world-partition-streaming.md](references/world-partition-streaming.md) for
@@ -244,20 +244,20 @@ streaming.
 ## References & source material
 
 Engine source (UE 5.9, `Engine/Source/`):
-- `Runtime/Engine/Classes/Engine/World.h`:930 — `UWorld`; :952 `PersistentLevel`;
-  :1000 `StreamingLevels`; :2956 `GetWorldPartition`; :2964 `GetDataLayerManager`.
-- `Runtime/Engine/Classes/Engine/Level.h`:419 — `ULevel`; :445 `bUseExternalActors` (OFPA).
-- `Runtime/Engine/Classes/Engine/LevelStreaming.h`:138 — `ULevelStreaming`.
-- `Runtime/Engine/Classes/Kismet/GameplayStatics.h`:306 — `LoadStreamLevel`; :314 `UnloadStreamLevel`.
-- `Runtime/Engine/Public/WorldPartition/WorldPartition.h`:152 — `UWorldPartition`.
-- `Runtime/Engine/Public/WorldPartition/WorldPartitionSubsystem.h`:96 — `UWorldPartitionSubsystem`.
-- `Runtime/Engine/Public/WorldPartition/DataLayer/DataLayerAsset.h`:29 — `UDataLayerAsset`.
-- `Runtime/Engine/Public/WorldPartition/DataLayer/DataLayerInstance.h`:59 — `UDataLayerInstance`; :23 `EDataLayerRuntimeState`.
-- `Runtime/Engine/Public/WorldPartition/DataLayer/DataLayerManager.h`:46 — `UDataLayerManager`; :82 `SetDataLayerInstanceRuntimeState`.
-- `Runtime/Engine/Public/WorldPartition/DataLayer/DataLayerSubsystem.h`:26 — `UDataLayerSubsystem` (deprecated 5.3).
-- `Runtime/Engine/Classes/Components/WorldPartitionStreamingSourceComponent.h`:16 — `UWorldPartitionStreamingSourceComponent`.
-- `Runtime/Engine/Public/LevelInstance/LevelInstanceActor.h`:18 — `ALevelInstance`.
-- `Runtime/Engine/Public/PackedLevelActor/PackedLevelActor.h`:25 — `APackedLevelActor`.
+- `Runtime/Engine/Classes/Engine/World.h`:931 — `UWorld`; :953 `PersistentLevel`;
+  :1001 `StreamingLevels`; :2957 `GetWorldPartition`; :2965 `GetDataLayerManager`.
+- `Runtime/Engine/Classes/Engine/Level.h`:420 — `ULevel`; :446 `bUseExternalActors` (OFPA).
+- `Runtime/Engine/Classes/Engine/LevelStreaming.h`:139 — `ULevelStreaming`.
+- `Runtime/Engine/Classes/Kismet/GameplayStatics.h`:307 — `LoadStreamLevel`; :315 `UnloadStreamLevel`.
+- `Runtime/Engine/Public/WorldPartition/WorldPartition.h`:153 — `UWorldPartition`.
+- `Runtime/Engine/Public/WorldPartition/WorldPartitionSubsystem.h`:98 — `UWorldPartitionSubsystem`.
+- `Runtime/Engine/Public/WorldPartition/DataLayer/DataLayerAsset.h`:30 — `UDataLayerAsset`.
+- `Runtime/Engine/Public/WorldPartition/DataLayer/DataLayerInstance.h`:60 — `UDataLayerInstance`; :24 `EDataLayerRuntimeState`.
+- `Runtime/Engine/Public/WorldPartition/DataLayer/DataLayerManager.h`:47 — `UDataLayerManager`; :83 `SetDataLayerInstanceRuntimeState`.
+- `Runtime/Engine/Public/WorldPartition/DataLayer/DataLayerSubsystem.h`:27 — `UDataLayerSubsystem` (deprecated 5.3).
+- `Runtime/Engine/Classes/Components/WorldPartitionStreamingSourceComponent.h`:17 — `UWorldPartitionStreamingSourceComponent`.
+- `Runtime/Engine/Public/LevelInstance/LevelInstanceActor.h`:19 — `ALevelInstance`.
+- `Runtime/Engine/Public/PackedLevelActor/PackedLevelActor.h`:26 — `APackedLevelActor`.
 
 Official docs (UE 5.8, all fetched and confirmed):
 - World Partition — <https://dev.epicgames.com/documentation/unreal-engine/world-partition-in-unreal-engine>

@@ -23,7 +23,7 @@ UBlueprint
 
 ## `UEditorUtilityWidget` — dockable editor panels
 
-**Source:** `Engine/Source/Editor/Blutility/Classes/EditorUtilityWidget.h:27`  
+**Source:** `Engine/Source/Editor/Blutility/Classes/EditorUtilityWidget.h:28`  
 **Module:** `Blutility`  
 **Base:** `UUserWidget`
 
@@ -36,13 +36,13 @@ Key members:
 
 | Member | Location | Notes |
 |---|---|---|
-| `Run()` | :34 | `BlueprintImplementableEvent`; called when auto-run or `bAutoRunDefaultAction` fires |
-| `TabDisplayName` | :74 | `UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)` — the panel's tab label |
-| `HelpText` | :77 | Shown in the tab's tooltip |
-| `FindChildWidgetByName(Name)` | :44 | Find a named widget in this utility's hierarchy |
-| `NativeOnInitialized()` | :70 | Override to fire an OnEditorToolStarted event |
+| `Run()` | :35 | `BlueprintImplementableEvent`; called when auto-run or `bAutoRunDefaultAction` fires |
+| `TabDisplayName` | :75 | `UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)` — the panel's tab label |
+| `HelpText` | :78 | Shown in the tab's tooltip |
+| `FindChildWidgetByName(Name)` | :45 | Find a named widget in this utility's hierarchy |
+| `NativeOnInitialized()` | :71 | Override to fire an OnEditorToolStarted event |
 
-**Asset:** `UEditorUtilityWidgetBlueprint` (`:39` of `Classes/EditorUtilityWidgetBlueprint.h`)
+**Asset:** `UEditorUtilityWidgetBlueprint` (`:40` of `Classes/EditorUtilityWidgetBlueprint.h`)
 is the `.uasset` that generates the widget. It inherits `UWidgetBlueprint` and adds the
 tab-spawning plumbing used by `UEditorUtilitySubsystem`.
 
@@ -74,13 +74,13 @@ void UMyEditorModule::OpenMyTool()
 
 ## `UEditorUtilityObject` — no-UI utilities
 
-**Source:** `Engine/Source/Editor/Blutility/Classes/EditorUtilityObject.h:20`
+**Source:** `Engine/Source/Editor/Blutility/Classes/EditorUtilityObject.h:21`
 
 A plain `UObject` subclass that can be created as a Blueprint and run by the editor. Does
 not produce a visible panel. Use for headless automation triggered from the right-click
 menu, from Python, or at startup.
 
-`bRunEditorUtilityOnStartup` (`:41`): if `true` in class defaults, the editor runs this
+`bRunEditorUtilityOnStartup` (`:42`): if `true` in class defaults, the editor runs this
 object automatically after asset discovery completes (post-plugin-loading startup phase).
 
 Run programmatically:
@@ -93,7 +93,7 @@ EUS->TryRun(MyUtilityObjectInstance);   // dispatches the Run() event
 
 ## `UAssetActionUtility` — Content Browser scripted actions
 
-**Source:** `Engine/Source/Editor/Blutility/Classes/AssetActionUtility.h:60`  
+**Source:** `Engine/Source/Editor/Blutility/Classes/AssetActionUtility.h:61`  
 **Base:** `UEditorUtilityObject`
 
 Any `UFUNCTION(BlueprintCallable)` on an `UAssetActionUtility` Blueprint subclass appears
@@ -106,7 +106,7 @@ assets automatically via the function parameter convention.
    show the menu entries (e.g. only `StaticMesh`). Leave empty to show for all asset types.
 3. Add `BlueprintCallable` functions. Each function's name becomes the menu entry label.
 
-**Deprecation note:** `GetSupportedClass()` (`:71`, deprecated UE 5.2) was the old way to
+**Deprecation note:** `GetSupportedClass()` (`:72`, deprecated UE 5.2) was the old way to
 restrict asset types. Use the `SupportedClasses` array in class defaults instead.
 
 ```cpp
@@ -126,7 +126,7 @@ public:
 
 ## `UEditorUtilityTask` — async background work
 
-**Source:** `Engine/Source/Editor/Blutility/Classes/EditorUtilityTask.h:32`  
+**Source:** `Engine/Source/Editor/Blutility/Classes/EditorUtilityTask.h:33`  
 **Base:** `UObject`  
 **Module:** `Blutility`
 
@@ -139,8 +139,8 @@ Key methods:
 | Method | Line | Notes |
 |---|---|---|
 | `Run()` | 43 | Called when the task starts (override in Blueprint or C++) |
-| `FinishExecutingTask(bSuccess)` | 56 | Call to signal completion; triggers cleanup |
-| `SetTaskNotificationText(Text)` | 59 | Update the async notification toast |
+| `FinishExecutingTask(bSuccess)` | 57 | Call to signal completion; triggers cleanup |
+| `SetTaskNotificationText(Text)` | 60 | Update the async notification toast |
 
 Tasks are registered via `UEditorUtilitySubsystem::RegisterAndExecuteTask(Task, Parent)` (`:140`).
 Parent tasks can own child tasks; the subsystem tracks the active task stack via `ActiveTaskStack`.

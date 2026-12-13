@@ -152,7 +152,7 @@ When using Push Model alongside `FFastArraySerializer`, marking the array dirty 
 `MarkItemDirty` / `MarkArrayDirty` internally. Register the property with `bIsPushBased = true`
 in `GetLifetimeReplicatedProps`, and use `DOREPLIFETIME_WITH_PARAMS_FAST` (Iris also requires
 `CreateAndRegisterReplicationFragmentFunction` to be set, which `FixupParams` handles
-automatically for fast-array types in `UnrealNetwork.h`:379–390).
+automatically for fast-array types in `UnrealNetwork.h`:380–391).
 
 ## Fast arrays vs alternatives
 
@@ -166,8 +166,8 @@ automatically for fast-array types in `UnrealNetwork.h`:379–390).
 
 ## Source references (UE 5.9)
 
-- `Runtime/Net/Core/Classes/Net/Serialization/FastArraySerializer.h` — usage pattern :60–134,
-  `FFastArraySerializer` :408, `FFastArraySerializerItem` :298, `MarkItemDirty`, `MarkArrayDirty`,
+- `Runtime/Net/Core/Classes/Net/Serialization/FastArraySerializer.h` — usage pattern :61–135,
+  `FFastArraySerializer` :409, `FFastArraySerializerItem` :299, `MarkItemDirty`, `MarkArrayDirty`,
   `FastArrayDeltaSerialize`, per-element callback signatures :83–85.
-- `Runtime/Engine/Public/Net/UnrealNetwork.h`:379–390 — `FixupParams` for fast-array Iris
+- `Runtime/Engine/Public/Net/UnrealNetwork.h`:380–391 — `FixupParams` for fast-array Iris
   registration.

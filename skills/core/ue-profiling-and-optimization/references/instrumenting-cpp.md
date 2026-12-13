@@ -54,7 +54,7 @@ TRACE_CPUPROFILER_EVENT_SCOPE_CONDITIONAL(AMySystem::ProcessItems, bProfilingEna
 TRACE_CPUPROFILER_EVENT_SCOPE_ON_CHANNEL(AMySystem::ProcessItems, MyCustomChannel);
 ```
 
-Key `FEventScope` constructors are at `CpuProfilerTrace.h:188-233`; the
+Key `FEventScope` constructors are at `CpuProfilerTrace.h:189-234`; the
 `TRACE_CPUPROFILER_EVENT_SCOPE(Name)` macro is at line 453.
 
 **Pitfall:** `TRACE_CPUPROFILER_EVENT_SCOPE("MyName")` — passing a quoted string literal
@@ -162,11 +162,11 @@ Key macros (all in `CsvProfiler.h`):
 
 | Macro | Line | Purpose |
 |---|---|---|
-| `CSV_DEFINE_CATEGORY` | 50 | Define a CSV category in one .cpp |
-| `CSV_SCOPED_TIMING_STAT` | 120 | Scoped timing into a named column |
-| `CSV_SCOPED_TIMING_STAT_EXCLUSIVE` | 129 | Exclusive (not counting child scopes) |
-| `CSV_CUSTOM_STAT` | 155 | Write a float value to a named column |
-| `CSV_EVENT` | 56 | Log a string event marker |
+| `CSV_DEFINE_CATEGORY` | 51 | Define a CSV category in one .cpp |
+| `CSV_SCOPED_TIMING_STAT` | 121 | Scoped timing into a named column |
+| `CSV_SCOPED_TIMING_STAT_EXCLUSIVE` | 130 | Exclusive (not counting child scopes) |
+| `CSV_CUSTOM_STAT` | 156 | Write a float value to a named column |
+| `CSV_EVENT` | 57 | Log a string event marker |
 
 Start/stop CSV capture from the console: `CsvProfile.start` / `CsvProfile.finish`.
 Output path: `<Project>/Saved/Profiling/CSV/`.

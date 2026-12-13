@@ -33,13 +33,13 @@ Every Blueprint has two cooperating objects:
 
 | Object | Header | Role |
 |---|---|---|
-| `UBlueprint` | `Engine/Blueprint.h`:394 | Editor-only asset; holds graphs, variable metadata, component templates, compile options |
-| `UBlueprintGeneratedClass` | `Engine/BlueprintGeneratedClass.h`:429 | Runtime `UClass`; contains `FProperty`s, `UFunction`s, timelines, SCS tree |
+| `UBlueprint` | `Engine/Blueprint.h`:395 | Editor-only asset; holds graphs, variable metadata, component templates, compile options |
+| `UBlueprintGeneratedClass` | `Engine/BlueprintGeneratedClass.h`:430 | Runtime `UClass`; contains `FProperty`s, `UFunction`s, timelines, SCS tree |
 
-`UBlueprint` derives from `UBlueprintCore` (`Engine/BlueprintCore.h`:13), which stores:
+`UBlueprint` derives from `UBlueprintCore` (`Engine/BlueprintCore.h`:14), which stores:
 
-- `SkeletonGeneratedClass` (`:21`) — lightweight editor-only class for autocomplete; has no bytecode.
-- `GeneratedClass` (`:25`) — the fully compiled runtime class.
+- `SkeletonGeneratedClass` (`:22`) — lightweight editor-only class for autocomplete; has no bytecode.
+- `GeneratedClass` (`:26`) — the fully compiled runtime class.
 
 At runtime only `UBlueprintGeneratedClass` exists; `UBlueprint` is editor-only. The generated
 class is named `<BlueprintName>_C`; its CDO is `Default__<BlueprintName>_C`.
@@ -48,7 +48,7 @@ Full details: [references/blueprint-class-and-generated-class.md](references/blu
 
 ## Blueprint types
 
-`EBlueprintType` (`Blueprint.h`:61) controls which kind of asset is created:
+`EBlueprintType` (`Blueprint.h`:62) controls which kind of asset is created:
 
 | Type | Enum | Purpose |
 |---|---|---|
@@ -101,24 +101,24 @@ duration of that function call.
 ## Components in a Blueprint
 
 The Components panel in the Blueprint editor corresponds to a `USimpleConstructionScript` (SCS)
-tree. On actor construction, `USimpleConstructionScript::ExecuteScriptOnActor` (`SimpleConstructionScript.h`:47)
+tree. On actor construction, `USimpleConstructionScript::ExecuteScriptOnActor` (`SimpleConstructionScript.h`:48)
 instantiates each component template and attaches it per the authored hierarchy. Native C++
 components (created in the actor's C++ constructor) are already present when the SCS runs; SCS
 components can parent to them.
 
 Component templates live on both `UBlueprint` (editor templates) and `UBlueprintGeneratedClass`
 (runtime templates). Timeline nodes in the Event Graph compile to
-`UBlueprintGeneratedClass::Timelines` (`BlueprintGeneratedClass.h`:482) and become
+`UBlueprintGeneratedClass::Timelines` (`BlueprintGeneratedClass.h`:483) and become
 `UTimelineComponent`s on instances.
 
 ## The Construction Script
 
-The Construction Script maps to `AActor::OnConstruction(Transform)` (`Actor.h`:3445), called
-by `ExecuteConstruction` (`Actor.h`:3439). It runs on:
+The Construction Script maps to `AActor::OnConstruction(Transform)` (`Actor.h`:3446), called
+by `ExecuteConstruction` (`Actor.h`:3440). It runs on:
 
 - Every **actor spawn** (including PIE).
 - Every **property edit** on a placed instance in the editor.
-- Every editor **drag** (if `bRunConstructionScriptOnDrag`, `Blueprint.h`:445).
+- Every editor **drag** (if `bRunConstructionScriptOnDrag`, `Blueprint.h`:446).
 
 Design it to be **idempotent** — it can run many times without accumulating state. Never assume
 it runs only once. Expensive world queries or asset loads in the CS slow down property editing.
@@ -219,19 +219,19 @@ harder to debug, and slower. Move complex logic to C++ and expose a clean surfac
 ## References & source material
 
 Engine source (UE 5.9, under `Engine/Source/`):
-- `Runtime/Engine/Classes/Engine/BlueprintCore.h`:13 — `UBlueprintCore`; `SkeletonGeneratedClass`:21,
-  `GeneratedClass`:25.
-- `Runtime/Engine/Classes/Engine/Blueprint.h`:394 — `UBlueprint`; `EBlueprintType`:61,
-  `ParentClass`:404, `UbergraphPages`:535, `FunctionGraphs`:539, `MacroGraphs`:547,
-  `SimpleConstructionScript`:530, `bRunConstructionScriptOnDrag`:445.
-- `Runtime/Engine/Classes/Engine/BlueprintGeneratedClass.h`:429 — `UBlueprintGeneratedClass`;
-  `Timelines`:482, `SimpleConstructionScript`:496, `UberGraphFunction`:505.
-- `Runtime/Engine/Classes/Engine/SimpleConstructionScript.h`:18 — `USimpleConstructionScript`;
-  `ExecuteScriptOnActor`:47.
-- `Runtime/Engine/Classes/GameFramework/Actor.h`:3445 — `OnConstruction(Transform)`;
-  `ExecuteConstruction`:3439.
-- `Runtime/CoreUObject/Public/UObject/ObjectMacros.h`:992 — `BlueprintImplementableEvent`,
-  `BlueprintNativeEvent`:997, `BlueprintPure`:1026, `BlueprintCallable`:1029.
+- `Runtime/Engine/Classes/Engine/BlueprintCore.h`:14 — `UBlueprintCore`; `SkeletonGeneratedClass`:22,
+  `GeneratedClass`:26.
+- `Runtime/Engine/Classes/Engine/Blueprint.h`:395 — `UBlueprint`; `EBlueprintType`:62,
+  `ParentClass`:405, `UbergraphPages`:536, `FunctionGraphs`:540, `MacroGraphs`:548,
+  `SimpleConstructionScript`:531, `bRunConstructionScriptOnDrag`:446.
+- `Runtime/Engine/Classes/Engine/BlueprintGeneratedClass.h`:430 — `UBlueprintGeneratedClass`;
+  `Timelines`:483, `SimpleConstructionScript`:497, `UberGraphFunction`:506.
+- `Runtime/Engine/Classes/Engine/SimpleConstructionScript.h`:19 — `USimpleConstructionScript`;
+  `ExecuteScriptOnActor`:48.
+- `Runtime/Engine/Classes/GameFramework/Actor.h`:3446 — `OnConstruction(Transform)`;
+  `ExecuteConstruction`:3440.
+- `Runtime/CoreUObject/Public/UObject/ObjectMacros.h`:993 — `BlueprintImplementableEvent`,
+  `BlueprintNativeEvent`:998, `BlueprintPure`:1027, `BlueprintCallable`:1030.
 
 Official docs (UE 5.8):
 - Blueprints Visual Scripting — <https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine>

@@ -49,11 +49,20 @@ release**:
   as observed are still the earlier observations. One toolset name (the MetaHuman Animator
   scripting subsystem) was derived from source and is marked so where it is used. Skill text
   outside the toolset, editor Python, PIE, MetaHuman run-time and Wasm skills was not re-read.
-- **Line numbers:** corrected to the release only in the skill files edited for this pass. In
-  the other files they are still the preview's: the release added one licence line at the top
-  of every source file, so a cited line is at least one line further down (of the 97 anchors
-  `check-citations.mjs` counted before the pass, 88 moved by exactly one line, 8 by more, and one
-  cited line was itself changed). Find the symbol, not the number.
+- **Line numbers:** re-mapped from the preview to the release across the library. The release
+  added one licence line at the top of every source file and changed some files further, so
+  each cited line was moved by the preview-to-release diff of its file. About 4,200 citations
+  in about 190 files were moved and confirmed by content: the symbol named beside the citation
+  is on the new line, or within two lines of it, in the release source. Another 151 name a file
+  but no symbol (line ranges, "see :N"); they were moved by the same diff without that check.
+  About 350 citations in 74 files were left as written, because the file, or a symbol to check
+  against, could not be settled, or because the cited line itself changed in the release. Most
+  of those are in `ue-metahuman-animator`, `ue-hair-and-grooms`, `ue-metahuman-live-link` and
+  `ue-mover-movement-system`. Treat them as possibly still the preview's numbers, at least one
+  line low. Citations added after the release was installed were written against it and were
+  not touched. `check-citations.mjs` checks that a cited path exists and that a line number
+  after a full path is inside the file, not that the line holds the symbol: where a number and
+  a symbol disagree, trust the symbol.
 
 ## Repository layout
 

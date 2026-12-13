@@ -132,7 +132,7 @@ Both allow a non-UObject class to keep one or more UObjects alive. The choice:
 registers once and reports all references from a single `AddReferencedObjects` call — more
 efficient when holding many objects.
 
-`FGCObject` is not trivially relocatable (`GCObject.h`:227). Do not store `FGCObject` subclasses
+`FGCObject` is not trivially relocatable (`GCObject.h`:228). Do not store `FGCObject` subclasses
 by value in `TArray` or similar relocating containers.
 
 ## Casting

@@ -243,42 +243,42 @@ Content-side dependencies the Blueprint will reference: `Face_Archetype_Skeleton
 ## Source references (UE 5.9)
 
 Under `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacterPalette/Public/`:
-- `MetaHumanCharacterPalette.h`:77 — `UMetaHumanCharacterPalette`; 93 — `TryAddItemFromWardrobeItem`.
-- `MetaHumanCollection.h`:19 — `EMetaHumanCharacterUnpackPathMode`; 48 — `FMetaHumanCollectionBuiltData`; 71 — `UMetaHumanCollection`; 375 — `Pipeline`; 379 — `DefaultInstance`.
-- `MetaHumanInstance.h`:133 — `UMetaHumanInstance`; 144 — `Assemble`; 157 — `GetAssemblyOutput`; 243 — `SetSingleSlotSelection`; 263 — `TryAddSlotSelection`; 386 — `OverrideInstanceParameters`.
-- `MetaHumanWardrobeItem.h`:14 — `UMetaHumanWardrobeItem`.
-- `MetaHumanPaletteItemKey.h`:15 — `FMetaHumanPaletteItemKey`.
+- `MetaHumanCharacterPalette.h`:78 — `UMetaHumanCharacterPalette`; 94 — `TryAddItemFromWardrobeItem`.
+- `MetaHumanCollection.h`:19 — `EMetaHumanCharacterUnpackPathMode`; 49 — `FMetaHumanCollectionBuiltData`; 72 — `UMetaHumanCollection`; 376 — `Pipeline`; 380 — `DefaultInstance`.
+- `MetaHumanInstance.h`:134 — `UMetaHumanInstance`; 145 — `Assemble`; 158 — `GetAssemblyOutput`; 244 — `SetSingleSlotSelection`; 264 — `TryAddSlotSelection`; 387 — `OverrideInstanceParameters`.
+- `MetaHumanWardrobeItem.h`:15 — `UMetaHumanWardrobeItem`.
+- `MetaHumanPaletteItemKey.h`:16 — `FMetaHumanPaletteItemKey`.
 - `MetaHumanPaletteItemPath.h` — `FMetaHumanPaletteItemPath`.
-- `MetaHumanCharacterPaletteItem.h`:18 — `FMetaHumanCharacterPaletteItem`.
-- `MetaHumanPipelineSlotSelection.h`:12 — `FMetaHumanPipelineSlotSelection`.
-- `MetaHumanCharacterPipeline.h`:36 — `EMetaHumanCharacterPaletteBuildQuality`; 78 — `FMetaHumanAssemblyOutput`; 138 — `UMetaHumanCharacterPipeline`.
-- `MetaHumanCollectionPipeline.h`:19 — `UMetaHumanCollectionPipeline`.
-- `MetaHumanItemPipeline.h`:19 — `UMetaHumanItemPipeline`.
-- `MetaHumanCharacterEditorPipeline.h`:25 — `EMetaHumanBuildStatus`; 32 — `EMetaHumanWardrobeItemCompatibility`; 57 — `UMetaHumanCharacterEditorPipeline`.
-- `MetaHumanCollectionEditorPipeline.h`:43 — `UMetaHumanCollectionEditorPipeline`; 218 — `FWriteBlueprintSettings`; 224 — `WriteActorBlueprint`.
-- `MetaHumanCollectionBlueprintLibrary.h`:32 — key library; 128 — item-path library; 210 — `FMetaHumanCharacterInstanceParameter`; 255 — parameter library; 337 — slot-selection library; 372 — `UMetaHumanCollectionBlueprintLibrary`; 437 — `UMetaHumanCharacterInstanceBlueprintLibrary`.
-- `MetaHumanCharacterActorInterface.h`:24 — `IMetaHumanCharacterActorInterface`.
-- `MetaHumanCharacterPaletteProjectSettings.h`:13 — `UMetaHumanCharacterPaletteProjectSettings`.
-- `MetaHumanCharacterPipelineSpecification.h`:178 — `UMetaHumanCharacterPipelineSpecification`; 118 — `FMetaHumanCharacterPipelineSlot`.
+- `MetaHumanCharacterPaletteItem.h`:19 — `FMetaHumanCharacterPaletteItem`.
+- `MetaHumanPipelineSlotSelection.h`:13 — `FMetaHumanPipelineSlotSelection`.
+- `MetaHumanCharacterPipeline.h`:37 — `EMetaHumanCharacterPaletteBuildQuality`; 79 — `FMetaHumanAssemblyOutput`; 139 — `UMetaHumanCharacterPipeline`.
+- `MetaHumanCollectionPipeline.h`:20 — `UMetaHumanCollectionPipeline`.
+- `MetaHumanItemPipeline.h`:20 — `UMetaHumanItemPipeline`.
+- `MetaHumanCharacterEditorPipeline.h`:26 — `EMetaHumanBuildStatus`; 33 — `EMetaHumanWardrobeItemCompatibility`; 58 — `UMetaHumanCharacterEditorPipeline`.
+- `MetaHumanCollectionEditorPipeline.h`:44 — `UMetaHumanCollectionEditorPipeline`; 219 — `FWriteBlueprintSettings`; 225 — `WriteActorBlueprint`.
+- `MetaHumanCollectionBlueprintLibrary.h`:33 — key library; 129 — item-path library; 211 — `FMetaHumanCharacterInstanceParameter`; 256 — parameter library; 338 — slot-selection library; 373 — `UMetaHumanCollectionBlueprintLibrary`; 438 — `UMetaHumanCharacterInstanceBlueprintLibrary`.
+- `MetaHumanCharacterActorInterface.h`:25 — `IMetaHumanCharacterActorInterface`.
+- `MetaHumanCharacterPaletteProjectSettings.h`:14 — `UMetaHumanCharacterPaletteProjectSettings`.
+- `MetaHumanCharacterPipelineSpecification.h`:179 — `UMetaHumanCharacterPipelineSpecification`; 119 — `FMetaHumanCharacterPipelineSlot`.
 
 Under `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanDefaultPipeline/Public/`:
-- `MetaHumanDefaultPipelineBase.h`:37 — `FMetaHumanDefaultAssemblyOutput`; 79 — `UMetaHumanDefaultPipelineBase`; 115 — `IMetaHumanCharacterPipelineExtender`.
-- `MetaHumanDefaultPipeline.h`:20 — `UMetaHumanDefaultPipeline`.
-- `MetaHumanDefaultPipelineLegacy.h`:20 — `UMetaHumanDefaultPipelineLegacy`.
-- `MetaHumanDefaultPipelineUEFN.h`:20 — `UMetaHumanDefaultPipelineUEFN`.
-- `Item/MetaHumanGroomPipeline.h`:43 — `FMetaHumanGroomPipelineAssemblyOutput`; 61 — `UMetaHumanGroomPipeline`; 81 — `ApplyGroomAssemblyOutputToGroomComponent`.
-- `Item/MetaHumanOutfitPipeline.h`:74 — `FMetaHumanOutfitPipelineAssemblyOutput`; 96 — `UMetaHumanOutfitPipeline`; 116 — `ApplyOutfitAssemblyOutputToClothComponent`; 119 — `ApplyOutfitAssemblyOutputToMeshComponent`.
-- `Item/MetaHumanSkeletalMeshPipeline.h`:35 — `FMetaHumanSkeletalMeshPipelineAssemblyOutput`; 57 — `UMetaHumanSkeletalMeshPipeline`.
+- `MetaHumanDefaultPipelineBase.h`:38 — `FMetaHumanDefaultAssemblyOutput`; 80 — `UMetaHumanDefaultPipelineBase`; 116 — `IMetaHumanCharacterPipelineExtender`.
+- `MetaHumanDefaultPipeline.h`:21 — `UMetaHumanDefaultPipeline`.
+- `MetaHumanDefaultPipelineLegacy.h`:21 — `UMetaHumanDefaultPipelineLegacy`.
+- `MetaHumanDefaultPipelineUEFN.h`:21 — `UMetaHumanDefaultPipelineUEFN`.
+- `Item/MetaHumanGroomPipeline.h`:44 — `FMetaHumanGroomPipelineAssemblyOutput`; 62 — `UMetaHumanGroomPipeline`; 82 — `ApplyGroomAssemblyOutputToGroomComponent`.
+- `Item/MetaHumanOutfitPipeline.h`:75 — `FMetaHumanOutfitPipelineAssemblyOutput`; 97 — `UMetaHumanOutfitPipeline`; 117 — `ApplyOutfitAssemblyOutputToClothComponent`; 120 — `ApplyOutfitAssemblyOutputToMeshComponent`.
+- `Item/MetaHumanSkeletalMeshPipeline.h`:36 — `FMetaHumanSkeletalMeshPipelineAssemblyOutput`; 58 — `UMetaHumanSkeletalMeshPipeline`.
 
 Under `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanDefaultEditorPipeline/Public/`:
-- `MetaHumanDefaultEditorPipelineBase.h`:193 — `EMetaHumanBuildTextureResolution`; 204 — `FMetaHumanHairProperties`; 298 — `FMetaHumanBodyRigLogicProperties`; 344 — `FMetaHumanLODProperties`; 390 — `UMetaHumanMaterialBakingSettings`; 482 — `UMetaHumanDefaultEditorPipelineBase`.
-- `MetaHumanDefaultEditorPipeline.h`:13 — `UMetaHumanDefaultEditorPipeline`.
-- `MetaHumanDefaultEditorPipelineActor.h`:26 — `AMetaHumanDefaultEditorPipelineActor`.
+- `MetaHumanDefaultEditorPipelineBase.h`:194 — `EMetaHumanBuildTextureResolution`; 205 — `FMetaHumanHairProperties`; 299 — `FMetaHumanBodyRigLogicProperties`; 345 — `FMetaHumanLODProperties`; 391 — `UMetaHumanMaterialBakingSettings`; 483 — `UMetaHumanDefaultEditorPipelineBase`.
+- `MetaHumanDefaultEditorPipeline.h`:14 — `UMetaHumanDefaultEditorPipeline`.
+- `MetaHumanDefaultEditorPipelineActor.h`:27 — `AMetaHumanDefaultEditorPipelineActor`.
 
 Under `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacterEditor/`:
-- `Public/Subsystem/MetaHumanCharacterBuild.h`:150 — `FMetaHumanCharacterEditorBuild`; 210 — `GetDefaultPipelineClass`.
-- `Private/Subsystem/MetaHumanCharacterBuild.cpp`:1564 — `BP_{CharacterName}` naming.
-- `Public/MetaHumanCharacterEditorSettings.h`:36 — `UMetaHumanCharacterEditorSettings`.
+- `Public/Subsystem/MetaHumanCharacterBuild.h`:151 — `FMetaHumanCharacterEditorBuild`; 211 — `GetDefaultPipelineClass`.
+- `Private/Subsystem/MetaHumanCharacterBuild.cpp`:1565 — `BP_{CharacterName}` naming.
+- `Public/MetaHumanCharacterEditorSettings.h`:37 — `UMetaHumanCharacterEditorSettings`.
 
 Under `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacterPaletteEditor/Public/`:
 - `MetaHumanWardrobeItemFactory.h` — `UMetaHumanWardrobeItemFactory`.

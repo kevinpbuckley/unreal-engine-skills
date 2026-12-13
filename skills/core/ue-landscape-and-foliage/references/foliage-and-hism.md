@@ -21,7 +21,7 @@ UObject
 rules, density, scale, collision, culling, and which surface types it paints onto. It does
 not hold geometry directly; geometry comes from the concrete subclass.
 
-`UFoliageType_InstancedStaticMesh` (`FoliageType_InstancedStaticMesh.h`:13) adds:
+`UFoliageType_InstancedStaticMesh` (`FoliageType_InstancedStaticMesh.h`:14) adds:
 - `Mesh` (`TObjectPtr<UStaticMesh>`) — the geometry to instance.
 - `OverrideMaterials` / `NaniteOverrideMaterials` — per-foliage material overrides.
 - `ComponentClass` (`TSubclassOf<UFoliageInstancedStaticMeshComponent>`) — override the HISM
@@ -109,7 +109,7 @@ IFA->ForEachFoliageInfo([](UFoliageType* FoliageType, FFoliageInfo& Info) -> boo
 
 ## HISM cluster tree
 
-`UHierarchicalInstancedStaticMeshComponent` (`HierarchicalInstancedStaticMeshComponent.h`:135)
+`UHierarchicalInstancedStaticMeshComponent` (`HierarchicalInstancedStaticMeshComponent.h`:136)
 builds a bounding-volume hierarchy (BVH) over its instances as an array of `FClusterNode`
 entries (`ClusterTreePtr`). Each node covers a spatial range of instances; during rendering
 the GPU tests each cluster's bounding box against the frustum/occlusion and draws only
@@ -165,7 +165,7 @@ void AEnvironmentPopulator::PopulateMeshes(UStaticMesh* InMesh, const TArray<FVe
 
 | Class | Header | Role |
 |---|---|---|
-| `UProceduralFoliageComponent` | `ProceduralFoliageComponent.h`:42 | Drives simulation; references a spawner |
+| `UProceduralFoliageComponent` | `ProceduralFoliageComponent.h`:43 | Drives simulation; references a spawner |
 | `UProceduralFoliageSpawner` | `ProceduralFoliageSpawner.h` | Asset; holds foliage type entries with competition rules |
 | `UProceduralFoliageVolume` | `ProceduralFoliageVolume.h` | Volume actor that holds the component |
 
@@ -209,18 +209,18 @@ split. Keep dense foliage painting within cell bounds to avoid unexpected unload
 ## Key source paths (UE 5.9)
 
 All under `Engine/Source/Runtime/Foliage/Public/` unless noted:
-- `FoliageType.h`:105 — `UFoliageType`; placement properties (Density, Radius, ScaleX/Y/Z,
+- `FoliageType.h`:106 — `UFoliageType`; placement properties (Density, Radius, ScaleX/Y/Z,
   AlignToNormal, GroundSlopeAngle, LandscapeLayers, CullDistance).
-- `FoliageType_InstancedStaticMesh.h`:13 — `UFoliageType_InstancedStaticMesh` (Mesh,
+- `FoliageType_InstancedStaticMesh.h`:14 — `UFoliageType_InstancedStaticMesh` (Mesh,
   OverrideMaterials, NaniteOverrideMaterials, ComponentClass).
-- `InstancedFoliageActor.h`:28 — `AInstancedFoliageActor`, `ForEachFoliageInfo`; `FoliageTrace`:183.
+- `InstancedFoliageActor.h`:30 — `AInstancedFoliageActor`, `ForEachFoliageInfo`; `FoliageTrace`:183.
 - `InstancedFoliage.h`:110 — `FFoliageInstance::AlignToNormal`.
 - `Engine/Source/Runtime/Foliage/Private/InstancedFoliage.cpp`:5287 — `FoliageTrace`;
   `UFoliageType` defaults:583, `UpdateBounds`:887, `CheckCollisionWithWorld`:5495,
   `FPotentialInstance::PlaceInstance`:5569.
 - `Engine/Source/Editor/FoliageEdit/Private/FoliageEdMode.cpp`:1034 — slope test;
   `FFoliagePaintingGeometryFilter`:262.
-- `ProceduralFoliageComponent.h`:42 — `UProceduralFoliageComponent`.
-- `Engine/Classes/Components/HierarchicalInstancedStaticMeshComponent.h`:135 —
-  `UHierarchicalInstancedStaticMeshComponent`; `AddInstance`:303, `AddInstances`:304,
-  `RemoveInstance`:305, `UpdateInstanceTransform`:308, `BuildTreeIfOutdated`:330.
+- `ProceduralFoliageComponent.h`:43 — `UProceduralFoliageComponent`.
+- `Engine/Classes/Components/HierarchicalInstancedStaticMeshComponent.h`:136 —
+  `UHierarchicalInstancedStaticMeshComponent`; `AddInstance`:304, `AddInstances`:305,
+  `RemoveInstance`:306, `UpdateInstanceTransform`:309, `BuildTreeIfOutdated`:331.

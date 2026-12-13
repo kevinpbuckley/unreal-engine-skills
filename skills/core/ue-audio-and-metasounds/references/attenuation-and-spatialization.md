@@ -8,9 +8,9 @@ sends, and Audio Gameplay Volumes. Grounded in UE 5.8
 ## Key types
 
 - `USoundAttenuation` — UObject asset wrapping an `FSoundAttenuationSettings`
-  struct (`SoundAttenuation.h`:456–462). Create one in the Content Browser and
+  struct (`SoundAttenuation.h`:457–463). Create one in the Content Browser and
   assign it to sounds or pass it to play functions.
-- `FSoundAttenuationSettings` — the full settings struct (`SoundAttenuation.h`:148).
+- `FSoundAttenuationSettings` — the full settings struct (`SoundAttenuation.h`:149).
   Can be embedded directly on a `UAudioComponent` via `AttenuationOverrides` when
   `bOverrideAttenuation` is true, avoiding a separate asset.
 
@@ -43,10 +43,10 @@ ESoundSpatializationAlgorithm SpatializationAlgorithm;  // Panning or HRTF plugi
 `ESoundSpatializationAlgorithm::SPATIALIZATION_Default` uses the engine's built-in
 pan law (linear or equal-power, configurable in Project Settings → Audio).
 `SPATIALIZATION_HRTF` routes through the active spatialization plugin. Declared in
-`SoundAttenuation.h`:31–38.
+`SoundAttenuation.h`:32–39.
 
 Plugin settings (`SpatializationPluginSettingsArray`) are held in
-`FSoundAttenuationPluginSettings` (`SoundAttenuation.h`:79).
+`FSoundAttenuationPluginSettings` (`SoundAttenuation.h`:80).
 
 ## Air absorption
 
@@ -59,7 +59,7 @@ float LPFFrequencyAtMin, LPFFrequencyAtMax;  // filter frequency at min/max dist
 
 Air absorption progressively low-pass-filters sounds as distance grows, simulating
 high-frequency rolloff through air. `EAirAbsorptionMethod` is declared in
-`SoundAttenuation.h`:41–48.
+`SoundAttenuation.h`:42–49.
 
 ## Occlusion
 
@@ -85,7 +85,7 @@ float ReverbDistanceMin, ReverbDistanceMax;
 ```
 
 Reverb send level scales linearly (or via custom curve) with distance. `EReverbSendMethod`
-is declared `SoundAttenuation.h`:52–62. Manual mode sends a constant level regardless
+is declared `SoundAttenuation.h`:53–63. Manual mode sends a constant level regardless
 of distance — useful for 2D sounds you still want reverb on.
 
 ## Applying attenuation per-call vs. per-sound
@@ -105,7 +105,7 @@ AudioComp->AttenuationOverrides.FalloffDistance = 2000.f;
 AudioComp->SetAttenuationOverrides(AudioComp->AttenuationOverrides);
 ```
 
-`SetAttenuationOverrides` (BlueprintSetter, `AudioComponent.h`:390) forwards to the
+`SetAttenuationOverrides` (BlueprintSetter, `AudioComponent.h`:391) forwards to the
 active sound if already playing.
 
 ## Audio Gameplay Volumes
@@ -128,7 +128,7 @@ EPriorityAttenuationMethod PriorityAttenuationMethod;  // Linear, CustomCurve, M
 float PriorityAttenuationMin, PriorityAttenuationMax;
 ```
 
-`EPriorityAttenuationMethod` (`SoundAttenuation.h`:65–75) lowers a sound's voice
+`EPriorityAttenuationMethod` (`SoundAttenuation.h`:66–76) lowers a sound's voice
 priority as it moves farther away, making it easier for the concurrency system to
 evict distant sounds when voices are scarce.
 
@@ -144,6 +144,6 @@ priority, and virtualization state in a dedicated panel.
 - Attenuation and spatialization APIs are stable across UE5.
 - The HRTF path requires an active spatialization plugin; the built-in `Panning`
   path is always available.
-- `EVirtualizationMode::SeekRestart` (experimental, `SoundBase.h`:76) added in
+- `EVirtualizationMode::SeekRestart` (experimental, `SoundBase.h`:77) added in
   UE 5.6 allows looping sounds to seek to the correct playback position when
   realized after being evicted by distance/concurrency.

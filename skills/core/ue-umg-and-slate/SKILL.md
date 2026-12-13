@@ -48,7 +48,7 @@ Underneath sits **Slate**, the lower-level C++ UI framework. Prefer UMG for game
 
 ## UUserWidget lifecycle
 
-Declare in `UserWidget.h`:1582-1586.
+Declare in `UserWidget.h`:1583-1587.
 
 | Callback | When | Put here |
 |---|---|---|
@@ -159,7 +159,7 @@ Key rules:
 - The C++ variable name **must** equal the widget name in the Blueprint designer; any mismatch
   is a load/compile error (use `BindWidgetOptional` if the widget may not exist).
 - `OnClicked` is a `UPROPERTY(BlueprintAssignable)` dynamic multicast delegate on `UButton`
-  (`Button.h`:76); the bound function must be a `UFUNCTION()`.
+  (`Button.h`:77); the bound function must be a `UFUNCTION()`.
 - Remove `AddDynamic` bindings in `NativeDestruct` to prevent stale delegates.
 
 ## Creating and showing widgets at runtime
@@ -194,7 +194,7 @@ void AMyPlayerController::HideHUD()
 }
 ```
 
-- `CreateWidget` is a templated free function (`UserWidget.h`:1833); it accepts a `UWorld*`,
+- `CreateWidget` is a templated free function (`UserWidget.h`:1834); it accepts a `UWorld*`,
   `APlayerController*`, `UGameInstance*`, `UWidget*`, or `UWidgetTree*` as owner.
 - Hold widget pointers in a `UPROPERTY()` — without it the GC destroys the widget even if it
   is displayed (`ue-memory-and-gc`).
@@ -247,7 +247,7 @@ The rules agents most often need — deep dive with engine citations in
 
 ## UWidgetComponent — 3D in-world widgets
 
-`UWidgetComponent` (`WidgetComponent.h`:95) is a `UMeshComponent` that renders a
+`UWidgetComponent` (`WidgetComponent.h`:96) is a `UMeshComponent` that renders a
 `UUserWidget` onto a render target, then displays it on a plane or cylinder in 3D space.
 
 ```cpp
@@ -270,10 +270,10 @@ For player interaction with 3D widgets, pair with `UWidgetInteractionComponent`.
 
 The **CommonUI** plugin (`Engine/Plugins/Runtime/CommonUI/`) builds on UMG for structured,
 multiplatform UI:
-- **`UCommonUserWidget`** — `UUserWidget` + input-action binding (`CommonUserWidget.h`:33).
+- **`UCommonUserWidget`** — `UUserWidget` + input-action binding (`CommonUserWidget.h`:34).
 - **`UCommonActivatableWidget`** — adds activate/deactivate semantics and a back-navigation
   stack; the widget can turn on/off without being removed from the hierarchy
-  (`CommonActivatableWidget.h`:44).
+  (`CommonActivatableWidget.h`:45).
 - **Input routing** — only the topmost active activatable widget in a layer receives input;
   no need to manually manage focus across multiple overlapping menus.
 - **Style assets** — `UCommonButtonBase`, `UCommonTextBlock`, etc., separate style data from
@@ -315,12 +315,12 @@ public:
 ```
 
 Core Slate types:
-- `SWidget` (`SlateCore/Public/Widgets/SWidget.h`) — base; pure abstract (`OnPaint`:1772,
-  `ComputeDesiredSize`:777, `GetChildren`:902).
+- `SWidget` (`SlateCore/Public/Widgets/SWidget.h`) — base; pure abstract (`OnPaint`:1773,
+  `ComputeDesiredSize`:778, `GetChildren`:903).
 - `SCompoundWidget` (`SCompoundWidget.h`) — single `ChildSlot`; base for most authored widgets.
 - `SLeafWidget` — no children; for custom-drawn leaf elements.
 - `SNew(WidgetType)` / `SAssignNew(Ptr, WidgetType)` — declarative construction macros
-  (`DeclarativeSyntaxSupport.h`:37).
+  (`DeclarativeSyntaxSupport.h`:38).
 
 For game UI, stay in UMG/CommonUI — Slate skips `UPROPERTY`/GC and needs more boilerplate.
 
@@ -328,7 +328,7 @@ For game UI, stay in UMG/CommonUI — Slate skips `UPROPERTY`/GC and needs more 
 
 - **`BindWidget` name mismatch** — the C++ variable name must match the Blueprint widget name
   exactly; a mismatch is a compiler/load error. Use `BindWidgetOptional` if the widget may be
-  absent. (`Widget.h`:69-74).
+  absent. (`Widget.h`:70-75).
 - **Widget not in a `UPROPERTY`** — the GC destroys it even if still displayed; always hold
   in a `UPROPERTY()` member.
 - **`RemoveFromViewport` deprecated** (5.1+) — use `RemoveFromParent()`.
@@ -360,7 +360,7 @@ For game UI, stay in UMG/CommonUI — Slate skips `UPROPERTY`/GC and needs more 
   settings are correct; `EWidgetSpace::Screen` ignores world occlusion.
 - **`NativeTick` never called** — `UUserWidget` has `DisableNativeTick` by default; the tick
   only runs if you override `NativeTick` and the widget has latent actions or Blueprint tick
-  is set to `Auto` (`EWidgetTickFrequency`:`UserWidget.h`:117).
+  is set to `Auto` (`EWidgetTickFrequency`:`UserWidget.h`:118).
 - **`FSlateFontMeasure::Measure` ignores `FSlateFontInfo::LetterSpacing`.** Tracking is
   applied only by the text shaper (`SlateTextShaper.cpp`), which adds
   `LetterSpacing * FontScale * Size / 1000` (truncated to whole units) to each glyph's advance
@@ -385,35 +385,35 @@ For game UI, stay in UMG/CommonUI — Slate skips `UPROPERTY`/GC and needs more 
 
 Engine source (UE 5.9, under `Engine/Source/`):
 - `Runtime/UMG/Public/Blueprint/UserWidget.h` — `UUserWidget` UCLASS:280,
-  `AddToViewport`:342, `AddToPlayerScreen`:351, `RemoveFromViewport` (deprecated 5.1):358,
-  `NativeOnInitialized`:1582, `NativePreConstruct`:1583, `NativeConstruct`:1584,
-  `NativeDestruct`:1585, `NativeTick`:1586, `CreateWidgetInstance` (backing `CreateWidget`):1470-1474,
-  `EWidgetTickFrequency`:117.
-- `Runtime/UMG/Public/Blueprint/WidgetTree.h` — `UWidgetTree`, `RootWidget`:150,
-  `ConstructWidget<T>`:106, `ForEachWidget`:78, `FindWidget`:34.
+  `AddToViewport`:343, `AddToPlayerScreen`:352, `RemoveFromViewport` (deprecated 5.1):358,
+  `NativeOnInitialized`:1583, `NativePreConstruct`:1584, `NativeConstruct`:1585,
+  `NativeDestruct`:1586, `NativeTick`:1587, `CreateWidgetInstance` (backing `CreateWidget`):1470-1474,
+  `EWidgetTickFrequency`:118.
+- `Runtime/UMG/Public/Blueprint/WidgetTree.h` — `UWidgetTree`, `RootWidget`:151,
+  `ConstructWidget<T>`:107, `ForEachWidget`:79, `FindWidget`:35.
 - `Runtime/UMG/Public/Components/Widget.h` — `UWidget` UCLASS:216,
   `BindWidget`/`BindWidgetOptional` metadata enum:69-74.
-- `Runtime/UMG/Public/Components/Button.h` — `UButton`:32, `OnClicked` delegate:76,
-  `OnPressed`:80, `OnReleased`:84, `SetStyle`:117, `GetStyle`:119.
-- `Runtime/UMG/Public/Components/TextBlock.h` — `UTextBlock`:23, `SetText`/`GetText` (via
+- `Runtime/UMG/Public/Components/Button.h` — `UButton`:33, `OnClicked` delegate:76,
+  `OnPressed`:81, `OnReleased`:85, `SetStyle`:118, `GetStyle`:120.
+- `Runtime/UMG/Public/Components/TextBlock.h` — `UTextBlock`:24, `SetText`/`GetText` (via
   Getter/Setter specifiers):31.
-- `Runtime/UMG/Public/Components/PanelWidget.h` — `UPanelWidget`:14, `AddChild`:59,
-  `GetChildAt`:36, `GetChildrenCount`:28.
-- `Runtime/UMG/Public/Components/WidgetComponent.h` — `UWidgetComponent`:95,
-  `EWidgetSpace`:25, `GetWidget`:207, `SetWidget`:214, `SetWidgetClass`:365.
-- `Runtime/SlateCore/Public/Widgets/SWidget.h` — `SWidget`, `ComputeDesiredSize`:777,
-  `GetChildren`:902, `OnPaint`:1772.
-- `Runtime/SlateCore/Public/Widgets/SCompoundWidget.h` — `SCompoundWidget`:21, `ChildSlot`:113.
-- `Runtime/SlateCore/Public/Widgets/DeclarativeSyntaxSupport.h` — `SNew`:37, `SAssignNew`:41.
+- `Runtime/UMG/Public/Components/PanelWidget.h` — `UPanelWidget`:15, `AddChild`:60,
+  `GetChildAt`:37, `GetChildrenCount`:29.
+- `Runtime/UMG/Public/Components/WidgetComponent.h` — `UWidgetComponent`:96,
+  `EWidgetSpace`:26, `GetWidget`:208, `SetWidget`:215, `SetWidgetClass`:366.
+- `Runtime/SlateCore/Public/Widgets/SWidget.h` — `SWidget`, `ComputeDesiredSize`:778,
+  `GetChildren`:903, `OnPaint`:1773.
+- `Runtime/SlateCore/Public/Widgets/SCompoundWidget.h` — `SCompoundWidget`:22, `ChildSlot`:114.
+- `Runtime/SlateCore/Public/Widgets/DeclarativeSyntaxSupport.h` — `SNew`:38, `SAssignNew`:42.
 - `Runtime/SlateCore/Public/Fonts/FontMeasure.h` — `FSlateFontMeasure::Measure` (no
   letter-spacing term; `Private/Fonts/FontMeasure.cpp` never reads it).
 - `Runtime/SlateCore/Public/Fonts/SlateFontInfo.h` — `FSlateFontInfo::LetterSpacing` (1/1000 em).
 - `Runtime/SlateCore/Private/Fonts/SlateTextShaper.cpp` — where `LetterSpacing` is added to
   each glyph's `XAdvance`.
 - `Engine/Plugins/Runtime/CommonUI/Source/CommonUI/Public/CommonUserWidget.h` —
-  `UCommonUserWidget`:33.
+  `UCommonUserWidget`:34.
 - `Engine/Plugins/Runtime/CommonUI/Source/CommonUI/Public/CommonActivatableWidget.h` —
-  `UCommonActivatableWidget`:44, `ActivateWidget`:53, `DeactivateWidget`:56.
+  `UCommonActivatableWidget`:45, `ActivateWidget`:54, `DeactivateWidget`:57.
 
 Official docs (UE 5.8, verified):
 - Creating User Interfaces —

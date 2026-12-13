@@ -10,14 +10,14 @@ pose workflow, the Retarget Operation Stack, and runtime retargeting with
 ## Retarget chain concept
 
 The IK Retargeter transfers animation chain-by-chain, not bone-by-bone. A **retarget chain**
-(`FBoneChain`, `IKRigDefinition.h`:134) spans from a start bone to an end bone and carries
+(`FBoneChain`, `IKRigDefinition.h`:135) spans from a start bone to an end bone and carries
 an optional IK Goal. The retargeter matches chains between source and target by fuzzy name
 (e.g., `ArmLeft` matches `left_arm`).
 
-Chains are stored in `FRetargetDefinition` (`IKRigDefinition.h`:165), which also holds the
+Chains are stored in `FRetargetDefinition` (`IKRigDefinition.h`:166), which also holds the
 **pelvis bone** name. The pelvis controls how root motion height transfers proportionally.
 
-On `UIKRigDefinition` (`IKRigDefinition.h`:206), the relevant accessors are:
+On `UIKRigDefinition` (`IKRigDefinition.h`:207), the relevant accessors are:
 - `GetRetargetChains()` — read-only access to all `FBoneChain` entries.
 - `GetPelvis()` — the name of the designated pelvis/root bone.
 - `GetRetargetChainByName(FName)` — look up a chain by name.
@@ -48,7 +48,7 @@ symmetrical chains, or use `_l`/`_r` suffixes — fuzzy matching handles both).
 
 ## Retarget pose editing
 
-A **retarget pose** (`FIKRetargetPose`, `IKRetargeter.h`:32) stores per-bone delta
+A **retarget pose** (`FIKRetargetPose`, `IKRetargeter.h`:33) stores per-bone delta
 rotations (local space) and a root translation offset. Its purpose is to align the
 reference pose of the source and target before retargeting begins — most commonly correcting
 T-pose vs A-pose differences.
@@ -100,7 +100,7 @@ UIKRetargeter* Retargeter = ...;
 
 ## Runtime retargeting: FAnimNode_RetargetPoseFromMesh
 
-`FAnimNode_RetargetPoseFromMesh` (`AnimNode_RetargetPoseFromMesh.h`:28) evaluates the
+`FAnimNode_RetargetPoseFromMesh` (`AnimNode_RetargetPoseFromMesh.h`:29) evaluates the
 IK Retargeter at runtime each frame, streaming the source character's pose onto the target.
 
 ### Setup requirements
@@ -142,14 +142,14 @@ animation set; use runtime retargeting for NPCs or crowds that share a source li
 ## Source references (UE 5.9)
 
 All paths under `Engine/Plugins/Animation/IKRig/Source/IKRig/Public/`:
-- `Rig/IKRigDefinition.h`:134 — `FBoneChain`.
-- `Rig/IKRigDefinition.h`:165 — `FRetargetDefinition`.
-- `Rig/IKRigDefinition.h`:206 — `UIKRigDefinition`, `GetRetargetChains()`, `GetPelvis()`.
-- `Retargeter/IKRetargeter.h`:32 — `FIKRetargetPose`.
-- `Retargeter/IKRetargeter.h`:70 — `UIKRetargeter`, `GetIKRig()`, `GetRetargetOps()`.
-- `Retargeter/IKRetargetProfile.h`:79 — `FRetargetProfile`, per-op LOD settings.
-- `AnimNodes/AnimNode_RetargetPoseFromMesh.h`:28 — `FAnimNode_RetargetPoseFromMesh`.
-- `AnimNodes/AnimNode_RetargetPoseFromMesh.h`:20 — `ERetargetSourceMode`.
+- `Rig/IKRigDefinition.h`:135 — `FBoneChain`.
+- `Rig/IKRigDefinition.h`:166 — `FRetargetDefinition`.
+- `Rig/IKRigDefinition.h`:207 — `UIKRigDefinition`, `GetRetargetChains()`, `GetPelvis()`.
+- `Retargeter/IKRetargeter.h`:33 — `FIKRetargetPose`.
+- `Retargeter/IKRetargeter.h`:71 — `UIKRetargeter`, `GetIKRig()`, `GetRetargetOps()`.
+- `Retargeter/IKRetargetProfile.h`:78 — `FRetargetProfile`, per-op LOD settings.
+- `AnimNodes/AnimNode_RetargetPoseFromMesh.h`:29 — `FAnimNode_RetargetPoseFromMesh`.
+- `AnimNodes/AnimNode_RetargetPoseFromMesh.h`:21 — `ERetargetSourceMode`.
 
 Official docs (UE 5.8):
 - IK Rig Retargeting — <https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine>

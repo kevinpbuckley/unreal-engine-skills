@@ -310,29 +310,29 @@ ecosystem, leader-pose setup, bone queries, and `ue-animation-system` cross-refe
 ## References & source material
 
 Engine source (UE 5.9, under `Engine/Source/Runtime/`):
-- `Engine/Classes/Engine/StaticMesh.h` — `UStaticMesh`, `NaniteSettings`:765,
-  `GetNaniteSettings()`:874, `SetNaniteSettings()`:883.
-- `Engine/Classes/Engine/SkeletalMesh.h` — `USkeletalMesh`, `GetSkeleton()`:780,
-  `GetPhysicsAsset()`:1592, `FindSocket()`:2712, `GetMaterials()`:966.
-- `Engine/Classes/Components/StaticMeshComponent.h` — `UStaticMeshComponent`:108,
-  `SetStaticMesh()`:463, `GetStaticMesh()`:466, `GetMaterial()`:678,
-  `GetSocketByName()`:940.
-- `Engine/Classes/Components/SkeletalMeshComponent.h` — `USkeletalMeshComponent`:341,
-  `SetSkeletalMesh()`:2193, `SetPhysicsAsset()`:2191, `SetAnimInstanceClass()`:1096.
+- `Engine/Classes/Engine/StaticMesh.h` — `UStaticMesh`, `NaniteSettings`:766,
+  `GetNaniteSettings()`:875, `SetNaniteSettings()`:884.
+- `Engine/Classes/Engine/SkeletalMesh.h` — `USkeletalMesh`, `GetSkeleton()`:781,
+  `GetPhysicsAsset()`:1593, `FindSocket()`:2713, `GetMaterials()`:967.
+- `Engine/Classes/Components/StaticMeshComponent.h` — `UStaticMeshComponent`:109,
+  `SetStaticMesh()`:464, `GetStaticMesh()`:467, `GetMaterial()`:679,
+  `GetSocketByName()`:941.
+- `Engine/Classes/Components/SkeletalMeshComponent.h` — `USkeletalMeshComponent`:342,
+  `SetSkeletalMesh()`:2194, `SetPhysicsAsset()`:2192, `SetAnimInstanceClass()`:1097.
 - `Engine/Classes/Components/SkinnedMeshComponent.h` — `USkinnedMeshComponent`,
-  `GetSocketByName()`:1991.
-- `Engine/Classes/Components/MeshComponent.h` — `UMeshComponent`, `SetMaterial()`:121,
-  `GetMaterial()`:119, `GetNumMaterials()`:118.
+  `GetSocketByName()`:1992.
+- `Engine/Classes/Components/MeshComponent.h` — `UMeshComponent`, `SetMaterial()`:132,
+  `GetMaterial()`:130, `GetNumMaterials()`:129.
 - `Engine/Classes/Components/InstancedStaticMeshComponent.h` —
-  `UInstancedStaticMeshComponent`:158, `AddInstance()`:271, `RemoveInstance()`:417,
-  `UpdateInstanceTransform()`:375, `GetInstanceCount()`:435.
+  `UInstancedStaticMeshComponent`:159, `AddInstance()`:272, `RemoveInstance()`:418,
+  `UpdateInstanceTransform()`:376, `GetInstanceCount()`:436.
 - `Engine/Classes/Components/HierarchicalInstancedStaticMeshComponent.h` — `UHISMC`.
-- `Engine/Classes/Engine/EngineTypes.h` — `FMeshNaniteSettings`:3286, `bEnabled`:3292.
-- `Engine/Classes/Engine/StaticMeshSocket.h` — `UStaticMeshSocket`:15.
+- `Engine/Classes/Engine/EngineTypes.h` — `FMeshNaniteSettings`:3287, `bEnabled`:3293.
+- `Engine/Classes/Engine/StaticMeshSocket.h` — `UStaticMeshSocket`:16.
 - `Engine/Classes/PhysicsEngine/BodySetup.h` — `UBodySetup`.
-- `PhysicsCore/Public/BodySetupCore.h` — `UBodySetupCore`, `CollisionTraceFlag`:37.
-- `PhysicsCore/Public/BodySetupEnums.h` — `ECollisionTraceFlag`:10,
-  `CTF_UseSimpleAsComplex`:17, `CTF_UseComplexAsSimple`:19.
+- `PhysicsCore/Public/BodySetupCore.h` — `UBodySetupCore`, `CollisionTraceFlag`:38.
+- `PhysicsCore/Public/BodySetupEnums.h` — `ECollisionTraceFlag`:11,
+  `CTF_UseSimpleAsComplex`:18, `CTF_UseComplexAsSimple`:20.
 - `Engine/Classes/PhysicsEngine/PhysicsAsset.h` — `UPhysicsAsset`.
 
 Python LOD access (UE 5.9): `Engine/Source/Editor/SkeletalMeshEditor/Public/SkeletalMeshEditorSubsystem.h`

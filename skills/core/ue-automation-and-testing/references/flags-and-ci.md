@@ -2,7 +2,7 @@
 
 Deep dive for [../SKILL.md](../SKILL.md). Covers the full `EAutomationTestFlags`
 reference, CI command-line recipes, report export, and a Gauntlet overview. Grounded
-in UE 5.8 (`Runtime/Core/Public/Misc/AutomationTest.h`:89).
+in UE 5.8 (`Runtime/Core/Public/Misc/AutomationTest.h`:90).
 
 ## `EAutomationTestFlags` reference
 
@@ -170,10 +170,10 @@ or running hour-scale stability/performance tests.
 
 ## Source citations (UE 5.9)
 
-- `Runtime/Core/Public/Misc/AutomationTest.h`:89 — `EAutomationTestFlags` enum with
+- `Runtime/Core/Public/Misc/AutomationTest.h`:90 — `EAutomationTestFlags` enum with
   all values and documentation comments.
-- `Runtime/Core/Public/Misc/AutomationTest.h`:151–156 — convenience mask constants
+- `Runtime/Core/Public/Misc/AutomationTest.h`:152–157 — convenience mask constants
   (`EAutomationTestFlags_ApplicationContextMask`, `EAutomationTestFlags_FilterMask`,
   `EAutomationTestFlags_PriorityMask`, etc.).
-- `Runtime/Core/Public/Misc/AutomationTest.h`:1747–1750 — `bSuppressLogWarnings`,
+- `Runtime/Core/Public/Misc/AutomationTest.h`:1748–1751 — `bSuppressLogWarnings`,
   `bElevateLogWarningsToErrors`, `SuppressedLogCategories`.

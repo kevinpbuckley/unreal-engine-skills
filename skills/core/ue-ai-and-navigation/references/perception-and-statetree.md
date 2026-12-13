@@ -72,7 +72,7 @@ refreshed, it is forgotten. Set `MaxAge = 0` to never forget.
 
 To reset all known percepts immediately:
 ```cpp
-PerceptionComp->ForgetAll(); // AIPerceptionComponent.h:346
+PerceptionComp->ForgetAll(); // AIPerceptionComponent.h:347
 ```
 
 To forget a specific actor:
@@ -150,7 +150,7 @@ mirror BT composites. It is data-oriented: task state lives in typed structs, no
 ### UStateTreeAIComponent
 
 Declared at
-`Plugins/Runtime/GameplayStateTree/Source/GameplayStateTreeModule/Public/Components/StateTreeAIComponent.h`:16.
+`Plugins/Runtime/GameplayStateTree/Source/GameplayStateTreeModule/Public/Components/StateTreeAIComponent.h`:17.
 Subclasses `UStateTreeComponent`, which is a `UBrainComponent` — the same interface that
 `UBehaviorTreeComponent` implements. Adding it to an `AAIController` replaces the BT brain
 with a StateTree brain.
@@ -167,7 +167,7 @@ TObjectPtr<UStateTree> StateTreeAsset;
 
 // In OnPossess:
 StateTreeComp->SetStateTree(StateTreeAsset);
-StateTreeComp->StartLogic();   // UBrainComponent::StartLogic — StateTreeComponent.h:54
+StateTreeComp->StartLogic();   // UBrainComponent::StartLogic — StateTreeComponent.h:55
 ```
 
 ### Authoring C++ StateTree tasks

@@ -272,35 +272,35 @@ default). Migrate by replacing axis/action map entries with `UInputAction` + `UI
 
 Engine source (UE 5.9, plugin path prefix:
 `Engine/Plugins/EnhancedInput/Source/EnhancedInput/Public/`):
-- `InputAction.h` — `UInputAction`:55 (`UDataAsset` subclass), `EInputActionValueType`
-  (`InputActionValue.h`:10, `Boolean`/`Axis1D`/`Axis2D`/`Axis3D`),
-  `EInputActionAccumulationBehavior`:24,
-  `FInputActionInstance`:207 (`GetValue()`:259, `GetTriggerEvent()`:256).
-- `InputActionValue.h` — `FInputActionValue`:23; `Get<bool>()`:205, `Get<float>()`:212,
-  `Get<FVector2D>()`:218, `Get<FVector>()`:224; `EInputActionValueType` reused here.
-- `InputMappingContext.h` — `UInputMappingContext`:87 (`UDataAsset` subclass);
-  `DefaultKeyMappings`:101 (5.7 replacement for deprecated `Mappings`).
-- `EnhancedInputComponent.h` — `UEnhancedInputComponent`:373; `BindAction` template
-  macro `DEFINE_BIND_ACTION`:480 (four signature overloads); `BindActionValue`:553;
-  `RemoveBinding`:475; `BindActionInstanceLambda`:539.
-- `EnhancedInputSubsystems.h` — `UEnhancedInputLocalPlayerSubsystem`:21
+- `InputAction.h` — `UInputAction`:56 (`UDataAsset` subclass), `EInputActionValueType`
+  (`InputActionValue.h`:11, `Boolean`/`Axis1D`/`Axis2D`/`Axis3D`),
+  `EInputActionAccumulationBehavior`:25,
+  `FInputActionInstance`:208 (`GetValue()`:260, `GetTriggerEvent()`:257).
+- `InputActionValue.h` — `FInputActionValue`:24; `Get<bool>()`:206, `Get<float>()`:213,
+  `Get<FVector2D>()`:219, `Get<FVector>()`:225; `EInputActionValueType` reused here.
+- `InputMappingContext.h` — `UInputMappingContext`:88 (`UDataAsset` subclass);
+  `DefaultKeyMappings`:102 (5.7 replacement for deprecated `Mappings`).
+- `EnhancedInputComponent.h` — `UEnhancedInputComponent`:374; `BindAction` template
+  macro `DEFINE_BIND_ACTION`:481 (four signature overloads); `BindActionValue`:554;
+  `RemoveBinding`:476; `BindActionInstanceLambda`:540.
+- `EnhancedInputSubsystems.h` — `UEnhancedInputLocalPlayerSubsystem`:22
   (`ULocalPlayerSubsystem` + `IEnhancedInputSubsystemInterface`);
-  `AddMappingContext`:37; `RemoveMappingContext`:38.
-- `EnhancedInputSubsystemInterface.h` — `IEnhancedInputSubsystemInterface`:103;
-  `FModifyContextOptions`:47 (`bIgnoreAllPressedKeysUntilRelease`, `bForceImmediately`,
-  `bNotifyUserSettings`); `HasMappingContext`:368; `ClearAllMappings`:256.
-- `InputTriggers.h` — `ETriggerEvent`:34 (`None`/`Triggered`/`Started`/`Ongoing`/
-  `Canceled`/`Completed`); `UInputTrigger`:113 (`ActuationThreshold`:130);
-  concrete triggers: `UInputTriggerPressed`:279, `UInputTriggerReleased`:298,
-  `UInputTriggerHold`:318 (`HoldTimeThreshold`:334), `UInputTriggerTap`:365,
-  `UInputTriggerPulse`:457, `UInputTriggerChordAction`:494.
-- `InputModifiers.h` — `UInputModifier`:16 (`ModifyRaw_Implementation`); concrete
-  modifiers: `UInputModifierDeadZone`:170, `UInputModifierNegate`:253,
-  `UInputModifierSwizzleAxis`:412 (`EInputAxisSwizzle::YXZ`), `UInputModifierScalar`:213,
-  `UInputModifierSmooth`:275, `UInputModifierResponseCurveExponential`:306.
-- `EnhancedActionKeyMapping.h` — `FEnhancedActionKeyMapping`:37 (`Action`, `Key`,
+  `AddMappingContext`:38; `RemoveMappingContext`:39.
+- `EnhancedInputSubsystemInterface.h` — `IEnhancedInputSubsystemInterface`:104;
+  `FModifyContextOptions`:48 (`bIgnoreAllPressedKeysUntilRelease`, `bForceImmediately`,
+  `bNotifyUserSettings`); `HasMappingContext`:369; `ClearAllMappings`:257.
+- `InputTriggers.h` — `ETriggerEvent`:35 (`None`/`Triggered`/`Started`/`Ongoing`/
+  `Canceled`/`Completed`); `UInputTrigger`:114 (`ActuationThreshold`:131);
+  concrete triggers: `UInputTriggerPressed`:280, `UInputTriggerReleased`:299,
+  `UInputTriggerHold`:319 (`HoldTimeThreshold`:335), `UInputTriggerTap`:366,
+  `UInputTriggerPulse`:458, `UInputTriggerChordAction`:495.
+- `InputModifiers.h` — `UInputModifier`:17 (`ModifyRaw_Implementation`); concrete
+  modifiers: `UInputModifierDeadZone`:171, `UInputModifierNegate`:254,
+  `UInputModifierSwizzleAxis`:413 (`EInputAxisSwizzle::YXZ`), `UInputModifierScalar`:214,
+  `UInputModifierSmooth`:276, `UInputModifierResponseCurveExponential`:307.
+- `EnhancedActionKeyMapping.h` — `FEnhancedActionKeyMapping`:38 (`Action`, `Key`,
   `Modifiers[]`, `Triggers[]`).
-- `EnhancedInputDeveloperSettings.h` — `UEnhancedInputDeveloperSettings`:43
+- `EnhancedInputDeveloperSettings.h` — `UEnhancedInputDeveloperSettings`:44
   (`DefaultMappingContexts`, `bEnableInputModeFiltering`, `DefaultInputMode`).
 
 Official docs (UE 5.8):

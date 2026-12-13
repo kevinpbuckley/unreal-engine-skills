@@ -13,19 +13,19 @@ A Blueprint can contain multiple graph types. Each type compiles differently.
 
 ### Event Graph (Uber-graph)
 
-The Event Graph is a collection of pages (`UBlueprint::UbergraphPages`, `Blueprint.h`:535) that
+The Event Graph is a collection of pages (`UBlueprint::UbergraphPages`, `Blueprint.h`:536) that
 the compiler merges into a single `UFunction` called the **uber-graph** stored in
 `UBlueprintGeneratedClass::UberGraphFunction`. All events — `BeginPlay`, `Tick`, input events,
 custom events, and component-bound events — share this merged function, dispatched by a jump
 table at the top. The persistent frame that holds local variables across latent calls
-(`FPointerToUberGraphFrame`, `BlueprintGeneratedClass.h`:86) lives on each instance.
+(`FPointerToUberGraphFrame`, `BlueprintGeneratedClass.h`:87) lives on each instance.
 
 Execution flow travels along white exec wires. The runtime evaluates pure nodes (no exec pins)
 on demand as their outputs are consumed, rather than in a fixed linear order.
 
 ### Functions
 
-Function graphs live in `UBlueprint::FunctionGraphs` (`Blueprint.h`:539). Each compiles to a
+Function graphs live in `UBlueprint::FunctionGraphs` (`Blueprint.h`:540). Each compiles to a
 separate `UFunction` with its own call frame. Functions:
 
 - Can have inputs (parameters) and outputs (return values).
@@ -38,13 +38,13 @@ separate `UFunction` with its own call frame. Functions:
 
 ### Construction Script
 
-The Construction Script (`UBlueprint::SimpleConstructionScript`, `Blueprint.h`:530) runs during
-`AActor::ExecuteConstruction` (`Actor.h`:3439), which calls `OnConstruction(Transform)`
-(`Actor.h`:3445). It runs:
+The Construction Script (`UBlueprint::SimpleConstructionScript`, `Blueprint.h`:531) runs during
+`AActor::ExecuteConstruction` (`Actor.h`:3440), which calls `OnConstruction(Transform)`
+(`Actor.h`:3446). It runs:
 
 - Whenever the actor is **spawned** (including in PIE).
 - Whenever a **property is changed** on a placed instance in the editor.
-- When the actor is **dragged** in the editor (if `bRunConstructionScriptOnDrag` is set, `Blueprint.h`:445).
+- When the actor is **dragged** in the editor (if `bRunConstructionScriptOnDrag` is set, `Blueprint.h`:446).
 
 This makes the Construction Script the right place for procedural setup that depends on
 properties — layout-sensitive component configuration, runtime parameter setup, spawning child
@@ -52,13 +52,13 @@ actors. It must be **idempotent** because it can run many times (each property e
 re-run). Never rely on persistent state accumulated across multiple Construction Script runs.
 
 The SCS is executed via `USimpleConstructionScript::ExecuteScriptOnActor`
-(`SimpleConstructionScript.h`:47), which instantiates component templates in the SCS tree and
+(`SimpleConstructionScript.h`:48), which instantiates component templates in the SCS tree and
 attaches them. Native (C++) components created in the actor's C++ constructor are already present
 when the SCS runs; the SCS components are parented to them per the authored hierarchy.
 
 ### Macros
 
-Macro graphs live in `UBlueprint::MacroGraphs` (`Blueprint.h`:547). Unlike functions, macros
+Macro graphs live in `UBlueprint::MacroGraphs` (`Blueprint.h`:548). Unlike functions, macros
 are **inlined** at the call site at compile time — the macro graph's nodes are copy-pasted into
 the calling graph. Consequences:
 
@@ -86,7 +86,7 @@ points at, without casting to a specific type).
 Blueprint variables are stored as `FBPVariableDescription` entries in `UBlueprint::NewVariables`
 (in `Blueprint.h`). During compilation, each `FBPVariableDescription` is turned into an
 `FProperty` on the `UBlueprintGeneratedClass`. The field flags in `FBPVariableDescription`
-(`PropertyFlags`, `Blueprint.h`:219) map directly to `EPropertyFlags` (the same flags used by
+(`PropertyFlags`, `Blueprint.h`:220) map directly to `EPropertyFlags` (the same flags used by
 `UPROPERTY` specifiers).
 
 Common flag → specifier mappings:
@@ -100,7 +100,7 @@ Common flag → specifier mappings:
 | Replicated | `Replicated` | `CPF_Net` |
 | Transient | `Transient` | `CPF_Transient` |
 
-Variable **categories** (`FBPVariableDescription::Category`, `Blueprint.h`:215) organize
+Variable **categories** (`FBPVariableDescription::Category`, `Blueprint.h`:216) organize
 variables in the Details panel and Blueprint editor. There is no enforcement of category names;
 they are purely organizational. The category is serialized and survives Blueprint recompile.
 
@@ -130,13 +130,13 @@ Important nuances:
   `FBlueprintCookedComponentInstancingData` (one entry per SCS node) for a fast binary instancing
   path that avoids full archetype serialization.
 - **Timeline nodes** in the Event Graph compile to `UTimelineTemplate` objects stored in
-  `UBlueprintGeneratedClass::Timelines` (`BlueprintGeneratedClass.h`:482). At runtime, each
+  `UBlueprintGeneratedClass::Timelines` (`BlueprintGeneratedClass.h`:483). At runtime, each
   timeline becomes a `UTimelineComponent` on the actor.
 
 ## Version notes
 
 - The SCS model (`USimpleConstructionScript` / `USCS_Node`) is stable across UE5.
-- `bRunConstructionScriptInSequencer` (`Blueprint.h`:449) was added in UE4 and controls CS
+- `bRunConstructionScriptInSequencer` (`Blueprint.h`:450) was added in UE4 and controls CS
   execution during Sequencer playback; it is present and stable in UE 5.8.
 - Line numbers cited above are from the UE 5.8 headers; verify with a Grep if a patch release
   shifts them.

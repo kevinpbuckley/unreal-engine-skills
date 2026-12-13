@@ -228,7 +228,7 @@ reference with less-common options.
 `CreateDefaultSubobject` is declared on `UObject` (`Object.h`:153). `NewObject` template
 overloads are in `UObjectGlobals.h` (lines 1936, 1964, 1979).
 
-The **CDO** is created by `UClass::GetDefaultObject` (`Class.h`:4521) the first time it is needed.
+The **CDO** is created by `UClass::GetDefaultObject` (`Class.h`:4522) the first time it is needed.
 After construction the CDO is read-only; modify only through archetype/default propagation.
 
 Full construction paths, CDO lifecycle, and `PostInitProperties` are in
@@ -244,7 +244,7 @@ Full construction paths, CDO lifecycle, and `PostInitProperties` are in
 | Non-UObject heap object, shared ownership | `TSharedPtr<T>` / `TSharedRef<T>` |
 | Asset reference loaded on demand | `TSoftObjectPtr<T>` / `TSoftClassPtr<T>` |
 
-`TObjectPtr<T>` (declared in `ObjectPtr.h`:519) is the modern form for UPROPERTY members in UE5.
+`TObjectPtr<T>` (declared in `ObjectPtr.h`:520) is the modern form for UPROPERTY members in UE5.
 Older code uses raw `T* UPROPERTY()` pointers, which still compile and work. Legacy code you
 encounter will mix both styles.
 
@@ -256,13 +256,13 @@ encounter will mix both styles.
 - **Gameplay logic in the constructor** → runs on the CDO and in the editor; no world, no
   gameplay. Always put gameplay init in `BeginPlay`.
 - **`CreateDefaultSubobject` outside the constructor** → asserts (detected by
-  `FObjectInitializer::AssertIfInConstructor`, `UObjectGlobals.h`:1941).
+  `FObjectInitializer::AssertIfInConstructor`, `UObjectGlobals.h`:1942).
 - **`NewObject` with an empty name inside a constructor** → also asserts; use
   `CreateDefaultSubobject` instead.
 - **Calling editor-only API from runtime code** → packaging failures; guard with `#if WITH_EDITOR`.
 - **`UENUM` not backed by `uint8`** → Blueprint-unusable; `BlueprintType` enum must be `uint8`.
 - **`ClassDefaultObject` accessed directly** → deprecated as of UE 5.6; use
-  `GetDefaultObject()`/`GetDefault<T>()` instead (`Class.h`:4045).
+  `GetDefaultObject()`/`GetDefault<T>()` instead (`Class.h`:4046).
 - **`FName`/`FString`/`FText` mix-ups** → see `ue-core-types-and-containers`.
 
 ## Version notes
@@ -280,15 +280,15 @@ Engine source (UE 5.9, under `Engine/Source/Runtime/CoreUObject/Public/UObject/`
 - `Object.h`:100 — `UObject` class definition; `:153` — `CreateDefaultSubobject`; `:228` —
   `PostInitProperties`; `:363` — `BeginDestroy`; `:370` — `IsReadyForFinishDestroy`; `:384` —
   `FinishDestroy`; `:1891` — `IsValid()`.
-- `ObjectMacros.h`:778 — `UPROPERTY`/`UFUNCTION`/`USTRUCT`/`UENUM` macro stubs; `:800` —
-  `GENERATED_BODY`; `:832` — `UCLASS` specifiers; `:985` — `UFUNCTION` specifiers; `:1086` —
-  `UPROPERTY` specifiers; `:1216` — `USTRUCT` specifiers.
-- `Class.h`:495 — `UStruct`; `:1774` — `UScriptStruct`; `:3893` — `UClass`; `:4045` —
-  deprecated `ClassDefaultObject` field (5.6+); `:4521` — `GetDefaultObject()`.
-- `UObjectGlobals.h`:1936 — `NewObject<T>(Outer, Class, Name, …)`; `:1964` —
-  `NewObject<T>(Outer)` (no name); `:1979` — `NewObject<T>(Outer, Name, …)`.
-- `ObjectPtr.h`:519 — `TObjectPtr<T>`.
-- `Interface.h`:18 — `UInterface` base class.
+- `ObjectMacros.h`:779 — `UPROPERTY`/`UFUNCTION`/`USTRUCT`/`UENUM` macro stubs; `:801` —
+  `GENERATED_BODY`; `:833` — `UCLASS` specifiers; `:986` — `UFUNCTION` specifiers; `:1087` —
+  `UPROPERTY` specifiers; `:1217` — `USTRUCT` specifiers.
+- `Class.h`:496 — `UStruct`; `:1775` — `UScriptStruct`; `:3894` — `UClass`; `:4046` —
+  deprecated `ClassDefaultObject` field (5.6+); `:4522` — `GetDefaultObject()`.
+- `UObjectGlobals.h`:1937 — `NewObject<T>(Outer, Class, Name, …)`; `:1965` —
+  `NewObject<T>(Outer)` (no name); `:1980` — `NewObject<T>(Outer, Name, …)`.
+- `ObjectPtr.h`:520 — `TObjectPtr<T>`.
+- `Interface.h`:19 — `UInterface` base class.
 
 Official docs (UE 5.8):
 - Objects — <https://dev.epicgames.com/documentation/unreal-engine/objects-in-unreal-engine>

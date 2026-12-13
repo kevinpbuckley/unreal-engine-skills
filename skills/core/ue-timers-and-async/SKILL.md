@@ -379,29 +379,29 @@ subclass `UBlueprintAsyncActionBase` instead of implementing a raw `FPendingLate
 ## References & source material
 
 Engine source (UE 5.9, under `Engine/Source/`):
-- `Runtime/Engine/Classes/Engine/TimerHandle.h` — `FTimerHandle`:11.
-- `Runtime/Engine/Public/TimerManager.h` — `FTimerManager`:137, `SetTimer`:167,
-  `SetTimerForNextTick`:249, `ClearTimer`:281, `PauseTimer`:304, `UnPauseTimer`:311,
-  `IsTimerActive`:331, `GetTimerRemaining`:444, `ClearAllTimersForObject`:291,
-  `FTimerManagerTimerParameters`:124.
-- `Runtime/Core/Public/Async/Async.h` — `EAsyncExecution`:27 (enum with `TaskGraph`,
-  `Thread`, `ThreadPool`, `TaskGraphMainThread`, `TaskGraphMainTick`), `Async`:299,
-  `AsyncTask`:463.
-- `Runtime/Core/Public/Async/AsyncWork.h` — `FAutoDeleteAsyncTask`:60,
-  `FAsyncTaskBase`:208, `FAsyncTask`:587, `FNonAbandonableTask`:666.
-- `Runtime/Core/Public/Async/TaskGraphInterfaces.h` — `ENamedThreads`:54 (namespace,
+- `Runtime/Engine/Classes/Engine/TimerHandle.h` — `FTimerHandle`:12.
+- `Runtime/Engine/Public/TimerManager.h` — `FTimerManager`:138, `SetTimer`:168,
+  `SetTimerForNextTick`:250, `ClearTimer`:282, `PauseTimer`:305, `UnPauseTimer`:312,
+  `IsTimerActive`:332, `GetTimerRemaining`:445, `ClearAllTimersForObject`:292,
+  `FTimerManagerTimerParameters`:125.
+- `Runtime/Core/Public/Async/Async.h` — `EAsyncExecution`:28 (enum with `TaskGraph`,
+  `Thread`, `ThreadPool`, `TaskGraphMainThread`, `TaskGraphMainTick`), `Async`:300,
+  `AsyncTask`:464.
+- `Runtime/Core/Public/Async/AsyncWork.h` — `FAutoDeleteAsyncTask`:61,
+  `FAsyncTaskBase`:209, `FAsyncTask`:588, `FNonAbandonableTask`:667.
+- `Runtime/Core/Public/Async/TaskGraphInterfaces.h` — `ENamedThreads`:55 (namespace,
   `GameThread`, `AnyThread`, `RHIThread`).
-- `Runtime/Core/Public/Async/Future.h` — `TFuture`:378, `TPromise`:527.
+- `Runtime/Core/Public/Async/Future.h` — `TFuture`:379, `TPromise`:528.
 - `Runtime/Core/Public/Tasks/Task.h` — `UE::Tasks::TTask`, `FTask` alias, `Launch`,
   `AddNested`, `Wait` in `namespace UE::Tasks`.
-- `Runtime/Core/Public/Tasks/Pipe.h` — `UE::Tasks::FPipe`:28.
-- `Runtime/Core/Public/HAL/Runnable.h` — `FRunnable`:20 (`Init`, `Run`, `Stop`, `Exit`).
-- `Runtime/Core/Public/HAL/RunnableThread.h` — `FRunnableThread`:19, `Create`:44.
-- `Runtime/Core/Public/Containers/Ticker.h` — `FTSTicker`:26, `AddTicker`:45,
-  `RemoveTicker`:66, `FTSTickerObjectBase`:136.
-- `Runtime/Core/Public/HAL/CriticalSection.h` — `FCriticalSection`:53 (alias for
+- `Runtime/Core/Public/Tasks/Pipe.h` — `UE::Tasks::FPipe`:29.
+- `Runtime/Core/Public/HAL/Runnable.h` — `FRunnable`:21 (`Init`, `Run`, `Stop`, `Exit`).
+- `Runtime/Core/Public/HAL/RunnableThread.h` — `FRunnableThread`:20, `Create`:45.
+- `Runtime/Core/Public/Containers/Ticker.h` — `FTSTicker`:27, `AddTicker`:46,
+  `RemoveTicker`:67, `FTSTickerObjectBase`:137.
+- `Runtime/Core/Public/HAL/CriticalSection.h` — `FCriticalSection`:54 (alias for
   `UE::FPlatformRecursiveMutex`).
-- `Runtime/Core/Public/Misc/ScopeLock.h` — `FScopeLock`:140.
+- `Runtime/Core/Public/Misc/ScopeLock.h` — `FScopeLock`:141.
 
 Official docs (UE 5.8, verified):
 - Gameplay Timers —

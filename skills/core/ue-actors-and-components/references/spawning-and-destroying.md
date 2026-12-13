@@ -31,7 +31,7 @@ subclass. Spawning the C++ class directly bypasses any components/defaults added
 
 ## `FActorSpawnParameters`
 
-`World.h`:419 — the optional knobs. Common fields:
+`World.h`:420 — the optional knobs. Common fields:
 
 | Field | Purpose |
 |---|---|
@@ -54,7 +54,7 @@ Params.SpawnCollisionHandlingOverride =
 
 ## Collision handling on spawn
 
-`ESpawnActorCollisionHandlingMethod` (`EngineTypes.h`:4460) decides what happens when the spawn
+`ESpawnActorCollisionHandlingMethod` (`EngineTypes.h`:4461) decides what happens when the spawn
 transform overlaps existing geometry:
 
 | Value | Behavior |
@@ -79,7 +79,7 @@ AProjectile* P = GetWorld()->SpawnActorDeferred<AProjectile>(ProjectileClass, Sp
                                                              /*Owner=*/this, /*Instigator=*/GetInstigator());
 P->Damage = 50.f;            // configure the valid-but-incomplete instance
 P->SetReplicates(true);
-P->FinishSpawning(SpawnTransform);   // Actor.h:3117 — runs construction → PostInitializeComponents → BeginPlay
+P->FinishSpawning(SpawnTransform);   // Actor.h:3118 — runs construction → PostInitializeComponents → BeginPlay
 ```
 
 `SpawnActorDeferred` runs everything up to `PostActorCreated`, then pauses; `FinishSpawning`
@@ -98,7 +98,7 @@ Actor->SetLifeSpan(5.f);          // auto-Destroy after N seconds
 garbage collection frees it later. `EndPlay(EEndPlayReason::Destroyed)` runs as part of this —
 put cleanup there, since `EndPlay` also covers level transitions, PIE end, and streaming unload.
 Don't keep raw pointers to actors that may be destroyed; use `TWeakObjectPtr<AActor>` and check
-`IsValid()`. `EEndPlayReason` is defined at `EngineTypes.h`:3719.
+`IsValid()`. `EEndPlayReason` is defined at `EngineTypes.h`:3720.
 
 ## Object pooling (when spawn/destroy churn matters)
 

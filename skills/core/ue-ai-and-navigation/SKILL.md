@@ -74,7 +74,7 @@ On the pawn (or its Blueprint):
 - `AIControllerClass = AMyAIController::StaticClass()`
 - `AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned`
 
-`RunBehaviorTree` is declared at `AIController.h`:262. It also sets
+`RunBehaviorTree` is declared at `AIController.h`:263. It also sets
 `bStartAILogicOnPossess` (line 98) which auto-starts the BT when possessed.
 In server-only AI, the controller only exists on the server; guard client-side calls.
 
@@ -87,7 +87,7 @@ working memory — typed key/value pairs (Object, Vector, Bool, Float, Int, Name
 // Write a key from C++ (controller or task):
 if (UBlackboardComponent* BB = GetBlackboardComponent())
 {
-    BB->SetValueAsObject(TEXT("TargetActor"), Player);    // BlackboardComponent.h:133
+    BB->SetValueAsObject(TEXT("TargetActor"), Player);    // BlackboardComponent.h:134
     BB->SetValueAsBool(TEXT("bCanSeePlayer"), true);      // line 148
     BB->SetValueAsVector(TEXT("LastKnownLocation"), Loc); // line 157
 }
@@ -130,14 +130,14 @@ full instancing model, node memory, composite abort modes, and service intervals
 
 ```cpp
 // Issue movement from the AIController:
-MoveToActor(TargetActor, /*AcceptanceRadius*/ 50.f);      // AIController.h:172
-MoveToLocation(Destination, 50.f);                         // AIController.h:187
+MoveToActor(TargetActor, /*AcceptanceRadius*/ 50.f);      // AIController.h:173
+MoveToLocation(Destination, 50.f);                         // AIController.h:188
 
 // React to completion:
 virtual void OnMoveCompleted(FAIRequestID RequestID,
-    const FPathFollowingResult& Result) override;           // AIController.h:230
+    const FPathFollowingResult& Result) override;           // AIController.h:231
 // Or bind the dynamic delegate:
-ReceiveMoveCompleted.AddDynamic(this, &AMyCtrl::OnMoveDone); // AIController.h:240
+ReceiveMoveCompleted.AddDynamic(this, &AMyCtrl::OnMoveDone); // AIController.h:241
 ```
 
 **Setup checklist:**
@@ -166,7 +166,7 @@ position", "closest visible health pickup".
 **Run from C++:**
 ```cpp
 // In an AIController or BT task:
-FEnvQueryRequest Request(CoverQuery, this); // EnvQueryManager.h:80
+FEnvQueryRequest Request(CoverQuery, this); // EnvQueryManager.h:81
 Request.Execute(EEnvQueryRunMode::SingleResult, this,
     &AMyAIController::OnCoverQueryFinished); // EnvQueryManager.h:97-106
 
@@ -204,14 +204,14 @@ SightConfig->LoseSightRadius = 2500.f;
 SightConfig->PeripheralVisionAngleDegrees = 60.f;
 SightConfig->DetectionByAffiliation.bDetectEnemies = true;
 SightConfig->DetectionByAffiliation.bDetectNeutrals = true;
-PerceptionComp->ConfigureSense(*SightConfig);    // AIPerceptionComponent.h:319
+PerceptionComp->ConfigureSense(*SightConfig);    // AIPerceptionComponent.h:320
 PerceptionComp->SetDominantSense(SightConfig->GetSenseImplementation());
 ```
 
 Bind the update delegate in `BeginPlay`:
 ```cpp
 PerceptionComp->OnTargetPerceptionUpdated.AddDynamic(
-    this, &AMyAIController::OnTargetPerceptionUpdated); // AIPerceptionComponent.h:423
+    this, &AMyAIController::OnTargetPerceptionUpdated); // AIPerceptionComponent.h:424
 
 void AMyAIController::OnTargetPerceptionUpdated(AActor* Actor, FAIStimulus Stimulus)
 {
@@ -299,41 +299,41 @@ the **`ue-statetree`** skill.
 ## References & source material
 
 Engine source (UE 5.9, under `Engine/Source/Runtime/`):
-- `AIModule/Classes/AIController.h` — `AAIController`:87, `MoveToActor`:172,
-  `MoveToLocation`:187, `OnMoveCompleted`:230, `ReceiveMoveCompleted`:240,
-  `RunBehaviorTree`:262, `OnPossess`:351, `GetBlackboardComponent`:451.
-- `AIModule/Classes/BehaviorTree/BehaviorTreeComponent.h` — `UBehaviorTreeComponent`:104,
-  `StartTree`:137, `StopTree`:140, `RestartTree`:146.
-- `AIModule/Classes/BehaviorTree/BTTaskNode.h` — `UBTTaskNode`:33, `ExecuteTask`:40,
-  `AbortTask`:48, `FinishLatentTask`:80.
-- `AIModule/Classes/BehaviorTree/BTDecorator.h` — `UBTDecorator`:37,
-  `CalculateRawConditionValue`:121, `FlowAbortMode`:98.
-- `AIModule/Classes/BehaviorTree/BTService.h` — `UBTService`:34, `Interval`:52.
-- `AIModule/Classes/BehaviorTree/BlackboardComponent.h` — `UBlackboardComponent`:42,
-  `SetValueAsObject`:133, `SetValueAsBool`:148, `SetValueAsVector`:157,
-  `GetValueAsObject`:103, `RegisterObserver`:73.
-- `AIModule/Classes/EnvironmentQuery/EnvQueryManager.h` — `FEnvQueryRequest`:70,
-  `FEnvQueryRequest::Execute`:97, `UEnvQueryManager`:207, `RunQuery`:223,
-  `RunInstantQuery`:238, `RunEQSQuery` (static):279.
-- `AIModule/Classes/Perception/AIPerceptionComponent.h` — `UAIPerceptionComponent`:208,
-  `SensesConfig`:219, `ConfigureSense`:319, `ForgetAll`:346,
-  `GetCurrentlyPerceivedActors`:372, `OnPerceptionUpdated`:396,
-  `OnTargetPerceptionUpdated`:423.
-- `AIModule/Classes/Perception/AISenseConfig_Sight.h` — `UAISenseConfig_Sight`:18,
-  `SightRadius`:28, `LoseSightRadius`:32, `PeripheralVisionAngleDegrees`:37.
-- `AIModule/Classes/Navigation/PathFollowingComponent.h` — `UPathFollowingComponent`:216,
-  `RequestMove`:248.
-- `NavigationSystem/Public/NavigationSystem.h` — `UNavigationSystemV1`:292,
-  `GetNavigationSystem`:507, `FindPathToLocationSynchronously`:540,
-  `FindPathToActorSynchronously`:546.
-- `NavigationSystem/Public/NavMesh/RecastNavMesh.h` — `ARecastNavMesh`:651.
+- `AIModule/Classes/AIController.h` — `AAIController`:88, `MoveToActor`:173,
+  `MoveToLocation`:188, `OnMoveCompleted`:231, `ReceiveMoveCompleted`:241,
+  `RunBehaviorTree`:263, `OnPossess`:352, `GetBlackboardComponent`:452.
+- `AIModule/Classes/BehaviorTree/BehaviorTreeComponent.h` — `UBehaviorTreeComponent`:105,
+  `StartTree`:138, `StopTree`:141, `RestartTree`:147.
+- `AIModule/Classes/BehaviorTree/BTTaskNode.h` — `UBTTaskNode`:34, `ExecuteTask`:41,
+  `AbortTask`:49, `FinishLatentTask`:81.
+- `AIModule/Classes/BehaviorTree/BTDecorator.h` — `UBTDecorator`:38,
+  `CalculateRawConditionValue`:122, `FlowAbortMode`:99.
+- `AIModule/Classes/BehaviorTree/BTService.h` — `UBTService`:35, `Interval`:53.
+- `AIModule/Classes/BehaviorTree/BlackboardComponent.h` — `UBlackboardComponent`:43,
+  `SetValueAsObject`:134, `SetValueAsBool`:149, `SetValueAsVector`:158,
+  `GetValueAsObject`:104, `RegisterObserver`:74.
+- `AIModule/Classes/EnvironmentQuery/EnvQueryManager.h` — `FEnvQueryRequest`:71,
+  `FEnvQueryRequest::Execute`:98, `UEnvQueryManager`:209, `RunQuery`:225,
+  `RunInstantQuery`:240, `RunEQSQuery` (static):279.
+- `AIModule/Classes/Perception/AIPerceptionComponent.h` — `UAIPerceptionComponent`:209,
+  `SensesConfig`:220, `ConfigureSense`:320, `ForgetAll`:347,
+  `GetCurrentlyPerceivedActors`:373, `OnPerceptionUpdated`:397,
+  `OnTargetPerceptionUpdated`:424.
+- `AIModule/Classes/Perception/AISenseConfig_Sight.h` — `UAISenseConfig_Sight`:19,
+  `SightRadius`:29, `LoseSightRadius`:33, `PeripheralVisionAngleDegrees`:38.
+- `AIModule/Classes/Navigation/PathFollowingComponent.h` — `UPathFollowingComponent`:217,
+  `RequestMove`:249.
+- `NavigationSystem/Public/NavigationSystem.h` — `UNavigationSystemV1`:293,
+  `GetNavigationSystem`:508, `FindPathToLocationSynchronously`:541,
+  `FindPathToActorSynchronously`:547.
+- `NavigationSystem/Public/NavMesh/RecastNavMesh.h` — `ARecastNavMesh`:652.
 
 Plugins (UE 5.8, under `Engine/Plugins/Runtime/`):
 - `StateTree/Source/StateTreeModule/Public/StateTree.h` — `UStateTree` asset.
 - `GameplayStateTree/Source/GameplayStateTreeModule/Public/Components/StateTreeAIComponent.h`
-  — `UStateTreeAIComponent`:16.
+  — `UStateTreeAIComponent`:17.
 - `GameplayStateTree/Source/GameplayStateTreeModule/Public/Components/StateTreeComponent.h`
-  — `UStateTreeComponent`:39, `StartLogic`:54, `StopLogic`:56.
+  — `UStateTreeComponent`:40, `StartLogic`:55, `StopLogic`:57.
 
 Official docs (UE 5.8):
 - Artificial Intelligence — <https://dev.epicgames.com/documentation/unreal-engine/artificial-intelligence-in-unreal-engine>

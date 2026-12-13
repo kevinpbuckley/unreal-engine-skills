@@ -33,7 +33,7 @@ a named subdirectory (e.g. `Engine\Plugins\EnhancedInput\`).
 | **Core** | `"Core"` | `Runtime\Core\Public\` | `TArray`, `TMap`, `TSet`, `FString`, `FName`, `FVector`, `FQuat`, `FTransform`, `TSharedPtr`, `FDelegateHandle` |
 | **CoreUObject** | `"CoreUObject"` | `Runtime\CoreUObject\Public\UObject\` | `UObject`, `UClass`, `UPackage`, `FObjectInitializer`, `TSubclassOf<>` |
 | **Engine** | `"Engine"` | `Runtime\Engine\Classes\` + `Runtime\Engine\Public\` | `AActor`, `UActorComponent`, `UWorld`, `UGameInstance`, `UGameEngine`, `AGameModeBase`, `APlayerController`, `APawn`, `ACharacter`, `UKismetSystemLibrary` |
-| **GameplayTags** | `"GameplayTags"` | `Runtime\GameplayTags\Classes\` | `FGameplayTag`:41, `FGameplayTagContainer`:247 |
+| **GameplayTags** | `"GameplayTags"` | `Runtime\GameplayTags\Classes\` | `FGameplayTag`:42, `FGameplayTagContainer`:248 |
 | **SlateCore** | `"SlateCore"` | `Runtime\SlateCore\Public\` | Slate geometry, brush, input, widget base |
 | **Slate** | `"Slate"` | `Runtime\Slate\Public\` | Concrete widget types |
 | **UMG** | `"UMG"` | `Runtime\UMG\Public\` | `UUserWidget`, `UWidgetComponent`, Blueprint widget bindings |

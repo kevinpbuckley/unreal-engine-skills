@@ -167,13 +167,13 @@ Source: `Runtime/GameplayDebugger/Public/GameplayDebuggerTypes.h`.
 
 ## Source references (UE 5.9)
 
-- `Runtime/GameplayDebugger/Public/GameplayDebugger.h` — `IGameplayDebugger`:50,
-  `RegisterCategory`:78, `UnregisterCategory`:79, `NotifyCategoriesChanged`:80.
-- `Runtime/GameplayDebugger/Public/GameplayDebuggerCategory.h` — `FGameplayDebuggerCategory`:48,
-  `CollectData`:56, `DrawData`:59, `AddTextLine`:68, `AddShape`:71, `SetDataPackReplication` and
+- `Runtime/GameplayDebugger/Public/GameplayDebugger.h` — `IGameplayDebugger`:51,
+  `RegisterCategory`:79, `UnregisterCategory`:80, `NotifyCategoriesChanged`:81.
+- `Runtime/GameplayDebugger/Public/GameplayDebuggerCategory.h` — `FGameplayDebuggerCategory`:49,
+  `CollectData`:57, `DrawData`:60, `AddTextLine`:69, `AddShape`:72, `SetDataPackReplication` and
   `MarkDataPackDirty` declared in the protected section.
 - `Runtime/GameplayDebugger/Public/GameplayDebuggerTypes.h` — `FGameplayDebuggerShape` factory
-  methods (:207–229).
+  methods (:208–230).
 - `Runtime/GameplayDebugger/Public/GameplayDebugger.h` — `EGameplayDebuggerCategoryState` enum:41.
 - `Runtime/GameplayDebugger/Public/GameplayDebuggerAddonBase.h` — `BindKeyPress`,
   `EGameplayDebuggerInputMode`.

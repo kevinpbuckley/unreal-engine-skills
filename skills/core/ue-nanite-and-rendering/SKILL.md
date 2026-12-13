@@ -38,7 +38,7 @@ draw-call-per-mesh path with a GPU-driven visibility and rasterization pass.
 ### FMeshNaniteSettings — the control struct
 
 `FMeshNaniteSettings` (defined in
-`Runtime/Engine/Classes/Engine/EngineTypes.h`:3286) holds all per-mesh Nanite build
+`Runtime/Engine/Classes/Engine/EngineTypes.h`:3287) holds all per-mesh Nanite build
 parameters. Key fields:
 
 | Field | Type | Default | Purpose |
@@ -53,9 +53,9 @@ parameters. Key fields:
 | `DisplacementMaps` | `TArray<FMeshDisplacementMap>` | empty | Offline tessellation/displacement maps |
 | `PositionPrecision` | `int32` | `MIN_int32` (auto) | Vertex position quantization |
 
-`UStaticMesh` exposes `GetNaniteSettings()`/`SetNaniteSettings()` (`StaticMesh.h`:874–887)
-and `IsNaniteEnabled()` (`:1068`). `USkeletalMesh` has the same accessor pair
-(`SkeletalMesh.h`:1003–1010).
+`UStaticMesh` exposes `GetNaniteSettings()`/`SetNaniteSettings()` (`StaticMesh.h`:875–888)
+and `IsNaniteEnabled()` (`:1069`). `USkeletalMesh` has the same accessor pair
+(`SkeletalMesh.h`:1004–1011).
 
 > **5.7 deprecation note:** Direct member access to `UStaticMesh::NaniteSettings` is
 > deprecated (`UE_DEPRECATED(5.7, ...)`). Use the accessor functions instead.
@@ -100,15 +100,15 @@ Nanite is **not** supported for:
 - **Lighting channels** and **minimum screen radius / distance culling** per-object overrides.
 
 On `UStaticMeshComponent`, `bDisallowNanite` and `bForceNaniteForMasked` let you opt
-individual component instances in or out at runtime (`StaticMeshComponent.h`:165–169).
-`WorldPositionOffsetDisableDistance` (`:161`) stops WPO evaluation past a given screen
+individual component instances in or out at runtime (`StaticMeshComponent.h`:166–170).
+`WorldPositionOffsetDisableDistance` (`:162`) stops WPO evaluation past a given screen
 distance, which also helps Nanite cluster culling.
 
 ### Fallback mesh
 
 The fallback mesh is a conventional LOD mesh rendered on platforms that don't support
 Nanite (DX11, mobile, ray-tracing passes). `HasNaniteFallbackMesh(EShaderPlatform)`
-(`StaticMesh.h`:2234) queries its presence. Set `FallbackPercentTriangles` < 1.0 to reduce
+(`StaticMesh.h`:2235) queries its presence. Set `FallbackPercentTriangles` < 1.0 to reduce
 its cost. For ray tracing, the fallback is used by default; lower `FallbackRelativeError`
 for higher-fidelity RT shadows/reflections.
 
@@ -133,11 +133,11 @@ lighting pass reads them. This enables many dynamic lights at low per-light cost
 single pass per draw. It supports MSAA but does not support Nanite, has fewer features
 (no deferred decals, no light functions by default), and is mainly used for VR.
 
-Mobile has its own forward and deferred paths (`EMobileShadingPath`, `RendererSettings.h`:220–229).
+Mobile has its own forward and deferred paths (`EMobileShadingPath`, `RendererSettings.h`:221–230).
 
 ### GPU Scene and instancing
 
-`FGPUScene` (`Renderer/Private/GPUScene.h`:218) is a GPU-resident buffer of per-primitive
+`FGPUScene` (`Renderer/Private/GPUScene.h`:219) is a GPU-resident buffer of per-primitive
 and per-instance data updated each frame. It enables Nanite's GPU-driven culling/rasterization
 and UE5's instanced rendering path — all `UStaticMeshComponent` and HISM instances share
 this buffer, eliminating per-draw-call CPU overhead. Adding or removing primitives from the
@@ -147,7 +147,7 @@ scene queues updates through `FGPUScene`; do not assume immediate GPU visibility
 
 Virtual Shadow Maps (VSM) are UE5's high-resolution shadow system, designed to pair with
 Nanite's pixel-scale detail. VSMs use a 16k virtual address space paged into 128x128
-physical pages (`VirtualShadowMapArray.h`:73–79). Only pages that cover visible shadowed
+physical pages (`VirtualShadowMapArray.h`:74–80). Only pages that cover visible shadowed
 surfaces are allocated and rendered, making the per-frame cost roughly proportional to the
 number of unique shadow-casting surfaces visible, rather than a fixed resolution texture.
 
@@ -173,13 +173,13 @@ Screen percentage (`r.ScreenPercentage`) is the primary resolution lever: 50–7
 still produces near-native quality. Third-party temporal upscalers (DLSS, FSR 2+, XeSS)
 plug in via the `ITemporalUpscaler` interface (`Renderer/Public/TemporalUpscaler.h`).
 
-`RendererSettings.h`:875–878 maps `r.AntiAliasingMethod` to `EAntiAliasingMethod` (project
+`RendererSettings.h`:876–879 maps `r.AntiAliasingMethod` to `EAntiAliasingMethod` (project
 setting `DefaultFeatureAntiAliasing`). Forward shading forces FXAA or MSAA; TSR/TAAU
 require deferred.
 
 ## Post process (FPostProcessSettings)
 
-`FPostProcessSettings` (`Engine/Classes/Engine/Scene.h`:715–2716) is the single struct that
+`FPostProcessSettings` (`Engine/Classes/Engine/Scene.h`:716–2717) is the single struct that
 controls all post-process overrides. Apply it via:
 - An unbound **Post Process Volume** (global baseline).
 - A bounded volume with a Blend Radius (local override).
@@ -301,26 +301,26 @@ hardcode `GConsoleManager->FindTConsoleVariableDataFloat` calls in game logic.
 ## References & source material
 
 Engine source (UE 5.9, under `Engine/Source/`):
-- `Runtime/Engine/Classes/Engine/EngineTypes.h` — `FMeshNaniteSettings`:3286,
-  `ENaniteGenerateFallback`:3219, `ENaniteFallbackTarget`:3228.
-- `Runtime/Engine/Classes/Engine/StaticMesh.h` — `GetNaniteSettings`:874,
-  `SetNaniteSettings`:883, `IsNaniteEnabled`:1068, `HasNaniteFallbackMesh`:2234;
+- `Runtime/Engine/Classes/Engine/EngineTypes.h` — `FMeshNaniteSettings`:3287,
+  `ENaniteGenerateFallback`:3220, `ENaniteFallbackTarget`:3229.
+- `Runtime/Engine/Classes/Engine/StaticMesh.h` — `GetNaniteSettings`:875,
+  `SetNaniteSettings`:884, `IsNaniteEnabled`:1069, `HasNaniteFallbackMesh`:2235;
   `NaniteSettings` member deprecated at 5.7:763.
-- `Runtime/Engine/Classes/Engine/SkeletalMesh.h` — `FMeshNaniteSettings NaniteSettings`:997,
-  `GetNaniteSettings`:1003, `SetNaniteSettings`:1007.
-- `Runtime/Engine/Classes/Components/StaticMeshComponent.h` — `bDisallowNanite`:169,
-  `bForceNaniteForMasked`:165, `WorldPositionOffsetDisableDistance`:161,
-  `bEvaluateWorldPositionOffset`:179.
-- `Runtime/Engine/Classes/Engine/Scene.h` — `FPostProcessSettings`:715.
-- `Runtime/Engine/Classes/Engine/RendererSettings.h` — `DefaultFeatureAntiAliasing`:878,
-  `bForwardShading`:742, `bVirtualTextures`:417, `MobileShadingPath`:342.
-- `Runtime/Engine/Public/Rendering/NaniteResources.h` — `Nanite::FResources`:455
+- `Runtime/Engine/Classes/Engine/SkeletalMesh.h` — `FMeshNaniteSettings NaniteSettings`:998,
+  `GetNaniteSettings`:1004, `SetNaniteSettings`:1008.
+- `Runtime/Engine/Classes/Components/StaticMeshComponent.h` — `bDisallowNanite`:170,
+  `bForceNaniteForMasked`:166, `WorldPositionOffsetDisableDistance`:162,
+  `bEvaluateWorldPositionOffset`:180.
+- `Runtime/Engine/Classes/Engine/Scene.h` — `FPostProcessSettings`:716.
+- `Runtime/Engine/Classes/Engine/RendererSettings.h` — `DefaultFeatureAntiAliasing`:879,
+  `bForwardShading`:743, `bVirtualTextures`:418, `MobileShadingPath`:343.
+- `Runtime/Engine/Public/Rendering/NaniteResources.h` — `Nanite::FResources`:456
   (streaming pages, cluster hierarchy, position/normal precision stored here).
-- `Runtime/Renderer/Private/GPUScene.h` — `FGPUScene`:218 (GPU-resident primitive/instance
+- `Runtime/Renderer/Private/GPUScene.h` — `FGPUScene`:219 (GPU-resident primitive/instance
   buffer driving Nanite and instanced rendering).
-- `Runtime/Renderer/Private/VirtualShadowMaps/VirtualShadowMapArray.h` — `FVirtualShadowMap`:67,
+- `Runtime/Renderer/Private/VirtualShadowMaps/VirtualShadowMapArray.h` — `FVirtualShadowMap`:68,
   page size/dim constants :73–79.
-- `Runtime/Renderer/Public/TemporalUpscaler.h` — `ITemporalUpscaler`:12 (plugin interface
+- `Runtime/Renderer/Public/TemporalUpscaler.h` — `ITemporalUpscaler`:13 (plugin interface
   for third-party upscalers: DLSS, FSR, XeSS).
 - `Runtime/Renderer/Private/DeferredShadingRenderer.h` — deferred renderer entry; includes
   Nanite, VSM, and Lumen integration headers.

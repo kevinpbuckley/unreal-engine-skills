@@ -14,12 +14,12 @@ hooks:
 
 | Method | Line | When called |
 |---|---|---|
-| `StartupModule()` | 50 | Immediately after the module DLL is loaded and the module object is constructed. |
-| `PreUnloadCallback()` | 60 | Called before the module is unloaded; runs before `ShutdownModule`. |
-| `ShutdownModule()` | 80 | Just before the module object is destroyed. Guaranteed to be called in reverse startup order when modules list each other in `StartupModule`. |
-| `PostLoadCallback()` | 69 | Called after the module has been reloaded (hot-reload / Live Coding). |
-| `SupportsDynamicReloading()` | 89 | Return `false` to prevent dynamic unloading of this module. |
-| `IsGameModule()` | 109 | Return `true` if this module hosts gameplay code (set automatically by `FDefaultGameModuleImpl`). |
+| `StartupModule()` | 51 | Immediately after the module DLL is loaded and the module object is constructed. |
+| `PreUnloadCallback()` | 61 | Called before the module is unloaded; runs before `ShutdownModule`. |
+| `ShutdownModule()` | 81 | Just before the module object is destroyed. Guaranteed to be called in reverse startup order when modules list each other in `StartupModule`. |
+| `PostLoadCallback()` | 70 | Called after the module has been reloaded (hot-reload / Live Coding). |
+| `SupportsDynamicReloading()` | 90 | Return `false` to prevent dynamic unloading of this module. |
+| `IsGameModule()` | 110 | Return `true` if this module hosts gameplay code (set automatically by `FDefaultGameModuleImpl`). |
 
 All methods have empty default implementations, so you only override what you need.
 
@@ -33,7 +33,7 @@ within the same phase.
 
 ## Concrete implementation classes
 
-### `FDefaultModuleImpl` (`ModuleManager.h`:898)
+### `FDefaultModuleImpl` (`ModuleManager.h`:899)
 
 ```cpp
 class FDefaultModuleImpl : public IModuleInterface { };
@@ -42,7 +42,7 @@ class FDefaultModuleImpl : public IModuleInterface { };
 Empty: no startup/shutdown. Used for modules that only need to expose headers and compiled
 code without any explicit initialization sequence.
 
-### `FDefaultGameModuleImpl` (`ModuleManager.h`:906)
+### `FDefaultGameModuleImpl` (`ModuleManager.h`:907)
 
 ```cpp
 class FDefaultGameModuleImpl : public FDefaultModuleImpl
@@ -100,13 +100,13 @@ void FMyModule::ShutdownModule()
 
 | Macro | Line | Use |
 |---|---|---|
-| `IMPLEMENT_MODULE(Impl, Name)` | 960 | Standard modules and plugin modules. |
-| `IMPLEMENT_PRIMARY_GAME_MODULE(Impl, Name, GameName)` | 1114 | The one module whose name matches the `.uproject`. Sets `GInternalProjectName` in monolithic builds. In modular builds it is equivalent to `IMPLEMENT_MODULE`. |
+| `IMPLEMENT_MODULE(Impl, Name)` | 961 | Standard modules and plugin modules. |
+| `IMPLEMENT_PRIMARY_GAME_MODULE(Impl, Name, GameName)` | 1115 | The one module whose name matches the `.uproject`. Sets `GInternalProjectName` in monolithic builds. In modular builds it is equivalent to `IMPLEMENT_MODULE`. |
 
 There must be exactly one call per module `.cpp` translation unit. Placing it in a `.h` or
 calling it twice in the same module → linker error.
 
-## FModuleManager (`ModuleManager.h`:164)
+## FModuleManager (`ModuleManager.h`:165)
 
 `FModuleManager` is the singleton that tracks loaded modules. Common methods:
 
@@ -124,14 +124,14 @@ already been unloaded.
 
 ## IMPLEMENT_MODULE and PER_MODULE_BOILERPLATE
 
-`IMPLEMENT_MODULE` includes `PER_MODULE_BOILERPLATE` (`ModuleBoilerplate.h`:115), which
+`IMPLEMENT_MODULE` includes `PER_MODULE_BOILERPLATE` (`ModuleBoilerplate.h`:116), which
 overrides `new`/`delete` to route through Unreal's `FMemory` allocator. This is why every UE
 module must use `IMPLEMENT_MODULE` (or the engine equivalent) — without it, memory allocated
 in the module is freed by a different heap than the one that allocated it.
 
 ## Loading phases deep-dive
 
-Defined in `ModuleDescriptor.cs`:102 as `public enum ModuleLoadingPhase`.
+Defined in `ModuleDescriptor.cs`:103 as `public enum ModuleLoadingPhase`.
 
 | Phase | Notes |
 |---|---|
@@ -159,14 +159,14 @@ Symptom: the editor complains "could not find class X" or "plugin module not loa
 ## Source references
 
 - `ModuleInterface.h` — `IModuleInterface`: full interface (101 lines).
-- `ModuleManager.h`:164 — `FModuleManager` class.
-- `ModuleManager.h`:898 — `FDefaultModuleImpl`.
-- `ModuleManager.h`:906 — `FDefaultGameModuleImpl`.
-- `ModuleManager.h`:960 — `IMPLEMENT_MODULE` (modular build variant).
-- `ModuleManager.h`:1114–1150 — `IMPLEMENT_PRIMARY_GAME_MODULE`.
-- `Boilerplate/ModuleBoilerplate.h`:115 — `PER_MODULE_BOILERPLATE` macro.
-- `ModuleDescriptor.cs`:102 — `public enum ModuleLoadingPhase`.
-- `ModuleDescriptor.cs`:16 — `public enum ModuleHostType`.
+- `ModuleManager.h`:165 — `FModuleManager` class.
+- `ModuleManager.h`:899 — `FDefaultModuleImpl`.
+- `ModuleManager.h`:907 — `FDefaultGameModuleImpl`.
+- `ModuleManager.h`:961 — `IMPLEMENT_MODULE` (modular build variant).
+- `ModuleManager.h`:1115–1151 — `IMPLEMENT_PRIMARY_GAME_MODULE`.
+- `Boilerplate/ModuleBoilerplate.h`:116 — `PER_MODULE_BOILERPLATE` macro.
+- `ModuleDescriptor.cs`:103 — `public enum ModuleLoadingPhase`.
+- `ModuleDescriptor.cs`:17 — `public enum ModuleHostType`.
 
 Official docs:
 - Unreal Engine Modules — <https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-modules>

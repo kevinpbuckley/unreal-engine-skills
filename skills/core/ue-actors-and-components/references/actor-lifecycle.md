@@ -55,7 +55,7 @@ Shared by all paths, run by `ULevel::RouteActorInitialize` / `PostActorConstruct
 
 1. `AActor::PreInitializeComponents` — called before any component is initialized.
 2. `UActorComponent::InitializeComponent` — once per component, **only if** that component set
-   `bWantsInitializeComponent = true` (`ActorComponent.h`:340). This is the component analog of an
+   `bWantsInitializeComponent = true` (`ActorComponent.h`:341). This is the component analog of an
    early init pass and runs before the actor's `BeginPlay`.
 3. `AActor::PostInitializeComponents` — after all components are initialized; components exist and
    are registered, so this is the safe place to wire components to each other.

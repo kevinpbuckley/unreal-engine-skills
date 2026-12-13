@@ -28,7 +28,7 @@ level (e.g., a weapon's constant parameters, a character's ability loadout).
 
 ### UPrimaryDataAsset (line 47)
 
-`UPrimaryDataAsset` adds `GetPrimaryAssetId() const override`:53, which returns an
+`UPrimaryDataAsset` adds `GetPrimaryAssetId() const override`:54, which returns an
 `FPrimaryAssetId(PrimaryAssetType, AssetName)`. This lets `UAssetManager`:
 
 - Scan and register all instances at startup via the Asset Registry.
@@ -81,7 +81,7 @@ management rather than manually calling `StreamableManager`. See `ue-asset-manag
 
 ## Asset bundles
 
-`UPrimaryDataAsset::UpdateAssetBundleData`:58 (editor-only) scans the class for `AssetBundles`
+`UPrimaryDataAsset::UpdateAssetBundleData`:59 (editor-only) scans the class for `AssetBundles`
 metadata on `TSoftObjectPtr`/`TSoftClassPtr` properties. A bundle groups a set of soft refs
 under a named tag; the AssetManager loads the entire bundle in one call.
 

@@ -52,7 +52,7 @@ bool bIsLocallyControlled = (GetLocalRole() == ROLE_AutonomousProxy);
 ```
 
 `HasAuthority()` inlines to `GetLocalRole() == ROLE_Authority`
-(`GameFramework/Actor.h`:1938, :4967).
+(`GameFramework/Actor.h`:1939, :4967).
 
 Server RPCs execute on the server; state changes must happen on the server and replicate down.
 Clients send *intent*, not *state*.
@@ -69,9 +69,9 @@ AMyActor::AMyActor()
 }
 ```
 
-`bReplicates` (`Actor.h`:593), `SetReplicates` (`Actor.h`:759), `NetDormancy` (`Actor.h`:869),
-`bAlwaysRelevant` (`Actor.h`:333), `NetUpdateFrequency`/`SetNetUpdateFrequency` (`Actor.h`:905,
-:4631).
+`bReplicates` (`Actor.h`:594), `SetReplicates` (`Actor.h`:760), `NetDormancy` (`Actor.h`:870),
+`bAlwaysRelevant` (`Actor.h`:334), `NetUpdateFrequency`/`SetNetUpdateFrequency` (`Actor.h`:906,
+:4632).
 
 Key actors by design: GameMode is server-only. GameState and PlayerState are built to replicate
 (`ue-gameplay-framework`). `SetReplicates(true)` at runtime triggers a replication start callback
@@ -119,7 +119,7 @@ void AMyActor::OnRep_Health(float OldHealth)
 
 - Set replicated properties **on the server** only; changes on a client are local and discarded.
 - `DOREPLIFETIME` expands to `DOREPLIFETIME_WITH_PARAMS` with default `FDoRepLifetimeParams`
-  (`UnrealNetwork.h`:259).
+  (`UnrealNetwork.h`:260).
 - `DOREPLIFETIME_CONDITION(Class, Prop, COND_*)` saves bandwidth — see
   [references/replication-conditions-and-push-model.md](references/replication-conditions-and-push-model.md).
 - Full macro reference and `DOREPLIFETIME_WITH_PARAMS_FAST` (compile-time, no arrays):
@@ -226,7 +226,7 @@ to simulate 100ms latency.
 ## Version notes
 
 - **5.5+**: `NetUpdateFrequency` direct write is deprecated; use `SetNetUpdateFrequency()` /
-  `GetNetUpdateFrequency()` (`Actor.h`:904).
+  `GetNetUpdateFrequency()` (`Actor.h`:905).
 - **5.8 / Iris**: The Iris replication system remains beta and opt-in in 5.8
   (`net.Iris.UseIrisReplication`, default off). It coexists with the
   existing property/RPC model — existing `DOREPLIFETIME` and RPC code continues to work. Iris
@@ -237,21 +237,21 @@ to simulate 100ms latency.
 ## References & source material
 
 Engine source (UE 5.9, under `Engine/Source/`):
-- `Runtime/Engine/Public/Net/UnrealNetwork.h` — `DOREPLIFETIME*` macros (:231–293),
-  `FDoRepLifetimeParams` (:134), `DOREPLIFETIME_CONDITION_NOTIFY` (:286),
-  `DOREPLIFETIME_ACTIVE_OVERRIDE` (:311), `RegisterReplicatedLifetimeProperty` (:360).
-- `Runtime/Engine/Classes/GameFramework/Actor.h` — `bReplicates`:593, `SetReplicates`:759,
-  `GetLocalRole`:776, `GetRemoteRole`:780, `HasAuthority`:1938 (inlined :4975),
-  `bAlwaysRelevant`:333, `NetDormancy`:869, `NetUpdateFrequency`:905,
-  `SetNetDormancy`:3174, `FlushNetDormancy`:3178.
-- `Runtime/CoreUObject/Public/UObject/CoreNetTypes.h` — `ELifetimeCondition` enum (:16),
-  `COND_None`–`COND_NetGroup` (:18–34), `ELifetimeRepNotifyCondition` (:39).
-- `Runtime/CoreUObject/Public/UObject/CoreNet.h` — `FLifetimeProperty` (:299).
+- `Runtime/Engine/Public/Net/UnrealNetwork.h` — `DOREPLIFETIME*` macros (:232–294),
+  `FDoRepLifetimeParams` (:135), `DOREPLIFETIME_CONDITION_NOTIFY` (:287),
+  `DOREPLIFETIME_ACTIVE_OVERRIDE` (:312), `RegisterReplicatedLifetimeProperty` (:361).
+- `Runtime/Engine/Classes/GameFramework/Actor.h` — `bReplicates`:594, `SetReplicates`:760,
+  `GetLocalRole`:777, `GetRemoteRole`:781, `HasAuthority`:1939 (inlined :4976),
+  `bAlwaysRelevant`:334, `NetDormancy`:870, `NetUpdateFrequency`:906,
+  `SetNetDormancy`:3175, `FlushNetDormancy`:3179.
+- `Runtime/CoreUObject/Public/UObject/CoreNetTypes.h` — `ELifetimeCondition` enum (:17),
+  `COND_None`–`COND_NetGroup` (:19–35), `ELifetimeRepNotifyCondition` (:40).
+- `Runtime/CoreUObject/Public/UObject/CoreNet.h` — `FLifetimeProperty` (:300).
 - `Runtime/Net/Core/Public/Net/Core/PushModel/PushModel.h` — `MARK_PROPERTY_DIRTY_FROM_NAME`
-  (:454), `MARK_PROPERTY_DIRTY_FROM_NAME_STATIC_ARRAY` (:460), `FNetPushObjectId` (:288).
+  (:455), `MARK_PROPERTY_DIRTY_FROM_NAME_STATIC_ARRAY` (:461), `FNetPushObjectId` (:289).
 - `Runtime/Net/Core/Public/Net/Core/PushModel/PushModelMacros.h` — `WITH_PUSH_MODEL` (:5).
 - `Runtime/Net/Core/Classes/Net/Serialization/FastArraySerializer.h` — `FFastArraySerializer`,
-  `FFastArraySerializerItem`, usage pattern (:60–134).
+  `FFastArraySerializerItem`, usage pattern (:61–135).
 
 Official docs (UE 5.8, all fetched and verified):
 - Networking Overview —
