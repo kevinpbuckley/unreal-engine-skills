@@ -31,6 +31,57 @@ not hold geometry directly; geometry comes from the concrete subclass.
 when each instance needs independent Blueprint logic or collision-shape customization;
 avoid at high density (no HISM batching).
 
+## Placement rules the Foliage tool applies
+
+What the editor does with a `UFoliageType` when an instance is painted or spawned procedurally.
+Read in the 5.9 source (editor-only code paths), not run for this page.
+
+| Property (`FoliageType.h`) | Default | Effect at placement |
+|---|---|---|
+| `AlignToNormal`:217 | on | Tilts the instance to the normal at the hit (`FFoliageInstance::AlignToNormal`, `InstancedFoliage.h`:110) |
+| `AlignMaxAngle`:229 | 0 | Caps that tilt, in degrees; 0 means no cap |
+| `RandomYaw`:233 | on | Random yaw over the full circle |
+| `RandomPitchAngle`:237 | 0 | Random pitch up to this angle |
+| `ZOffset`:212 | 0..0 | A random value from the interval, applied along the instance's own Z after alignment and through the instance transform, so it tilts with the instance and is multiplied by its Z scale (`InstancedFoliage.cpp`:5614-5618). Negative sinks |
+| `GroundSlopeAngle`:241 | 0..45 | Accepts the hit only when the angle between its normal and vertical is inside the interval (`FoliageEdMode.cpp`:1034-1053) |
+| `Height`:245 | -262144..262144 | World Z range the hit must be in |
+| `AverageNormal`:221, `AverageNormalSampleCount`:276 | off, 10 | Averages the normal over extra traces around the hit |
+| `CollisionWithWorld`:268, `CollisionScale`:272 | off, 0.9 | Ledge test and box overlap test, below |
+
+Defaults are set in the `UFoliageType` constructor (`InstancedFoliage.cpp`:583-617).
+
+**The trace.** `AInstancedFoliageActor::FoliageTrace` (`InstancedFoliageActor.h`:183) sweeps by
+object type `ECC_WorldStatic` with complex collision (`InstancedFoliage.cpp`:5291-5303). It
+skips components that do not block that channel, brush components, hidden actors and the type's
+own instances (:5344-5397), then asks the caller's filter. In Foliage mode the filter is a
+component-class test behind the Landscape, Static Meshes, BSP, Foliage and Translucent toggles
+(`FFoliagePaintingGeometryFilter`, `FoliageEdMode.cpp`:262). With Static Meshes allowed, an
+instance lands on whatever static mesh the brush meets first: a bridge, or a rock placed earlier.
+
+**Slope and alignment use one point.** The slope filter, the alignment and the pivot position all
+come from the single hit. Nothing in the default path looks at the rest of the mesh's footprint.
+
+**`CollisionWithWorld`** (`AInstancedFoliageActor::CheckCollisionWithWorld`,
+`InstancedFoliage.cpp`:5495) adds two tests:
+
+1. A ledge test at four points, plus and minus one radius along X and Y from the centre of the
+   mesh's base. The radius is half the XY diagonal of the vertices in the lowest tenth of the mesh
+   bounds (`UFoliageType_InstancedStaticMesh::UpdateBounds`, :887-927). The points are scaled with
+   the instance but not rotated with it (:5502-5520). Each traces toward the surface over twice
+   that radius and must hit the same component as the placement hit (:5529-5533).
+2. A box overlap of the mesh bounds, scaled by `CollisionScale`, against blocking
+   `ECC_WorldStatic` geometry, ignoring the actor that was hit (:5546-5553).
+
+It keeps instances off overhangs and out of walls. It is not a grounding check: the tolerance of
+test 1 grows with the footprint, the four points ignore yaw, and (by the same-component rule) a
+footprint that spans two landscape components is rejected even on flat ground. For cliff and rock
+meshes that must hold up from above and behind, run the footprint check in
+[grounding-cliffs-and-rocks.md](grounding-cliffs-and-rocks.md).
+
+**Collision of painted instances.** A foliage type's `BodyInstance` defaults to the `NoCollision`
+profile (`FoliageType.h`:376, `InstancedFoliage.cpp`:643): a rock painted as foliage blocks
+neither the player nor a trace until that is changed on the type.
+
 ## `AInstancedFoliageActor` and `FFoliageInfo`
 
 ```
@@ -162,7 +213,13 @@ All under `Engine/Source/Runtime/Foliage/Public/` unless noted:
   AlignToNormal, GroundSlopeAngle, LandscapeLayers, CullDistance).
 - `FoliageType_InstancedStaticMesh.h`:13 — `UFoliageType_InstancedStaticMesh` (Mesh,
   OverrideMaterials, NaniteOverrideMaterials, ComponentClass).
-- `InstancedFoliageActor.h`:28 — `AInstancedFoliageActor`, `ForEachFoliageInfo`.
+- `InstancedFoliageActor.h`:28 — `AInstancedFoliageActor`, `ForEachFoliageInfo`; `FoliageTrace`:183.
+- `InstancedFoliage.h`:110 — `FFoliageInstance::AlignToNormal`.
+- `Engine/Source/Runtime/Foliage/Private/InstancedFoliage.cpp`:5287 — `FoliageTrace`;
+  `UFoliageType` defaults:583, `UpdateBounds`:887, `CheckCollisionWithWorld`:5495,
+  `FPotentialInstance::PlaceInstance`:5569.
+- `Engine/Source/Editor/FoliageEdit/Private/FoliageEdMode.cpp`:1034 — slope test;
+  `FFoliagePaintingGeometryFilter`:262.
 - `ProceduralFoliageComponent.h`:42 — `UProceduralFoliageComponent`.
 - `Engine/Classes/Components/HierarchicalInstancedStaticMeshComponent.h`:135 —
   `UHierarchicalInstancedStaticMeshComponent`; `AddInstance`:303, `AddInstances`:304,

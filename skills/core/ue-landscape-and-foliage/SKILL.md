@@ -5,12 +5,14 @@ description: Terrain, instanced vegetation, and procedural environment generatio
   edit layers, splines, Nanite landscape), UFoliageType / AInstancedFoliageActor /
   UHierarchicalInstancedStaticMeshComponent (HISM-backed instanced foliage, procedural
   foliage volumes), and the PCG framework (UPCGComponent / UPCGGraph, point data,
-  landscape sampling, runtime generation). Use when creating or sculpting terrain,
+  landscape sampling, runtime generation). Also grounds cliff and rock meshes on steep
+  slopes with a footprint support check. Use when creating or sculpting terrain,
   painting weight layers or foliage, adding landscape splines, batching vegetation with
-  HISM, authoring PCG graphs, querying landscape data from C++, or debugging instancing
-  and PCG generation issues.
+  HISM, authoring PCG graphs, querying landscape height or data from C++, placing or
+  scattering cliffs and rocks that float, hang over a slope or show their back from the
+  air, or debugging instancing and PCG generation issues.
 metadata:
-  aliases: "landscape, terrain, foliage, PCG, procedural content generation, grass"
+  aliases: "landscape, terrain, foliage, PCG, procedural content generation, grass, cliff, rock scatter, floating rock, outcrop, hanging mesh, daylight under mesh, footprint check, embed depth, GetHeightAtLocation"
   engine-version: "5.9"
   category: world-building
 ---
@@ -40,6 +42,8 @@ Three complementary systems cover terrain and environment population:
 - Authoring or extending a PCG graph from C++ — subclassing `UPCGSettings`, querying
   `UPCGData`, calling `Generate()`/`Cleanup()` from code.
 - Debugging foliage not rendering, PCG not generating, landscape layer info missing.
+- Placing or scattering cliff and rock meshes on steep terrain under a camera that can fly
+  above and behind them (floating rocks, hanging ends, visible cut backs).
 
 ## Landscape
 
@@ -128,6 +132,10 @@ foliage painted in that cell.
 | `GroundSlopeAngle` | Valid placement slope range |
 | `LandscapeLayers` | Restrict painting to named weight layers |
 | `CullDistance` | Per-instance screen-size cull |
+
+Slope, alignment and position all come from the single trace hit under the pivot. For cliff and
+rock meshes that a camera can fly over or behind, test the whole footprint first:
+[references/grounding-cliffs-and-rocks.md](references/grounding-cliffs-and-rocks.md).
 
 ### HISM internals
 
@@ -269,6 +277,15 @@ graph to, for example, restrict scatter to slope ranges below a threshold.
 - **Nanite landscape + LOD materials** — per-LOD material overrides (`PerLODOverrideMaterials`
   on `ALandscapeProxy`) do not apply to the Nanite mesh; use a single material that works
   at all distances.
+- **Rock or cliff mesh floating, or showing a cut back from the air** — a centre trace passes
+  while the downhill end of a long rotated footprint hangs over a slope break, and Nanite does
+  not close an open scan. Check the footprint against the landscape only (not a bridge or
+  another instance) and sink or reject:
+  [references/grounding-cliffs-and-rocks.md](references/grounding-cliffs-and-rocks.md).
+- **Height query disagrees with the rendered ground** — `ALandscapeProxy::GetHeightAtLocation`
+  and traces read the collision heightfield, not material World Position Offset or
+  displacement: [references/landscape.md](references/landscape.md) "Height queries and what
+  they see".
 
 ## Version notes
 
@@ -288,7 +305,10 @@ Engine source (UE 5.9):
 - `Runtime/Landscape/Classes/Landscape.h` — `ALandscape`:276 (extends `ALandscapeProxy`).
 - `Runtime/Landscape/Classes/LandscapeProxy.h` — `ALandscapeProxy`:450,
   `LandscapeComponents`:682, `LandscapeMaterial`:604, `ComponentSizeQuads`:924,
-  `SubsectionSizeQuads`:927, `NumSubsections`:930, `bEnableNanite`:491.
+  `SubsectionSizeQuads`:927, `NumSubsections`:930, `bEnableNanite`:491,
+  `GetHeightAtLocation`:1101.
+- `Runtime/Landscape/Classes/LandscapeHeightfieldCollisionComponent.h` —
+  `EHeightfieldSource`:33, `ULandscapeHeightfieldCollisionComponent`:42.
 - `Runtime/Landscape/Classes/LandscapeComponent.h` — `ULandscapeComponent`:431.
 - `Runtime/Landscape/Classes/LandscapeLayerInfoObject.h` — `ULandscapeLayerInfoObject`:59.
 - `Runtime/Landscape/Classes/LandscapeSplineActor.h` — `ALandscapeSplineActor`:14.
@@ -320,9 +340,16 @@ Official docs (UE 5.8):
 
 Deep-dive references in this skill:
 - [references/landscape.md](references/landscape.md) — component/section math, material layer
-  setup, edit layers, splines, Nanite landscape, runtime queries.
+  setup, edit layers, splines, Nanite landscape, runtime queries, height queries
+  (`GetHeightAtLocation`) and what they do not see.
 - [references/foliage-and-hism.md](references/foliage-and-hism.md) — HISM internals, foliage
-  type hierarchy, procedural foliage volumes, scalability, World Partition foliage.
+  type hierarchy, placement rules the Foliage tool applies (trace, slope filter, align to
+  normal, Z offset, collision with world), procedural foliage volumes, scalability, World
+  Partition foliage.
+- [references/grounding-cliffs-and-rocks.md](references/grounding-cliffs-and-rocks.md) —
+  placing cliff scans and rock outcrops for a camera that can fly behind them: facade versus
+  closed outcrop, footprint support check with a worked numerical example, what the ground
+  query must include, editor review, when the cliff belongs on the landscape.
 - [references/pcg.md](references/pcg.md) — PCG graph authoring, element/settings subclassing,
   landscape data queries, runtime generation, partitioned generation.
 

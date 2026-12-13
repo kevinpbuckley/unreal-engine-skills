@@ -140,14 +140,63 @@ For pure runtime slope/height queries (without editor-only APIs), trace against 
 landscape's collision (a `ULandscapeHeightfieldCollisionComponent`) using
 `GetWorld()->LineTraceSingleByChannel`.
 
+## Height queries and what they see
+
+Two ways to read the ground height at a world XY, both answered by the landscape's collision,
+not by what is drawn.
+
+**Direct heightfield query.**
+`TOptional<float> ALandscapeProxy::GetHeightAtLocation(FVector Location, EHeightfieldSource
+HeightFieldSource = EHeightfieldSource::Complex) const` (`LandscapeProxy.h`:1101). It finds the
+`ULandscapeHeightfieldCollisionComponent` for that cell through the landscape's `ULandscapeInfo`
+and returns the world Z of the heightfield there (`LandscapeCollision.cpp`:2721). Points to know:
+
+- Only X and Y of `Location` are used.
+- The result is unset when no collision component is registered for the cell: outside the
+  landscape, or a streaming proxy that is not loaded. Test `IsSet()` before `GetValue()`.
+- `EHeightfieldSource` (`LandscapeHeightfieldCollisionComponent.h`:33) picks the heightfield:
+  `Complex` is the one built at `CollisionMipLevel`; `Simple` exists only when
+  `SimpleCollisionMipLevel` is higher than `CollisionMipLevel` (`LandscapeProxy.h`:848-852);
+  `Editor` is the editor-only heightfield and is compiled out of builds without editor-only data
+  (`LandscapeCollision.cpp`:2557); `None` returns unset.
+- It is exported C++ but not a `UFUNCTION`: Blueprint and editor Python cannot call it.
+- It cannot return anything but this landscape, which makes it the safe query when bridges,
+  rocks or water sit above the terrain.
+
+**Trace.** The landscape answers traces only through its collision components: they use the
+`BlockAll` profile (`LandscapeCollision.cpp`:2506), while the render components
+(`ULandscapeComponent`) and the Nanite components are `NoCollision` (`Landscape.cpp`:319,
+:7345). The proxy's `BodyInstance` (`LandscapeProxy.h`:856, default profile `BlockAll`) is where
+a project changes the landscape's object type or responses. A single downward trace returns the
+first blocking hit, whatever it is; to be sure the hit is terrain, test
+`Hit.GetComponent()->IsA<ULandscapeHeightfieldCollisionComponent>()`. Trace vocabulary:
+`ue-physics-and-chaos`.
+
+**What the query does not see.** A `CollisionMipLevel` above 0 makes the collision heightfield
+coarser than LOD 0 of the render mesh. World Position Offset in the landscape material is not in
+the heightfield unless `bBakeMaterialPositionOffsetIntoCollision` is set, and then only its
+vertical part (`LandscapeProxy.h`:868-870). Material displacement on a Nanite landscape is never
+in it. Anything placed by a height query therefore needs a margin where the material moves the
+surface: see [grounding-cliffs-and-rocks.md](grounding-cliffs-and-rocks.md).
+
 ## Key source paths (UE 5.9)
 
 All under `Engine/Source/Runtime/Landscape/Classes/`:
 - `Landscape.h` — `ALandscape`:276
-- `LandscapeProxy.h` — `ALandscapeProxy`:450; key fields at lines 491, 604, 682, 924–930
+- `LandscapeProxy.h` — `ALandscapeProxy`:450; key fields at lines 491, 604, 682, 924–930;
+  `CollisionMipLevel`:848, `BodyInstance`:856, `bBakeMaterialPositionOffsetIntoCollision`:870,
+  `GetHeightAtLocation`:1101
+- `LandscapeHeightfieldCollisionComponent.h` — `EHeightfieldSource`:33,
+  `ULandscapeHeightfieldCollisionComponent`:42, `GetHeight`:361
 - `LandscapeComponent.h` — `ULandscapeComponent`:431
 - `LandscapeLayerInfoObject.h` — `ULandscapeLayerInfoObject`:59
 - `LandscapeSplineActor.h` — `ALandscapeSplineActor`:14
 - `LandscapeInfo.h` — `ULandscapeInfo`
 - `LandscapeGrassType.h` — `ULandscapeGrassType`
 - `LandscapeNaniteComponent.h` — `ULandscapeNaniteComponent`
+
+Under `Engine/Source/Runtime/Landscape/Private/`:
+- `LandscapeCollision.cpp` — `ALandscapeProxy::GetHeightAtLocation`:2721,
+  `ULandscapeHeightfieldCollisionComponent::GetHeight`:2535, collision profile:2506
+- `Landscape.cpp` — render component `NoCollision`:319, proxy `BodyInstance` default:1783,
+  Nanite components `NoCollision`:7345
