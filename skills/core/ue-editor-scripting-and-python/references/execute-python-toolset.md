@@ -57,7 +57,8 @@ pie = await call_tool("EditorToolset.EditorAppToolset.IsPIERunning")
 - **Result:** the value of the final expression: a `str` as it is, anything else as JSON,
   with objects and classes as their paths, structs as JSON objects and enums as names. `print`
   goes to the Output Log under `LogPython`, not to the result (read it back with
-  `ConsoleToolset.LogsToolset.GetLogEntries`, `logCategory="LogPython"`). Return small
+  `Engine.LogSubsystem.GetLogEntries`, `logCategory="LogPython"`; the toolset was
+  `ConsoleToolset.LogsToolset` in the 5.9 previews). Return small
   evidence; write bulky data to a file and return its path; never return base64.
 
 ## 3. `call_tool` inside a script
@@ -77,7 +78,7 @@ pie = await call_tool("EditorToolset.EditorAppToolset.IsPIERunning")
   `{"refPath": "/Game/Path/Asset.Asset"}`.
 - **Toolset names are namespaced**, `<Module>.<Class>` for C++ toolsets
   (`EditorToolset.EditorAppToolset`, `AutomationTestToolset.AutomationTestToolset`,
-  `ConsoleToolset.LogsToolset`, `SceneCaptureToolset.SceneCaptureToolset`). A bare class
+  `Engine.LogSubsystem`, `SceneCaptureToolset.SceneCaptureToolset`). A bare class
   name gives `ToolsetIsNotRegistered` / `Toolset ... not found`. Toolset classes also appear
   as `unreal.EditorAppToolset` etc., but their tools are not Python methods: go through
   `call_tool`.
@@ -112,9 +113,13 @@ pie = await call_tool("EditorToolset.EditorAppToolset.IsPIERunning")
 
 ## 5. Levels and saving from a script
 
-- `les.load_level(path)` defaults to `LevelEditorUnsavedChangesPolicy.FAIL` and refuses while
-  any map is dirty, including a `/Temp/` level you made: pass `.DISCARD` for your own temp
-  level, `.SAVE` to save first (details in [python-api.md](python-api.md)).
+- `les.load_level(path, policy)`: in the 5.9.0 release the policy defaults to
+  `LevelEditorUnsavedChangesPolicy.DISCARD`, so a bare `load_level(path)` drops unsaved level
+  changes without a prompt (the 5.9 previews defaulted to `FAIL`). Pass it explicitly: `.FAIL`
+  refuses while any map is dirty, including a `/Temp/` level you made, and names the packages;
+  `.SAVE` saves first; `.DISCARD` is for your own temp level. The
+  `EditorToolset.LevelToolset.LoadLevel` tool still defaults to `Fail` (details in
+  [python-api.md](python-api.md)).
 - `les.new_level(path)` closes the current level without saving or prompting: the way out of
   a temp level, and a way to destroy real unsaved work.
 - Save with `unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)` after looking
@@ -179,7 +184,7 @@ await H.phase_one(call_tool)                   # call_tool exists only in the sc
 | `The operation timed out.` | Client-side limit; the script keeps running. Split the work |
 | `KeyError` listing fields | Reading an undeclared field of a `call_tool` result |
 | `ToolsetIsNotRegistered`, `Toolset ... not found` | Bare toolset name, or Python toolsets not registered yet |
-| `There are unsaved level changes in /Temp/...` | `load_level` default policy `FAIL` |
+| `There are unsaved level changes in /Temp/...` | `load_level` with policy `FAIL` (the default of the `LevelToolset.LoadLevel` tool and of the 5.9 previews; the release's Python default is `DISCARD`) |
 | `'NoneType' object has no attribute ...` | A lookup (`load_asset`, `find_object`, `get_game_world`) returned `None` |
 
 ## Not verified

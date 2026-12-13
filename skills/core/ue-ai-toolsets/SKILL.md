@@ -23,7 +23,8 @@ metadata:
 UE 5.9 ships an experimental, engine-level way for AI agents to act on the editor: **toolsets** (classes whose
 marked functions become tools with a JSON schema), a **registry** that names, filters and dispatches them, an
 **MCP server** in the editor that exposes the registry to any MCP client, and **agent skills** (instructions the
-agent loads on demand). Everything below was read in the 5.9 source; it is all `Experimental` and may change.
+agent loads on demand). Everything below was read in the 5.9.0 release source (CL 61469031); it is all
+`Experimental`, and it changed between the 5.9 previews and the release (see "Engine toolsets in the 5.9.0 release").
 
 ## When to use this skill
 
@@ -38,7 +39,7 @@ agent loads on demand). Everything below was read in the 5.9 source; it is all `
 | Piece | Where (5.9) | What it is |
 |---|---|---|
 | ToolsetRegistry | `Engine/Plugins/Experimental/ToolsetRegistry` | Registry, schema baking, dispatch, `AgentSkillToolset`, Markdown skill loader, Python package `toolset_registry` |
-| Engine toolsets | `Engine/Plugins/Experimental/Toolsets/<Name>` | One plugin per area (EditorToolset, BlueprintToolsets, SceneCaptureToolset, SlateInspectorToolset, WidgetFinder, InputToolset, ConsoleToolset, AutomationTestToolset, StateTreeToolset, NiagaraToolsets, PCGToolset, MetaSoundToolset, AnimationAssistantToolset, MetaHuman* toolsets, ...). `AllToolsets` and `AllMetaHumanToolsets` are meta-plugins that enable a whole set |
+| Engine toolsets | `Engine/Plugins/Experimental/Toolsets/<Name>`, plus engine and plugin modules that register a class of their own | One plugin per area (EditorToolset, BlueprintToolsets, AnimBlueprintToolset, SceneCaptureToolset, SlateInspectorToolset, InputToolset, ShellToolset, AutomationTestToolset, StateTreeToolset, NiagaraToolsets, PCGToolset, MetaSoundToolset, AnimationAssistantToolset, ...), and subsystems or function libraries that are toolsets themselves (`Engine.ConsoleSubsystem`, `Engine.LogSubsystem`, `WidgetFinder.WidgetFinderSubsystem`, `UMGEditor.WidgetBlueprintEditorSubsystem`, ...). `AllToolsets` (its descriptor has `EnabledByDefault: true`) and `AllMetaHumanToolsets` (off by default) are meta-plugins that enable a whole set |
 | Unreal MCP | `Engine/Plugins/Experimental/ModelContextProtocol` | HTTP MCP server inside the editor; default port 8000, path `/mcp` |
 | Unreal Assistant | `Engine/Plugins/Experimental/AIAssistant` | Epic's in-editor chat agent, a consumer of the same registry |
 | Engine agent tools | `Engine/Extras/AgentTools` | Scripts and Markdown skills for agents working *outside* the editor (build diagnosis, headless runs, log triage, size trimming) plus `ProjectTemplate/AGENTS.md` |
@@ -52,7 +53,48 @@ class (`FFunctionLibraryToolset::GetToolsetClassName`):
 - Python: the dotted module path under the plugin's `Content/Python` plus the class:
   `editor_toolset.toolsets.python_scripting.PythonScriptingTools` (whose tool is `execute_python`).
 
-A bare class name (`AutomationTestToolset`) is not a toolset name: that is the cause of most "not found" errors.
+The rule (`FunctionLibraryToolset.cpp`, `GetToolsetClassName`) is the last segment of the class's package, a dot, and
+the class name; it has no special case for subsystems or function libraries, so `UConsoleSubsystem` in `/Script/Engine`
+is `Engine.ConsoleSubsystem`. A bare class name (`AutomationTestToolset`) is not a toolset name: that is the cause of
+most "not found" errors. When a name comes from notes, a skill or this page rather than from the running editor,
+confirm it first: `list_toolsets` over MCP (or the log line `LogToolsetRegistry: Registering Toolset <name>`), then
+`describe_toolsets` for the tool names.
+
+## Engine toolsets in the 5.9.0 release
+
+Between 5.9 Preview 2 and the release Epic moved several toolsets out of plugins of their own and into the module
+that owns the feature: the class (usually a subsystem) implements `IToolsetProvider` and keeps a
+`UE::Toolset::FToolsetRegistration` member alive, and is named by the rule above. Names and argument shapes taken
+from a Preview build, or from notes written then, may no longer resolve:
+
+| 5.9.0 release | 5.9 Preview 2 | What it is for |
+|---|---|---|
+| `Engine.ConsoleSubsystem`: `SearchCVars`, `GetCVarValue`, `SetCVarValue`, `SearchConsoleCommands`, `RunConsoleCommand` | `ConsoleToolset.ConsoleToolset` (plugin removed) | Console variables and exec commands. `RunConsoleCommand` refuses any command with `py` as a word |
+| `Engine.LogSubsystem`: `GetLogEntries`, `GetLogCategories`, `GetVerbosity`, `SetVerbosity` | `ConsoleToolset.LogsToolset` (plugin removed) | Reading the output log or another log file, log verbosity. Same tool and parameter names as before |
+| `UMGEditor.WidgetBlueprintEditorSubsystem`: `CreateWidgetAnimation`, `AddWidgetToAnimation`, `ListWidgetAnimations`, ... beside its widget-tree tools | `WidgetAnimationToolset` plugin (removed) | Widget Blueprint editing including widget animations |
+| `UMetaHumanAnimatorScriptingSubsystem` in module `MetaHumanAnimatorScripting` of the MetaHuman Animator plugin | `MetaHumanAnimatorToolset.MetaHumanAnimatorPerformanceTools`, `...ExportTools`, `...IdentityTools` (plugin removed, with `MetaHumanCalibrationProcessingToolset`, `MetaHumanDepthGeneratorToolset`, `MetaHumanToolsetCore`) | MetaHuman Identity and Performance tools (`GenerateAnimationFromAudio`, `ProcessPerformance`, `ExportPerformanceAnimationSequence`, ...). By the naming rule the toolset is `MetaHumanAnimatorScripting.MetaHumanAnimatorScriptingSubsystem`: derived from source, not seen in a running editor, so run `list_toolsets` first. Details: `ue-metahuman-runtime` |
+| `InputToolset.InputToolset`: `ApplyInput(request)`, `IsInputApplied(request)` | `ApplyInput(entries, durationSeconds)`, `IsInputApplied(entries)` | One `request` object: `entries`, `durationSeconds`, optional `world` |
+| `CaptureManagerToolset`: inspection tools only | also device and ingest tools | Reading capture footage |
+
+`AllMetaHumanToolsets` now enables the plugins `MetaHuman` (MetaHuman Animator), `MetaHumanCalibrationProcessing` and
+`CaptureManagerToolset` instead of the removed toolset plugins.
+
+New in the release and enabled through `AllToolsets`:
+
+| Toolset | What it is for | Source |
+|---|---|---|
+| `AnimBlueprintToolset.AnimBlueprintDslToolset` | `Read`, `Write`, `Edit`, `Schema`, `Docs`: reads and edits an Animation Blueprint's AnimGraphs, state machines and transition rules as a text DSL | `Engine/Plugins/Experimental/Toolsets/AnimBlueprintToolset/Source/AnimBlueprintToolset/Public/AnimBlueprintDslToolset.h` |
+| `CustomizableObjectEditor.CustomizableObjectScriptingSubsystem` | Creates, edits, inspects and compiles Mutable Customizable Objects, their graphs and instances; the guidance skills for it come from the `MutableAgentSkills` plugin | `Engine/Plugins/Mutable/Source/CustomizableObjectEditor/Public/MuCOE/CustomizableObjectScriptingSubsystem.h` |
+| `WidgetExecutor.WidgetExecutorSubsystem` | Acts on live Slate widgets located by `WidgetFinder` (`Click`, `Drag`, `Type`, `PressKey`, `Scroll`, window tools); every tool takes one `request` object and reports refused / handled / unhandled with a reason | `Engine/Plugins/Experimental/WidgetExecutor/Source/WidgetExecutor/Public/WESubsystem.h` |
+| `ShellToolset.ShellToolset` | `RunProcess(executable, arguments, workingDirectory, timeoutMilliseconds)`, `RunShellCommand(command, ...)` (Windows PowerShell), `GetWorkingDirectory`. Win64, editor and program targets only | `Engine/Plugins/Experimental/Toolsets/ShellToolset/Source/ShellToolset/Public/ShellToolset.h` |
+
+**A shell toolset is on by default.** `AllToolsets.uplugin` lists `ShellToolset` (Win64; `Editor` and `Program`
+targets), its module registers `UShellToolset` at start-up, and the toolset hides itself only from a host whose
+permission provider reports `IsRestricted()`. It was registered in a blank 5.9.0 editor. Together with
+`execute_python` (unsandboxed Python) this means that whoever can reach the editor's MCP endpoint can run commands
+as the editor's user: do not expose the endpoint beyond the local machine, and where agents should not have a shell
+block it (`+BlockedNames=ShellToolset.ShellToolset` under `[/Script/ToolsetRegistry.ToolsetRegistrySettings]`, see
+"Filtering what agents see").
 
 ## Calling tools
 
@@ -159,14 +201,23 @@ Rules the registry enforces (`ToolsetDefinition.h`, `ToolsetDefinition.cpp`):
   `TArray`/`TMap`, `BlueprintType` structs and object references. Return a struct with named fields rather than a
   bare `bool` so the agent can read why something failed.
 - `GetToolsToHide` / `IsToolsetHidden` (on `IToolsetProvider`) let a toolset withhold tools from a restricted host.
+- A class does not have to derive from `UToolsetDefinition`: any `UObject` class that implements `IToolsetProvider`
+  can register, either with `RegisterToolsetClass` or by holding a `UE::Toolset::FToolsetRegistration` (module
+  `ToolsetCore`), which registers as soon as a registry exists and unregisters when destroyed. Epic's subsystem
+  toolsets do this from `Initialize` / `Deinitialize`, return `true` from `UsesInstanceDispatch()` and return the
+  live subsystem from `ResolveToolDispatchTarget()` (which runs on the class default object).
 
 ### Tools in a cooked game
 
 Tool metadata is editor-only (`WITH_METADATA`). A toolset that must work in a **cooked** build marks its tools
-`AIRuntimeCallable` and its module calls `UToolsetRegistry::EnableCookedRuntimeSupport(PluginName)` at the end of
-`StartupModule`. At cook time the `/ToolsetRegistry/ToolsetManifestSeed` asset is split into one baked manifest
-per such plugin (`/ToolsetRegistry/ToolsetManifestSeed/_Generated_/<Plugin>`). Python toolsets never work outside
-the editor (`FFunctionLibraryToolset::CreateForClass` returns null when `GIsEditor` is false for Python classes).
+`AIRuntimeCallable`; that is all. In the 5.9.0 release cooked-runtime support is inferred when such a toolset
+registers, and `UToolsetRegistry::EnableCookedRuntimeSupport(PluginName)` (required in the previews, at the end of
+`StartupModule`) is deprecated and does nothing: remove the call. At cook time the
+`/ToolsetRegistry/ToolsetManifestSeed` asset is split into one baked manifest per **module** that registered a
+toolset with `AIRuntimeCallable` tools (`/ToolsetRegistry/ToolsetManifestSeed/_Generated_/<Module>`, e.g. `Engine`
+for the console and log subsystems; the previews wrote one per plugin). A class outside a `/Script/` module gets no
+manifest. Python toolsets never work outside the editor (`FFunctionLibraryToolset::CreateForClass` returns null
+when `GIsEditor` is false for Python classes).
 
 ## Writing a toolset in Python
 
@@ -267,7 +318,8 @@ The AI plugins are editor tools. In a project that ships a game:
   `ToolsetRegistry`, `ModelContextProtocol`, `MCPClientToolset`, single toolset plugins) `"TargetAllowList":
   ["Editor"]`, and for web builds also `"PlatformDenyList": ["Wasm"]`.
 - `ToolsetRegistry` still creates the manifest packages under `/ToolsetRegistry/ToolsetManifestSeed` when the cook
-  starts; on a platform without the module the cook fails with `It imports class
+  starts (seen in 2026-11, before the 5.9.0 release; the splitter is still there in the release, now writing one
+  package per module); on a platform without the module the cook fails with `It imports class
   /Script/ToolsetRegistry.ToolsetRegistryManifest, which is in a module that is not available on the platform`.
   Add `+DirectoriesToNeverCook=(Path="/ToolsetRegistry/ToolsetManifestSeed")` - a sub folder, never the plugin root.
   Details: `ue-web-wasm-webgpu`.
@@ -275,7 +327,12 @@ The AI plugins are editor tools. In a project that ships a game:
 ## Gotchas
 
 - **"Toolset ... not found" / `ToolsetIsNotRegistered`:** a bare class name instead of `<Module>.<Class>`, the
-  plugin not enabled, a Python toolset not registered yet, or the toolset filtered by `BlockedNames`.
+  plugin not enabled, a Python toolset not registered yet, the toolset filtered by `BlockedNames`, or a name from a
+  5.9 Preview build (`ConsoleToolset.*`, `MetaHumanAnimatorToolset.*`, `WidgetAnimationToolset`: see the release
+  table above).
+- **A call that worked on a Preview build is rejected for its arguments** (`InputToolset.InputToolset.ApplyInput`
+  with `entries` at the top level, for one): several release tools take a single `request` object. The rejection
+  lists the valid parameter names; read the schema with `describe_tools`.
 - **`describe_toolsets` / `describe_tools` return whole schemas.** Describe the one toolset you need.
 - **Results are typed structs.** Read the field names from the tool's schema; do not guess `returnValue`,
   `results` or `id`.
@@ -289,16 +346,27 @@ Engine source (UE 5.9):
 - `Engine/Plugins/Experimental/ToolsetRegistry/Source/ToolsetRegistry/Public/ToolsetRegistry/ToolsetDefinition.h` — `UToolsetDefinition`, AICallable / AIRuntimeCallable / AIAccessMode / AIIgnore rules
 - `Engine/Plugins/Experimental/ToolsetRegistry/Source/ToolsetRegistry/Private/ToolsetRegistry/ToolsetDefinition.cpp` — validation messages
 - `Engine/Plugins/Experimental/ToolsetRegistry/Source/ToolsetRegistry/Public/ToolsetRegistry/ToolAccessMode.h` — `EToolAccessMode`, wire strings
-- `Engine/Plugins/Experimental/ToolsetRegistry/Source/ToolsetRegistry/Public/ToolsetRegistry/UToolsetRegistry.h` — `RegisterToolsetClass`, `EnableCookedRuntimeSupport`, `ExecuteTool`, `GetAllToolsetJsonSchemas`
-- `Engine/Plugins/Experimental/ToolsetRegistry/Source/ToolsetRegistry/Private/ToolsetRegistry/FunctionLibraryToolset.cpp` — `GetToolsetClassName` (toolset naming), Python toolsets need `GIsEditor`
+- `Engine/Plugins/Experimental/ToolsetRegistry/Source/ToolsetRegistry/Public/ToolsetRegistry/UToolsetRegistry.h` — `RegisterToolsetClass`, `EnableCookedRuntimeSupport` (deprecated, empty), `ExecuteTool`, `GetAllToolsetJsonSchemas`
+- `Engine/Plugins/Experimental/ToolsetRegistry/Source/ToolsetRegistry/Private/ToolsetRegistry/FunctionLibraryToolset.cpp`:498 — `GetToolsetClassName` (toolset naming: package's last segment + `.` + class name; Python packages become dotted module paths); 168 — Python toolsets need `GIsEditor`
+- `Engine/Plugins/Experimental/ToolsetRegistry/Source/ToolsetRegistry/Private/ToolsetRegistry/UToolsetRegistry.cpp` — `ReportIfRuntimeToolset` (cooked-runtime support inferred from `AIRuntimeCallable` tools), the `Registering Toolset` log line, empty `EnableCookedRuntimeSupport`
+- `Engine/Plugins/Experimental/ToolsetRegistry/Source/ToolsetRegistryEditor/Private/ToolsetRegistryEditor/ToolsetManifestCookPackageSplitter.cpp` — one generated manifest package per module at cook
 - `Engine/Plugins/Experimental/ToolsetRegistry/Source/ToolsetRegistry/Private/ToolsetRegistry/ManifestBaker.cpp` — class tooltip as toolset description
-- `Engine/Plugins/Experimental/ToolsetRegistry/Source/ToolsetRegistry/Public/ToolsetRegistry/ToolsetManifestSeed.h` — cook-time manifest packages
+- `Engine/Plugins/Experimental/ToolsetRegistry/Source/ToolsetRegistry/Public/ToolsetRegistry/ToolsetManifestSeed.h` — cook-time manifest packages, per module
 - `Engine/Plugins/Experimental/ToolsetRegistry/Source/ToolsetRegistry/Public/ToolsetRegistry/Toolset.h` — `FToolset`, name filters
 - `Engine/Plugins/Experimental/ToolsetRegistry/Source/ToolsetRegistry/Public/ToolsetRegistry/ToolsetRegistrySettings.h` — block/allow settings
 - `Engine/Plugins/Experimental/ToolsetRegistry/Source/ToolsetRegistry/Public/ToolsetRegistry/AgentSkill.h` — `UAgentSkill`, `UAgentSkillToolset` (`ListSkills`, `GetSkills`, `CreateSkill`, `UpdateSkill`)
 - `Engine/Plugins/Experimental/ToolsetRegistry/Source/ToolsetRegistry/Public/ToolsetRegistry/MarkdownAgentSkills.h` — skill roots and keys
 - `Engine/Plugins/Experimental/ToolsetRegistry/Source/ToolsetRegistry/Private/ToolsetRegistry/MarkdownAgentSkills.cpp` — frontmatter parsing, link rewriting, discovery order
 - `Engine/Source/Runtime/ToolsetCore/Public/ToolsetCore/ToolsetProvider.h` — `IToolsetProvider` (instance dispatch, hiding tools)
+- `Engine/Source/Runtime/ToolsetCore/Public/ToolsetCore/ToolsetRegistration.h` — `UE::Toolset::FToolsetRegistration`
+- `Engine/Source/Runtime/ToolsetCore/Public/ToolsetCore/ToolsetPermissionProvider.h` — `IToolsetPermissionProvider::IsRestricted`
+- `Engine/Source/Runtime/Engine/Private/Console/ConsoleSubsystem.h` — `UConsoleSubsystem` (`Engine.ConsoleSubsystem`); `Engine/Source/Runtime/Engine/Private/Console/ConsoleSubsystem.cpp` — registration in `Initialize`, `ShouldCreateSubsystem` (not in Shipping games or dedicated servers)
+- `Engine/Source/Runtime/Engine/Private/Console/LogSubsystem.h` — `ULogSubsystem` (`Engine.LogSubsystem`)
+- `Engine/Source/Editor/UMGEditor/Public/WidgetBlueprintEditorSubsystem.h` — widget tree and widget animation tools
+- `Engine/Plugins/MetaHuman/MetaHumanAnimator/Source/MetaHumanAnimatorScripting/Public/MetaHumanAnimatorScriptingSubsystem.h` — `UMetaHumanAnimatorScriptingSubsystem`
+- `Engine/Plugins/Experimental/Toolsets/InputToolset/Source/InputToolset/Private/InputToolset.h` — `FInputToolsetApplyInputRequest`, `ApplyInput(Request)`
+- `Engine/Plugins/Experimental/Toolsets/ShellToolset/Source/ShellToolset/Public/ShellToolset.h` — `UShellToolset`; `Engine/Plugins/Experimental/Toolsets/ShellToolset/Source/ShellToolset/Private/ShellToolset.cpp` — `IsToolsetHidden_Implementation`; `Engine/Plugins/Experimental/Toolsets/ShellToolset/Source/ShellToolset/Private/ShellToolsetModule.cpp` — registration
+- `Engine/Plugins/Experimental/Toolsets/AnimBlueprintToolset/Source/AnimBlueprintToolset/Public/AnimBlueprintDslToolset.h`, `Engine/Plugins/Mutable/Source/CustomizableObjectEditor/Public/MuCOE/CustomizableObjectScriptingSubsystem.h`, `Engine/Plugins/Experimental/WidgetExecutor/Source/WidgetExecutor/Public/WESubsystem.h` — toolsets new in the release
 - `Engine/Plugins/Experimental/ModelContextProtocol/Source/ModelContextProtocol/Public/ModelContextProtocolSettings.h` — server and project settings, `Instructions`, `bEnableToolSearch`
 - `Engine/Plugins/Experimental/ModelContextProtocol/Source/ModelContextProtocol/Public/ModelContextProtocol.h` — default port 8000, path `/mcp`
 - `Engine/Plugins/Experimental/ModelContextProtocol/Source/ModelContextProtocol/Private/ModelContextProtocolSettings.cpp` — `-ModelContextProtocolPort=`
@@ -309,7 +377,14 @@ Python (not checked by the citation script): `Engine/Plugins/Experimental/Toolse
 (`__init__.py` `tool_call` / `execute_tool` / `reload_module`, `registration.py`, `agent_skill.py`,
 `tests/demo_toolset.py`), and `Engine/Plugins/Experimental/Toolsets/EditorToolset/Content/Python/init_unreal.py`
 (registration at start-up). Docs on disk: `Engine/Extras/AgentTools/Skills/README.md`,
-`Engine/Extras/AgentTools/ProjectTemplate/AGENTS.md`.
+`Engine/Extras/AgentTools/ProjectTemplate/AGENTS.md`. Plugin descriptors read for this page:
+`Engine/Plugins/Experimental/Toolsets/AllToolsets/AllToolsets.uplugin`,
+`Engine/Plugins/Experimental/Toolsets/AllMetaHumanToolsets/AllMetaHumanToolsets.uplugin`,
+`Engine/Plugins/Experimental/Toolsets/MutableAgentSkills/MutableAgentSkills.uplugin`.
+
+Verification: names and parameter shapes in the release tables were read in the 5.9.0 release source and compared
+with a tool list taken from a blank 5.9.0 editor (2026-12), except the MetaHuman Animator toolset name, which is
+derived only (its plugin was not enabled in that editor). No tool on this page was called for this pass.
 
 Related skills: `ue-editor-scripting-and-python` (the `execute_python` contract and the `unreal` Python API),
 `ue-pie-python` (driving a running game), `ue-web-wasm-webgpu` (AI plugins and the Wasm cook),

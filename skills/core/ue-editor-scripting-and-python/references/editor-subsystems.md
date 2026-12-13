@@ -2,7 +2,8 @@
 
 Deep dive for [../SKILL.md](../SKILL.md). Covers all `UEditorSubsystem` subclasses used for
 editor automation, their key methods, Python equivalents, and how to obtain them in C++ and
-Python. Grounded in UE 5.8 source under `Engine/Source/Editor/`.
+Python. Grounded in UE 5.8 source under `Engine/Source/Editor/`; the line numbers were re-read
+in the 5.9.0 release.
 
 ## Subsystem access pattern
 
@@ -35,16 +36,16 @@ alternatives to `UWorld::SpawnActor` etc. that also notify the editor selection/
 
 | Method | Line | What it does |
 |---|---|---|
-| `GetAllLevelActors()` | 168 | All non-pending-kill actors in the editor level |
-| `GetSelectedLevelActors()` | 183 | Currently selected actors |
-| `SetSelectedLevelActors(Arr)` | 190 | Replace the selection set |
-| `ClearActorSelectionSet()` | 194 | Deselect everything |
-| `SetActorSelectionState(A, bool)` | 202 | Toggle one actor's selection state |
-| `SpawnActorFromObject(Obj, Loc)` | 220 | Place from asset, archetype, or Blueprint |
-| `SpawnActorFromClass(Class, Loc)` | 230 | Place from a C++ class or BP class |
-| `DestroyActor(Actor)` | 238 | Remove actor and notify editor |
-| `DuplicateActor(Actor, World, Offset)` | 113 | Duplicate an actor (editor-notified) |
-| `GetActorReference(Path)` | 210 | Find actor by path string (e.g. `"PersistentLevel.MyActor"`) |
+| `GetAllLevelActors()` | 176 | All non-pending-kill actors in the editor level |
+| `GetSelectedLevelActors()` | 191 | Currently selected actors |
+| `SetSelectedLevelActors(Arr)` | 198 | Replace the selection set |
+| `ClearActorSelectionSet()` | 202 | Deselect everything |
+| `SetActorSelectionState(A, bool)` | 210 | Toggle one actor's selection state |
+| `SpawnActorFromObject(Obj, Loc)` | 236 | Place from asset, archetype, or Blueprint |
+| `SpawnActorFromClass(Class, Loc)` | 246 | Place from a C++ class or BP class |
+| `DestroyActor(Actor)` | 254 | Remove actor and notify editor |
+| `DuplicateActor(Actor, World, Offset)` | 121 | Duplicate an actor (editor-notified) |
+| `GetActorReference(Path)` | 218 | Find actor by path string (e.g. `"PersistentLevel.MyActor"`) |
 
 **Key delegates** (`BlueprintAssignable`) exposed by this subsystem:
 `OnNewActorsDropped`, `OnNewActorsPlaced`, `OnActorLabelChanged`,
@@ -76,15 +77,15 @@ lifecycle of content-browser assets.
 
 | Method | Line | What it does |
 |---|---|---|
-| `LoadAsset(Path)` | 54 | Load or return already-loaded asset |
-| `LoadBlueprintClass(Path)` | 62 | Load Blueprint and return its generated class |
-| `DoesAssetExist(Path)` | 87 | Query Asset Registry without loading |
-| `FindAssetData(Path)` | 79 | Retrieve `FAssetData` for registry queries |
-| `SaveAsset(Path, bOnlyIfDirty)` | 308 | Save one asset |
-| `DuplicateAsset(Src, Dst)` | 197 | Duplicate, fixing up references |
-| `RenameAsset(Src, Dst)` | 227 | Rename (creates redirector) |
-| `DeleteAsset(Path)` | 167 | Delete and remove from registry |
-| `FindPackageReferencersForAsset(Path)` | 108 | Soft/hard dependency referencers |
+| `LoadAsset(Path)` | 55 | Load or return already-loaded asset |
+| `LoadBlueprintClass(Path)` | 63 | Load Blueprint and return its generated class |
+| `DoesAssetExist(Path)` | 88 | Query Asset Registry without loading |
+| `FindAssetData(Path)` | 80 | Retrieve `FAssetData` for registry queries |
+| `SaveAsset(Path, bOnlyIfDirty)` | 309 | Save one asset |
+| `DuplicateAsset(Src, Dst)` | 198 | Duplicate, fixing up references |
+| `RenameAsset(Src, Dst)` | 228 | Rename (creates redirector) |
+| `DeleteAsset(Path)` | 168 | Delete and remove from registry |
+| `FindPackageReferencersForAsset(Path)` | 109 | Soft/hard dependency referencers |
 
 ```python
 import unreal
@@ -114,17 +115,17 @@ shipping builds (they are editor-only in intent even within this module).
 
 | Method | Line | What it does |
 |---|---|---|
-| `NewLevel(Path, bPartitioned)` | 187 | Create and load a blank (or partitioned) level |
-| `NewLevelFromTemplate(Path, Tpl)` | 198 | Create level from a template |
-| `LoadLevel(Path, UnsavedChangesPolicy)` | 210 | Open another level; with the default policy `Fail` it refuses while a map has unsaved changes (5.9) |
-| `SaveCurrentLevel()` | 217 | Save the currently open persistent level |
-| `SaveAllDirtyLevels()` | 224 | Save all dirty sublevels |
-| `EditorPlaySimulate()` | 86 | Start Simulate mode |
-| `EditorRequestBeginPlay()` | 101 | Request PIE start |
-| `EditorRequestEndPlay()` | 121 | Request PIE stop |
-| `IsInPlayInEditor()` | 124 | True while in PIE |
-| `PilotLevelActor(Actor)` | 72 | Lock viewport to actor |
-| `EditorSetGameView(bool)` | 95 | Toggle game view in the active viewport |
+| `NewLevel(Path, bPartitioned)` | 202 | Create and load a blank (or partitioned) level |
+| `NewLevelFromTemplate(Path, Tpl)` | 213 | Create level from a template |
+| `LoadLevel(Path, UnsavedChangesPolicy)` | 226 | Open another level. The policy parameter is new in 5.9 and defaults to `Discard`: unsaved level changes are lost without a prompt. `Fail` refuses and names the dirty packages, `Save` saves them first (the 5.9 previews defaulted to `Fail`) |
+| `SaveCurrentLevel()` | 233 | Save the currently open persistent level |
+| `SaveAllDirtyLevels()` | 240 | Save all dirty sublevels |
+| `EditorPlaySimulate()` | 87 | Start Simulate mode |
+| `EditorRequestBeginPlay()` | 102 | Request PIE start |
+| `EditorRequestEndPlay()` | 122 | Request PIE stop |
+| `IsInPlayInEditor()` | 125 | True while in PIE |
+| `PilotLevelActor(Actor)` | 73 | Lock viewport to actor |
+| `EditorSetGameView(bool)` | 96 | Toggle game view in the active viewport |
 
 ```python
 import unreal
@@ -138,7 +139,7 @@ lvl.load_level("/Game/Maps/TestMap")
 
 ## `UAssetEditorSubsystem`
 
-**Header:** `Engine/Source/Editor/UnrealEd/Public/Subsystems/AssetEditorSubsystem.h:112`  
+**Header:** `Engine/Source/Editor/UnrealEd/Public/Subsystems/AssetEditorSubsystem.h:113`  
 **Module:** `UnrealEd`
 
 Manages open asset editors (Static Mesh Editor, Blueprint Editor, Material Editor, etc.).
@@ -152,17 +153,17 @@ Key methods: `OpenEditorForAsset(Asset)`, `CloseAllAssetEditors()`,
 
 ## `UUnrealEditorSubsystem`
 
-**Header:** `Engine/Source/Editor/UnrealEd/Public/Subsystems/UnrealEditorSubsystem.h:17`  
+**Header:** `Engine/Source/Editor/UnrealEd/Public/Subsystems/UnrealEditorSubsystem.h:18`  
 **Module:** `UnrealEd`
 
 A small utility subsystem for things that don't belong in the more specific subsystems.
 
 | Method | Line | What it does |
 |---|---|---|
-| `GetLevelViewportCameraInfo(Loc, Rot)` | 32 | Read the primary viewport camera pose |
-| `SetLevelViewportCameraInfo(Loc, Rot)` | 42 | Move the viewport camera |
-| `GetEditorWorld()` | 49 | The `UWorld` used by the level editor |
-| `GetGameWorld()` | 52 | The PIE `UWorld` (null if not in PIE) |
+| `GetLevelViewportCameraInfo(Loc, Rot)` | 33 | Read the primary viewport camera pose |
+| `SetLevelViewportCameraInfo(Loc, Rot)` | 43 | Move the viewport camera |
+| `GetEditorWorld()` | 50 | The `UWorld` used by the level editor |
+| `GetGameWorld()` | 53 | The PIE `UWorld` (null if not in PIE) |
 
 ```python
 import unreal
@@ -176,20 +177,20 @@ if success:
 
 ## `UEditorUtilitySubsystem`
 
-**Header:** `Engine/Source/Editor/Blutility/Public/EditorUtilitySubsystem.h:47`  
+**Header:** `Engine/Source/Editor/Blutility/Public/EditorUtilitySubsystem.h:48`  
 **Module:** `Blutility`
 
 Manages the lifetime of Editor Utility Widget tabs and `UEditorUtilityTask` background tasks.
 
 | Method | Line | What it does |
 |---|---|---|
-| `TryRun(Asset)` | 76 | Run a `UEditorUtilityObject` (or widget) |
-| `SpawnAndRegisterTab(Blueprint)` | 88 | Open a widget tab in the editor |
-| `SpawnAndRegisterTabWithId(BP, Id)` | 97 | Open with an explicit tab ID (useful from Python) |
-| `CloseTabByID(Id)` | 124 | Close a widget tab by its ID |
-| `DoesTabExist(Id)` | 120 | Check if a tab is open |
-| `RegisterAndExecuteTask(Task)` | 140 | Queue a `UEditorUtilityTask` |
-| `FindUtilityWidgetFromBlueprint(BP)` | 132 | Get the live widget instance |
+| `TryRun(Asset)` | 77 | Run a `UEditorUtilityObject` (or widget) |
+| `SpawnAndRegisterTab(Blueprint)` | 89 | Open a widget tab in the editor |
+| `SpawnAndRegisterTabWithId(BP, Id)` | 98 | Open with an explicit tab ID (useful from Python) |
+| `CloseTabByID(Id)` | 125 | Close a widget tab by its ID |
+| `DoesTabExist(Id)` | 121 | Check if a tab is open |
+| `RegisterAndExecuteTask(Task)` | 141 | Queue a `UEditorUtilityTask` |
+| `FindUtilityWidgetFromBlueprint(BP)` | 133 | Get the live widget instance |
 
 PIE delegates: `OnBeginPIE`, `OnEndPIE` (`BlueprintAssignable`).
 

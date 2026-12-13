@@ -110,10 +110,13 @@ Edit the `.uproject` `Plugins` array (keep a backup; re-parse it as JSON after e
 
 1. **ToolsetRegistry manifest packages.** The plugin builds packages in memory when the cook
    commandlet starts. The cook fails (exit 25, `Error_UnknownCookFailure`) with `Failed to cook
-   /ToolsetRegistry/ToolsetManifestSeed/_Generated_/<Toolset> for platform Wasm. It imports
+   /ToolsetRegistry/ToolsetManifestSeed/_Generated_/<Name> for platform Wasm. It imports
    class /Script/ToolsetRegistry.ToolsetRegistryManifest, which is in a module that is not
    available on the platform`. Fix: `+DirectoriesToNeverCook=(Path="/ToolsetRegistry/ToolsetManifestSeed")`
-   (a sub-folder, never the plugin root; section 3). (jam)
+   (a sub-folder, never the plugin root; section 3). (jam, on a build from before the 5.9.0
+   release, where `<Name>` was a toolset plugin; the release writes one package per module that
+   has runtime tools, so expect names such as `Engine`. The fix covers both; the cook was not
+   run again on the release.)
 2. **Editor plugins that rewrite assets at cook time.** With UE 5.9's text-to-motion plugins
    enabled (`Kimodo` depends on `AnimGenOffline`, which enables `MovieSceneAnimMixer`; the jam
    took out `Kimodo` and `PythonMLPackages`), every Animation Blueprint was cooked with an

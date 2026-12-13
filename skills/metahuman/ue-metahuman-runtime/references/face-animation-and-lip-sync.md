@@ -58,34 +58,48 @@ the face stays still.
 
 ## 2. Offline lip-sync bake (audio to face AnimSequence)
 
-UE 5.9 exposes the bake as AI-toolset tools of the experimental `MetaHumanAnimatorToolset`
-plugin (enabled through `AllMetaHumanToolsets` or on its own). From editor Python they are
-reached through the 5.9 toolset registry's `call_tool` (see `ue-ai-toolsets` /
-`ue-editor-scripting-and-python`); tool ids are `<Toolset>.<Tool>`:
+The 5.9.0 release exposes the bake as functions of `UMetaHumanAnimatorScriptingSubsystem`, an
+editor subsystem of the MetaHuman Animator plugin (descriptor `MetaHuman.uplugin`, module
+`MetaHumanAnimatorScripting`) that registers itself as an AI toolset; the plugin has to be
+enabled (`AllMetaHumanToolsets` pulls it in). From editor Python the tools are reached through
+the toolset registry's `call_tool` (see `ue-ai-toolsets` / `ue-editor-scripting-and-python`);
+tool ids are `<Toolset>.<Tool>`:
 
 ```python
-PERF = "MetaHumanAnimatorToolset.MetaHumanAnimatorPerformanceTools"
-EXP  = "MetaHumanAnimatorToolset.MetaHumanAnimatorExportTools"
+# Toolset name derived from the registry's naming rule (<module>.<class>), not seen in a running
+# editor: confirm it with list_toolsets / describe_toolsets before a batch.
+MHA  = "MetaHumanAnimatorScripting.MetaHumanAnimatorScriptingSubsystem"
 SKEL = "/MetaHumanCharacter/Face/Face_Archetype_Skeleton.Face_Archetype_Skeleton"   # full object path
 
 # 1. solve: SoundWave -> Performance asset (CPU only)
-res = await call_tool(PERF + ".GenerateAnimationFromAudio", audio=sound_wave,
+res = await call_tool(MHA + ".GenerateAnimationFromAudio", audio=sound_wave,
         params={"outputControls": "FullFace", "mood": "Neutral", "moodIntensity": 1.0},
-        outputLocation={"assetPath": "/Game/<Project>/Editor/FacePerf", "assetName": "PERF_<LineId>"})
-# fields used: bSucceeded, animationDataStatus ("Produced" | "PartiallyProduced"),
-# performanceAssetPath, errorCode, errorMessage, nextAction (may arrive wrapped as {"value": {...}})
+        outputLocation={"packagePath": "/Game/<Project>/Editor/FacePerf", "assetName": "PERF_<LineId>"})
+# A failed or cancelled solve fails the call with a classified "[Label] ..." message; there are
+# no success or error fields. On success read animationDataStatus ("Produced" |
+# "PartiallyProduced" | "NoValidAnimationData"), performanceAssetPath and diagnostics
+# (may arrive wrapped as {"value": {...}}). Export only after Produced or PartiallyProduced.
 
 # 2. export: Performance -> AnimSequence on the face archetype skeleton
-res = await call_tool(EXP + ".ExportPerformanceAnimationSequence", performance=performance_object,
+res = await call_tool(MHA + ".ExportPerformanceAnimationSequence", performance=performance_object,
         options={"assetPath": "/Game/<Project>/Anims/Face", "assetName": "FA_<LineId>__new",
                  "targetSkeletonOrSkeletalMesh": SKEL, "bExportFace": True, "bExportBody": False,
                  "bEnableHeadMovement": True, "exportRange": "ProcessingRange"})
 # fields used: bCompleted, animationSequencePath, exportedFrameCount, errorCode, errorMessage, nextAction
 ```
 
+The call shapes above were read in the 5.9.0 release source and not run. The jam ran the 5.9
+preview form, which no longer exists: toolsets
+`MetaHumanAnimatorToolset.MetaHumanAnimatorPerformanceTools` and `...MetaHumanAnimatorExportTools`,
+`outputLocation` with `assetPath` instead of `packagePath`, and a solve result that carried
+`bSucceeded`, `errorCode`, `errorMessage` and `nextAction`. A script written for a preview fails
+with toolset-not-found first.
+
 The C++ parameter structs are `FMetaHumanPerformanceAudioParams` (`OutputControls` default
-`FullFace`, `Mood` default `AutoDetect`, `MoodIntensity` 1.0), `FMetaHumanPerformanceOutputLocation`
-(`AssetPath`, `AssetName`) and `FPerformanceAnimationExportOptions` (`AssetPath`, `AssetName`,
+`FullFace`, `Mood` default `AutoDetect`, `MoodIntensity` 1.0, plus `EnableOptions` /
+`DisableOptions` for `DownmixChannels`, `GenerateBlinks`, `HeadMovement`),
+`FMetaHumanAnimatorOutputLocation` (`PackagePath`, `AssetName`; empty saves beside the sound wave
+as `PERF_<SourceName>`) and `FMetaHumanPerformanceAnimationExportOptions` (`AssetPath`, `AssetName`,
 `ExportRange`, `bExportFace`, `bExportBody`, `bEnableHeadMovement`, `bRemoveRedundantCurveKeys`,
 `TargetSkeletonOrSkeletalMesh`, `BodyRetargeter`). Moods the jam used: `Neutral`, `Anger`,
 `Sadness`, `Fear`, `Happiness`, `Surprise` (one per line). WAV import: `unreal.AssetImportTask`
@@ -198,12 +212,15 @@ void ApplyNoLumenFaceLook(USkeletalMeshComponent* Face, UMaterialInterface* WebT
 
 ## Source references (UE 5.9)
 
-- `Engine/Source/Runtime/Engine/Classes/Animation/AnimInstance.h`:591 — `PlaySlotAnimationAsDynamicMontage`.
+- `Engine/Source/Runtime/Engine/Classes/Animation/AnimInstance.h`:592 — `PlaySlotAnimationAsDynamicMontage`.
 - `Engine/Source/Runtime/Engine/Classes/Components/SkeletalMeshComponent.h` — `PlayAnimation`, `GetAnimInstance`.
 - `Engine/Source/Runtime/Engine/Public/Materials/MaterialInstanceDynamic.h` — `UMaterialInstanceDynamic::Create`, `SetScalarParameterValue`.
-- `Engine/Plugins/Experimental/Toolsets/MetaHumanAnimatorToolset/Source/MetaHumanAnimatorToolset/Private/MetaHumanAnimatorPerformanceTools.h`:100 — `GenerateAnimationFromAudio`.
-- `Engine/Plugins/Experimental/Toolsets/MetaHumanAnimatorToolset/Source/MetaHumanAnimatorToolset/Private/MetaHumanAnimatorPerformanceTypes.h`:262 — `FMetaHumanPerformanceAudioParams`; 289 — `FMetaHumanPerformanceOutputLocation`; 125 — `EAnimationDataStatus`.
-- `Engine/Plugins/Experimental/Toolsets/MetaHumanAnimatorToolset/Source/MetaHumanAnimatorToolset/Private/MetaHumanAnimatorExportTools.h`:22 — `FPerformanceAnimationExportOptions`; 95 — `FPerformanceAnimationExportResult`; 169 — `ExportPerformanceAnimationSequence`.
+- `Engine/Plugins/MetaHuman/MetaHumanAnimator/Source/MetaHumanAnimatorScripting/Public/MetaHumanAnimatorScriptingSubsystem.h`:58 — `UMetaHumanAnimatorScriptingSubsystem`; 355 — `GenerateAnimationFromAudio`; 408 — `ExportPerformanceAnimationSequence`.
+- `Engine/Plugins/MetaHuman/MetaHumanAnimator/Source/MetaHumanAnimatorScripting/Private/MetaHumanAnimatorScriptingSubsystem.cpp`:13 — registers the subsystem class as a toolset.
+- `Engine/Plugins/MetaHuman/MetaHumanAnimator/Source/MetaHumanAnimatorScripting/Public/MetaHumanAnimatorScriptingPerformanceTypes.h`:270 — `FMetaHumanPerformanceAudioParams`; 136 — `EMetaHumanPerformanceAnimationStatus`; 443 — `FMetaHumanPerformanceGenerationResult`.
+- `Engine/Plugins/MetaHuman/MetaHumanAnimator/Source/MetaHumanAnimatorScripting/Public/MetaHumanAnimatorScriptingTypes.h`:152 — `FMetaHumanAnimatorOutputLocation`.
+- `Engine/Plugins/MetaHuman/MetaHumanAnimator/Source/MetaHumanAnimatorScripting/Public/MetaHumanAnimatorScriptingExportTypes.h`:21 — `FMetaHumanPerformanceAnimationExportOptions`; 94 — `FMetaHumanPerformanceAnimationExportResult`.
+- `Engine/Plugins/Experimental/ToolsetRegistry/Source/ToolsetRegistry/Private/ToolsetRegistry/FunctionLibraryToolset.cpp`:498 — `GetToolsetClassName` (how a toolset is named).
 - Content: `Engine/Plugins/MetaHuman/MetaHumanCharacter/Content/Face/ABP_Face.uasset` (Copy Pose From
   Mesh, no Slot node), `ABP_Face_PostProcess.uasset` (`HeadControlSwitch`),
   `Face_Archetype_Skeleton.uasset`.

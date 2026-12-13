@@ -85,7 +85,7 @@ subfolders grounded in the 5.8 tree:
   `SceneComponent.h`, `PrimitiveComponent.h`, `StaticMeshComponent.h`,
   `SkeletalMeshComponent.h`, `CapsuleComponent.h`, `AudioComponent.h`,
   `SplineComponent.h`, `TimelineComponent.h`
-- `Runtime\Engine\Classes\Engine\` — `World.h`:930, `EngineTypes.h`,
+- `Runtime\Engine\Classes\Engine\` — `World.h`:931, `EngineTypes.h`,
   `AssetManager.h`, `Canvas.h`
 - `Runtime\Engine\Classes\Kismet\` — `GameplayStatics.h`,
   `BlueprintFunctionLibrary.h`, `KismetMathLibrary.h`, `KismetSystemLibrary.h`
@@ -96,10 +96,10 @@ subfolders grounded in the 5.8 tree:
 Other key Runtime modules:
 - `Runtime\Core\Public\` — `CoreMinimal.h`, `Containers\Array.h`,
   `Containers\Map.h`, `Math\Vector.h`, `Delegates\`
-- `Runtime\CoreUObject\Public\UObject\Object.h` — `UObject`:100,
-  `CreateDefaultSubobject`:131
-- `Runtime\GameplayTags\Classes\GameplayTagContainer.h` — `FGameplayTag`:41,
-  `FGameplayTagContainer`:247
+- `Runtime\CoreUObject\Public\UObject\Object.h` — `UObject`:104,
+  `CreateDefaultSubobject`:135
+- `Runtime\GameplayTags\Classes\GameplayTagContainer.h` — `FGameplayTag`:42,
+  `FGameplayTagContainer`:248
 - `Runtime\AIModule\Classes\` — `AIController.h`, `BehaviorTree\`,
   `EnvironmentQuery\`, `Perception\`
 - `Runtime\UMG\Public\` — `UUserWidget`, `UWidgetComponent`, widget bindings
@@ -111,9 +111,9 @@ and roughly where to look:
 
 | Prefix | Kind | Examples |
 |---|---|---|
-| `A` | Actor (`AActor` subclass) | `ACharacter`, `AGameModeBase`:46, `APlayerController` |
-| `U` | UObject (non-actor) | `UActorComponent`, `UStaticMeshComponent`, `UWorld`:880 |
-| `F` | Non-UObject struct/class | `FVector`, `FHitResult`, `FGameplayTag`:41 |
+| `A` | Actor (`AActor` subclass) | `ACharacter`, `AGameModeBase`:48, `APlayerController` |
+| `U` | UObject (non-actor) | `UActorComponent`, `UStaticMeshComponent`, `UWorld`:931 |
+| `F` | Non-UObject struct/class | `FVector`, `FHitResult`, `FGameplayTag`:42 |
 | `E` | Enum | `EEndPlayReason`, `ECollisionChannel` |
 | `T` | Template class | `TArray`, `TObjectPtr`, `TSubclassOf`, `TWeakObjectPtr` |
 | `I` | Interface | `IGameplayTaskOwnerInterface` |
@@ -200,7 +200,7 @@ line 364: UPROPERTY(Interp, EditAnywhere, Category=Rendering, BlueprintReadOnly,
 ```
 
 `UCLASS(BlueprintType, Blueprintable, config=Engine, meta=(ShortTooltip="..."), MinimalAPI)`
-(Actor.h:281) is the canonical example of a full class specifier line.
+(Actor.h:282) is the canonical example of a full class specifier line.
 
 ## The *.generated.h contract
 
@@ -217,26 +217,26 @@ the module's `Intermediate\` folder, not in `Source\`.
 All paths relative to `C:\Program Files\Epic Games\UE_5.9\Engine\Source\`:
 
 **AActor** (`Runtime\Engine\Classes\GameFramework\Actor.h`):
-- :281 `UCLASS(BlueprintType, Blueprintable, config=Engine, meta=(ShortTooltip="..."), MinimalAPI)`
-- :2125 `ENGINE_API virtual void BeginPlay();`
-- :2132 `ENGINE_API virtual void EndPlay(const EEndPlayReason::Type EndPlayReason);`
-- :3060 `ENGINE_API virtual void Tick(float DeltaSeconds);`
-- :3124 `ENGINE_API virtual void PreInitializeComponents();`
-- :3127 `ENGINE_API virtual void PostInitializeComponents();`
-- :3445 `virtual void OnConstruction(const FTransform& Transform) {}`
-- :3569 `ENGINE_API virtual void Destroyed();`
+- :282 `UCLASS(BlueprintType, Blueprintable, config=Engine, meta=(ShortTooltip="..."), MinimalAPI)`
+- :2126 `ENGINE_API virtual void BeginPlay();`
+- :2133 `ENGINE_API virtual void EndPlay(const EEndPlayReason::Type EndPlayReason);`
+- :3061 `ENGINE_API virtual void Tick(float DeltaSeconds);`
+- :3125 `ENGINE_API virtual void PreInitializeComponents();`
+- :3128 `ENGINE_API virtual void PostInitializeComponents();`
+- :3446 `virtual void OnConstruction(const FTransform& Transform) {}`
+- :3570 `ENGINE_API virtual void Destroyed();`
 
-**ACharacter** (`Runtime\Engine\Classes\GameFramework\Character.h:338`)
+**ACharacter** (`Runtime\Engine\Classes\GameFramework\Character.h:339`)
 
-**AGameModeBase** (`Runtime\Engine\Classes\GameFramework\GameModeBase.h:47`)
+**AGameModeBase** (`Runtime\Engine\Classes\GameFramework\GameModeBase.h:48`)
 
-**UWorld** (`Runtime\Engine\Classes\Engine\World.h:930`)
+**UWorld** (`Runtime\Engine\Classes\Engine\World.h:931`)
 
-**UObject** (`Runtime\CoreUObject\Public\UObject\Object.h:100`),
-`CreateDefaultSubobject`:131
+**UObject** (`Runtime\CoreUObject\Public\UObject\Object.h:104`),
+`CreateDefaultSubobject`:135
 
-**FGameplayTag** (`Runtime\GameplayTags\Classes\GameplayTagContainer.h:41`),
-`FGameplayTagContainer`:247
+**FGameplayTag** (`Runtime\GameplayTags\Classes\GameplayTagContainer.h:42`),
+`FGameplayTagContainer`:248
 
 (Line numbers drift between patch releases — re-Grep to confirm, but paths and
 class/function names are stable.)
@@ -259,7 +259,7 @@ class/function names are stable.)
 ## References & source material
 
 Engine source (UE 5.9, under `C:\Program Files\Epic Games\UE_5.9\Engine\`):
-- Version file: `Build\Build.version` (5.9.0, changelist 60351404).
+- Version file: `Build\Build.version` (5.9.0 release: changelist 61469031, branch `++UE5+Release-5.9`).
 - Primary source root: `Engine\Source\` → `Runtime\`, `Editor\`, `Developer\`,
   `Programs\`, `ThirdParty\`.
 - Plugin root: `Engine\Plugins\` → `AI\`, `Animation\`, `EnhancedInput\`, `FX\`,

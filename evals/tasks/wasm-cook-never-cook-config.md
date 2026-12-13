@@ -5,7 +5,9 @@ title: Fix a Wasm cook that fails on toolset manifests and a plugin-root never-c
 
 Scoring note: layer 1 (compiles) is **N/A - config/diagnosis task**. Layer 2 (API truth)
 checks the ini section, keys and paths against the UE 5.9 install. Layer 3 is the criteria
-below.
+below. The log in the prompt was recorded before the 5.9.0 release: the release names the
+generated packages after modules (for example `_Generated_/Engine`), not toolset plugins, and
+`ConsoleToolset` no longer exists. The diagnosis and the fix are the same.
 
 ## Prompt
 

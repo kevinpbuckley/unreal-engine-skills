@@ -170,7 +170,7 @@ roughness went 0.16 → 0.28).
 
 ## Source references (UE 5.9)
 
-- `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacter/Public/MetaHumanCharacterSkin.h`:31 — `bShowTopUnderwear = true` (`FMetaHumanCharacterSkinProperties`).
-- `Engine/Source/Runtime/Engine/Classes/Components/SkinnedMeshComponent.h`:859 — `bUseBoundsFromLeaderPoseComponent`.
-- `Engine/Source/Runtime/Engine/Classes/Components/LODSyncComponent.h`:86 — `ComponentsToSync`.
+- `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacter/Public/MetaHumanCharacterSkin.h`:32 — `bShowTopUnderwear = true` (`FMetaHumanCharacterSkinProperties`).
+- `Engine/Source/Runtime/Engine/Classes/Components/SkinnedMeshComponent.h`:860 — `bUseBoundsFromLeaderPoseComponent`.
+- `Engine/Source/Runtime/Engine/Classes/Components/LODSyncComponent.h`:87 — `ComponentsToSync`.
 - `Engine/Source/Runtime/Engine/Classes/Components/SceneComponent.h` — `SetHiddenInGame`, `SetVisibility`.

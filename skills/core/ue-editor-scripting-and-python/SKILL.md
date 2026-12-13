@@ -51,7 +51,7 @@ artists and designers.
 ## Python (`unreal` module)
 
 Enable the **Python Editor Script Plugin** (Plugins > Scripting). The plugin bundles
-Python 3.11.8; no separate install is needed. The `unreal` module is generated at startup
+Python (3.13 in the 5.9.0 release; 3.11 in UE 5.8 and the 5.9 previews); no separate install is needed. The `unreal` module is generated at startup
 from whatever is reflected to Blueprints — any `BlueprintCallable` function or class
 exposed by any enabled plugin is automatically available.
 
@@ -84,7 +84,10 @@ exported and reading one raises `Cannot pythonize`. Functions that are
 `get_world_subsystem`, `get_local_player_subsystem`.
 
 **Levels and dirty state:** in 5.9 `LevelEditorSubsystem.load_level(path, policy)` takes an
-`unreal.LevelEditorUnsavedChangesPolicy` (`FAIL` by default, `SAVE`, `DISCARD`). `Package` has
+`unreal.LevelEditorUnsavedChangesPolicy` (`FAIL`, `SAVE`, `DISCARD`). The 5.9.0 release
+defaults to `DISCARD`, which loses unsaved level changes without a prompt (the 5.9 previews
+defaulted to `FAIL`): pass the policy explicitly, `FAIL` when the editor may hold someone's
+work. The `EditorToolset.LevelToolset.LoadLevel` tool keeps `Fail` as its default. `Package` has
 no `is_dirty` / `set_dirty_flag`; inspect with
 `EditorLoadingAndSavingUtils.get_dirty_content_packages()` / `get_dirty_map_packages()`, mark
 with `obj.modify()`, and save with `save_asset(path, only_if_is_dirty=False)` when an edit did
@@ -110,14 +113,14 @@ with unreal.ScopedSlowTask(len(assets), "Processing...") as task:
 
 **Startup scripts** — add paths under Project Settings → Plugins → Python → Startup
 Scripts (stored in `UPythonScriptPluginSettings::StartupScripts`,
-`Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PythonScriptPluginSettings.h:67`).
+`Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PythonScriptPluginSettings.h:81`).
 Auto-detected `init_unreal.py` in any `Content/Python` folder also runs on startup.
 
 **Commandlet (headless):** `UPythonScriptCommandlet` runs a script without the full UI:
 ```
 UnrealEditor-Cmd.exe MyProject.uproject -run=pythonscript -script="my_script.py"
 ```
-Source: `Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PythonScriptCommandlet.h:10`.
+Source: `Plugins/Experimental/PythonScriptPlugin/Source/PythonScriptPlugin/Private/PythonScriptCommandlet.h:11`.
 
 See [references/python-api.md](references/python-api.md) for the C++↔Python mapping,
 the subsystem getters, type coercion and its limits, property errors, enums, level loading,
@@ -155,21 +158,21 @@ editor module's `PrivateDependencyModuleNames`.
 | `UAssetActionUtility` | `UEditorUtilityObject` | Right-click scripted actions in the Content Browser |
 | `UEditorUtilityTask` | `UObject` | Background task managed by `UEditorUtilitySubsystem` |
 
-**`UEditorUtilityWidget`** (`Editor/Blutility/Classes/EditorUtilityWidget.h:27`):
+**`UEditorUtilityWidget`** (`Editor/Blutility/Classes/EditorUtilityWidget.h:28`):
 inherits `UUserWidget`; runs entirely in editor. `Run()` is a `BlueprintImplementableEvent`
 called when the widget is auto-run. Use `TabDisplayName` to set the panel name.
 
-**`UEditorUtilityObject`** (`Editor/Blutility/Classes/EditorUtilityObject.h:20`):
+**`UEditorUtilityObject`** (`Editor/Blutility/Classes/EditorUtilityObject.h:21`):
 pure-logic utility, no UI. Set `bRunEditorUtilityOnStartup = true` to auto-run after
 asset discovery.
 
-**`UAssetActionUtility`** (`Editor/Blutility/Classes/AssetActionUtility.h:60`):
+**`UAssetActionUtility`** (`Editor/Blutility/Classes/AssetActionUtility.h:61`):
 any `UFUNCTION(BlueprintCallable)` on a subclass appears as a right-click option in the
 Content Browser. Populate `SupportedClasses` (class defaults) to filter which asset types
 show the action. `GetSupportedClass()` is deprecated since UE 5.2.
 
 **`UEditorUtilitySubsystem`** manages widget tabs and utility tasks
-(`Editor/Blutility/Public/EditorUtilitySubsystem.h:47`):
+(`Editor/Blutility/Public/EditorUtilitySubsystem.h:48`):
 ```cpp
 // Open an Editor Utility Widget tab from C++:
 UEditorUtilitySubsystem* EUS = GEditor->GetEditorSubsystem<UEditorUtilitySubsystem>();
@@ -189,50 +192,50 @@ Widget setup, tab lifecycle, `UEditorUtilityTask`, and scripted-actions detail.
 All subsystems inherit `UEditorSubsystem`. Access them via
 `GEditor->GetEditorSubsystem<T>()` in C++ or `unreal.get_editor_subsystem(T)` in Python.
 
-### `UEditorActorSubsystem` (`Editor/UnrealEd/Public/Subsystems/EditorActorSubsystem.h:49`)
+### `UEditorActorSubsystem` (`Editor/UnrealEd/Public/Subsystems/EditorActorSubsystem.h:54`)
 
 Actor-level operations in the current level editor world:
 
 ```cpp
 UEditorActorSubsystem* AS = GEditor->GetEditorSubsystem<UEditorActorSubsystem>();
-TArray<AActor*> All   = AS->GetAllLevelActors();       // :166
-TArray<AActor*> Sel   = AS->GetSelectedLevelActors();  // :181
-AActor* Placed = AS->SpawnActorFromClass(MyClass, Location); // :228
-AS->DestroyActor(ActorToRemove);                       // :236
+TArray<AActor*> All   = AS->GetAllLevelActors();       // :176
+TArray<AActor*> Sel   = AS->GetSelectedLevelActors();  // :191
+AActor* Placed = AS->SpawnActorFromClass(MyClass, Location); // :246
+AS->DestroyActor(ActorToRemove);                       // :254
 ```
 
 Python: `unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()`
 
-### `UEditorAssetSubsystem` (`Editor/UnrealEd/Public/Subsystems/EditorAssetSubsystem.h:38`)
+### `UEditorAssetSubsystem` (`Editor/UnrealEd/Public/Subsystems/EditorAssetSubsystem.h:39`)
 
 Content-browser asset operations (the preferred replacement for `UEditorAssetLibrary`):
 
 ```cpp
 UEditorAssetSubsystem* EAS = GEditor->GetEditorSubsystem<UEditorAssetSubsystem>();
-UObject* Loaded = EAS->LoadAsset("/Game/MyFolder/MyAsset"); // :54
-EAS->SaveAsset("/Game/MyFolder/MyAsset");                   // :308
-EAS->DuplicateAsset("/Game/Src", "/Game/Dst");              // :197
-EAS->RenameAsset("/Game/Src", "/Game/Dst");                 // :227
-EAS->DeleteAsset("/Game/MyFolder/MyAsset");                 // :167
+UObject* Loaded = EAS->LoadAsset("/Game/MyFolder/MyAsset"); // :55
+EAS->SaveAsset("/Game/MyFolder/MyAsset");                   // :309
+EAS->DuplicateAsset("/Game/Src", "/Game/Dst");              // :198
+EAS->RenameAsset("/Game/Src", "/Game/Dst");                 // :228
+EAS->DeleteAsset("/Game/MyFolder/MyAsset");                 // :168
 ```
 
-### `ULevelEditorSubsystem` (`Editor/LevelEditor/Public/LevelEditorSubsystem.h:54`)
+### `ULevelEditorSubsystem` (`Editor/LevelEditor/Public/LevelEditorSubsystem.h:55`)
 
 Level-file and viewport operations:
 
 ```cpp
 ULevelEditorSubsystem* LS = GEditor->GetEditorSubsystem<ULevelEditorSubsystem>();
-LS->NewLevel("/Game/Maps/MyLevel");        // :187
-LS->LoadLevel("/Game/Maps/Existing", ELevelEditorUnsavedChangesPolicy::Fail); // :210 (policy param new in 5.9)
-LS->SaveCurrentLevel();                    // :217
-LS->EditorRequestBeginPlay();              // :101
+LS->NewLevel("/Game/Maps/MyLevel");        // :202
+LS->LoadLevel("/Game/Maps/Existing", ELevelEditorUnsavedChangesPolicy::Fail); // :226 (policy new in 5.9; default Discard)
+LS->SaveCurrentLevel();                    // :233
+LS->EditorRequestBeginPlay();              // :102
 ```
 
-### `UAssetEditorSubsystem` (`Editor/UnrealEd/Public/Subsystems/AssetEditorSubsystem.h:112`)
+### `UAssetEditorSubsystem` (`Editor/UnrealEd/Public/Subsystems/AssetEditorSubsystem.h:113`)
 
 Open assets in their specialized asset editors programmatically.
 
-### `UUnrealEditorSubsystem` (`Editor/UnrealEd/Public/Subsystems/UnrealEditorSubsystem.h:17`)
+### `UUnrealEditorSubsystem` (`Editor/UnrealEd/Public/Subsystems/UnrealEditorSubsystem.h:18`)
 
 Viewport camera query/set (`GetLevelViewportCameraInfo`, `SetLevelViewportCameraInfo`)
 and `GetEditorWorld()`.
@@ -253,7 +256,7 @@ Python the class name loses its prefix and the function name becomes `snake_case
 
 Marks a function to appear as a button in the actor Details panel when an instance is
 selected in the editor. Works on `AActor` and `UActorComponent` subclasses.
-Source: `Runtime/CoreUObject/Public/UObject/ObjectMacros.h:1047`.
+Source: `Runtime/CoreUObject/Public/UObject/ObjectMacros.h:1048`.
 
 ```cpp
 UFUNCTION(BlueprintCallable, Category = "Validation", meta = (CallInEditor = "true"))
@@ -271,8 +274,8 @@ static FVector ScaleVector(const FVector& V, float Factor);
 // Python: v.scale_vector(2.0)  instead of  unreal.MyLib.scale_vector(v, 2.0)
 ```
 
-Source: `Runtime/CoreUObject/Public/UObject/ObjectMacros.h:1723`. Related specifiers:
-`ScriptMethodSelfReturn` (:1726), `ScriptMethodMutable` (:1729).
+Source: `Runtime/CoreUObject/Public/UObject/ObjectMacros.h:1724`. Related specifiers:
+`ScriptMethodSelfReturn` (:1727), `ScriptMethodMutable` (:1730).
 
 ### `meta = (ScriptName = "PythonName")` — override the Python/scripting name
 
@@ -282,7 +285,7 @@ static UTexture* LoadTexture_Internal(const FString& Path);
 // Python: unreal.MyLib.load_texture(path)
 ```
 
-Source: `Runtime/CoreUObject/Public/UObject/ObjectMacros.h:1285`.
+Source: `Runtime/CoreUObject/Public/UObject/ObjectMacros.h:1286`.
 
 ---
 
@@ -294,11 +297,14 @@ Source: `Runtime/CoreUObject/Public/UObject/ObjectMacros.h:1285`.
   Prefer `UEditorAssetSubsystem` and `UEditorActorSubsystem` in all new code.
 - `UAssetActionUtility::GetSupportedClass()` deprecated UE 5.2; use the `SupportedClasses`
   array in class defaults instead.
-- Python 3.11.8 is the embedded version for UE 5.8 (VFX Reference Platform CY2024); 5.9
-  still ships Python 3.11. Set `UE_PYTHON_DIR` to embed a different CPython build (requires
+- Python 3.11.8 is the embedded version for UE 5.8 (VFX Reference Platform CY2024) and the
+  5.9 previews stayed on 3.11. The 5.9.0 release embeds Python 3.13 (`PY_VERSION` 3.13.17),
+  now in a versioned folder, `Engine/Binaries/ThirdParty/Python3/3.13/Win64` (was
+  `Python3/Win64`): a script or tool that hard-codes the old interpreter path, or a wheel
+  built for 3.11, has to be updated. Set `UE_PYTHON_DIR` to embed a different CPython build (requires
   source rebuild).
 - **UE 5.9:** `LoadLevel` gained the `ELevelEditorUnsavedChangesPolicy` parameter (default
-  `Fail`); Python gained `get_game_instance_subsystem`, `get_world_subsystem` and
+  `Discard` in the 5.9.0 release, `Fail` in the previews); Python gained `get_game_instance_subsystem`, `get_world_subsystem` and
   `get_local_player_subsystem`, and `edit` / `edit_each` / `modify` on containers plus
   `edit_property` / `modify_property` on objects and structs; the engine ships the AI toolset
   system with the `execute_python` tool.
@@ -332,25 +338,25 @@ Source: `Runtime/CoreUObject/Public/UObject/ObjectMacros.h:1285`.
 Engine source (UE 5.9):
 
 **Blutility** (`Engine/Source/Editor/Blutility/`):
-- `Classes/EditorUtilityWidget.h` — `UEditorUtilityWidget`:27, `Run()`:34, `TabDisplayName`:74
-- `Classes/EditorUtilityObject.h` — `UEditorUtilityObject`:20, `bRunEditorUtilityOnStartup`:41
-- `Classes/AssetActionUtility.h` — `UAssetActionUtility`:60, `SupportedClasses`, deprecated `GetSupportedClass()`:71
-- `Classes/EditorUtilityTask.h` — `UEditorUtilityTask`:32, `FinishExecutingTask()`:56
-- `Public/EditorUtilitySubsystem.h` — `UEditorUtilitySubsystem`:47, `SpawnAndRegisterTab`:88, `RegisterAndExecuteTask`:140, `TryRun`:76
+- `Classes/EditorUtilityWidget.h` — `UEditorUtilityWidget`:28, `Run()`:35, `TabDisplayName`:75
+- `Classes/EditorUtilityObject.h` — `UEditorUtilityObject`:21, `bRunEditorUtilityOnStartup`:42
+- `Classes/AssetActionUtility.h` — `UAssetActionUtility`:61, `SupportedClasses`, deprecated `GetSupportedClass()`:72
+- `Classes/EditorUtilityTask.h` — `UEditorUtilityTask`:33, `FinishExecutingTask()`:57
+- `Public/EditorUtilitySubsystem.h` — `UEditorUtilitySubsystem`:48, `SpawnAndRegisterTab`:89, `RegisterAndExecuteTask`:141, `TryRun`:77
 
 **Editor subsystems** (`Engine/Source/Editor/UnrealEd/Public/Subsystems/`):
-- `EditorActorSubsystem.h` — `UEditorActorSubsystem`:49, `GetAllLevelActors`:166, `SpawnActorFromClass`:228, `DestroyActor`:236
-- `EditorAssetSubsystem.h` — `UEditorAssetSubsystem`:38, `LoadAsset`:54, `SaveAsset`:308, `DuplicateAsset`:197, `RenameAsset`:227, `DeleteAsset`:167
-- `AssetEditorSubsystem.h` — `UAssetEditorSubsystem`:112
-- `UnrealEditorSubsystem.h` — `UUnrealEditorSubsystem`:17, `GetLevelViewportCameraInfo`:32
+- `EditorActorSubsystem.h` — `UEditorActorSubsystem`:54, `GetAllLevelActors`:176, `SpawnActorFromClass`:246, `DestroyActor`:254
+- `EditorAssetSubsystem.h` — `UEditorAssetSubsystem`:39, `LoadAsset`:55, `SaveAsset`:309, `DuplicateAsset`:198, `RenameAsset`:228, `DeleteAsset`:168
+- `AssetEditorSubsystem.h` — `UAssetEditorSubsystem`:113
+- `UnrealEditorSubsystem.h` — `UUnrealEditorSubsystem`:18, `GetLevelViewportCameraInfo`:33
 
 **Level editor** (`Engine/Source/Editor/LevelEditor/Public/`):
-- `LevelEditorSubsystem.h` — `ELevelEditorUnsavedChangesPolicy`:39, `ULevelEditorSubsystem`:54, `EditorRequestBeginPlay`:101, `GetPlaySettings`:109, `NewLevel`:187, `LoadLevel`:210, `SaveCurrentLevel`:217
+- `LevelEditorSubsystem.h` — `ELevelEditorUnsavedChangesPolicy`:40, `ULevelEditorSubsystem`:55, `EditorRequestBeginPlay`:102, `GetPlaySettings`:110, `NewLevel`:202, `LoadLevel`:226, `SaveCurrentLevel`:233
 
 **Python plugin** (`Engine/Plugins/Experimental/PythonScriptPlugin/`):
-- `Source/PythonScriptPlugin/Public/IPythonScriptPlugin.h` — `IPythonScriptPlugin`:15, `ExecPythonCommand`:58
-- `Source/PythonScriptPlugin/Private/PythonScriptCommandlet.h` — `UPythonScriptCommandlet`:10
-- `Source/PythonScriptPlugin/Private/PythonScriptPluginSettings.h` — `StartupScripts`:67, `AdditionalPaths`:71
+- `Source/PythonScriptPlugin/Public/IPythonScriptPlugin.h` — `IPythonScriptPlugin`:16, `ExecPythonCommand`:59
+- `Source/PythonScriptPlugin/Private/PythonScriptCommandlet.h` — `UPythonScriptCommandlet`:11
+- `Source/PythonScriptPlugin/Private/PythonScriptPluginSettings.h` — `StartupScripts`:81, `AdditionalPaths`:85
 - `Source/PythonScriptPlugin/Private/PyEngine.cpp` — `get_world_subsystem`, `get_game_instance_subsystem`, `get_local_player_subsystem` (5.9)
 - `Source/PythonScriptPlugin/Private/PyGenUtil.cpp` — `IsScriptExposedFunction` (skips `BlueprintInternalUseOnly`)
 
@@ -358,7 +364,7 @@ Engine source (UE 5.9):
 - `Content/Python/editor_toolset/toolsets/python_scripting.py` — `PythonScriptingTools.execute_python`, `read_me`, `search_symbols`, `get_symbol`
 
 **Reflection/meta specifiers** (`Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectMacros.h`):
-- `CallInEditor`:1047, `ScriptName`:1285, `ScriptMethod`:1723, `ScriptMethodSelfReturn`:1726, `ScriptMethodMutable`:1729
+- `CallInEditor`:1048, `ScriptName`:1286, `ScriptMethod`:1724, `ScriptMethodSelfReturn`:1727, `ScriptMethodMutable`:1730
 
 **Deprecated (EditorScriptingUtilities plugin, prefer subsystems)**:
 - `Engine/Plugins/Editor/EditorScriptingUtilities/Source/EditorScriptingUtilities/Public/EditorAssetLibrary.h`

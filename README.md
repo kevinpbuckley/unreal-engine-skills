@@ -23,7 +23,7 @@ correct in Unreal*, not which third-party tool to operate.
 
 | Item | Value |
 |---|---|
-| Primary engine version | **UE 5.9** (default install `C:\Program Files\Epic Games\UE_5.9`) |
+| Primary engine version | **UE 5.9.0 release** (changelist 61469031; default install `C:\Program Files\Epic Games\UE_5.9`) |
 | Engine source for cross-ref | 5.9 (binary install incl. source); a 5.8 install kept for version diffing |
 | Engine source root (5.9) | `C:\Program Files\Epic Games\UE_5.9\Engine\Source` |
 
@@ -33,6 +33,27 @@ The library was written against 5.8 and moved to 5.9 in 2026-11: every cited pat
 added for 5.9 (Wasm, AI toolsets, editor Python, PIE, Sequencer Python, StateTree, MetaHumans
 at run time) were checked against 5.9 headers. Older text written for 5.8 was not re-reviewed
 line by line for behaviour changes; version notes say where a difference is known.
+
+That move was made on a 5.9 preview build. In 2026-12 the library was taken to the **5.9.0
+release**:
+
+- **Re-checked:** every AI toolset name, tool name and parameter shape the skills quote, against
+  the release source and a tool list read from a blank 5.9.0 editor; the engine plugin names;
+  the bundled Python (now 3.13, in `Engine/Binaries/ThirdParty/Python3/3.13/Win64`); and every
+  cited path (`check-citations.mjs`). What moved is listed in `ue-ai-toolsets` ("Engine toolsets
+  in the 5.9.0 release"): the console and log toolsets, the MetaHuman Animator tools, the input
+  tool's arguments, and the toolsets that are new, one of which runs shell commands and is on by
+  default. `ue-editor-scripting-and-python` has the two editor Python changes: the interpreter,
+  and `LevelEditorSubsystem.load_level`, which now discards unsaved level changes by default.
+- **Not re-checked:** no tool was called and no cook was run on the release, so results marked
+  as observed are still the earlier observations. One toolset name (the MetaHuman Animator
+  scripting subsystem) was derived from source and is marked so where it is used. Skill text
+  outside the toolset, editor Python, PIE, MetaHuman run-time and Wasm skills was not re-read.
+- **Line numbers:** corrected to the release only in the skill files edited for this pass. In
+  the other files they are still the preview's: the release added one licence line at the top
+  of every source file, so a cited line is at least one line further down (of the 97 anchors
+  `check-citations.mjs` counted before the pass, 88 moved by exactly one line, 8 by more, and one
+  cited line was itself changed). Find the symbol, not the number.
 
 ## Repository layout
 

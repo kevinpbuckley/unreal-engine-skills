@@ -110,12 +110,15 @@ Full graph notes and the C++: [references/face-animation-and-lip-sync.md](refere
 Run-time solving needs the realtime solver models (section 6), an audio or video source and Live
 Link; a browser has none of that path. If the lines are known ahead, **bake**:
 
-- 5.9 ships the bake as two AI-toolset tools in the experimental `MetaHumanAnimatorToolset`
-  plugin (`UMetaHumanAnimatorPerformanceTools::GenerateAnimationFromAudio(SoundWave, Params,
-  OutputLocation)` then `UMetaHumanAnimatorExportTools::ExportPerformanceAnimationSequence(
-  Performance, Options)`), callable from editor Python through the 5.9 toolset registry. The C++
-  equivalents are `UMetaHumanPerformance` with `InputType` Audio and
-  `UMetaHumanPerformanceExportUtils` (see `ue-metahuman-animator`).
+- 5.9 ships the bake as two functions of an editor subsystem in the MetaHuman Animator plugin,
+  `UMetaHumanAnimatorScriptingSubsystem::GenerateAnimationFromAudio(SoundWave, Params,
+  OutputLocation)` then `ExportPerformanceAnimationSequence(Performance, Options)`. Both are
+  Python-callable and AI-toolset tools, so editor Python reaches them through the 5.9 toolset
+  registry. In the 5.9 previews (and in the jam) they were tools of a separate experimental
+  `MetaHumanAnimatorToolset` plugin, which the 5.9.0 release removed: the toolset name, one
+  parameter name and the result shape changed (reference page). The C++ equivalents are
+  `UMetaHumanPerformance` with `InputType` Audio and `UMetaHumanPerformanceExportUtils` (see
+  `ue-metahuman-animator`).
 - Export the face AnimSequence against `/MetaHumanCharacter/Face/Face_Archetype_Skeleton`
   (`TargetSkeletonOrSkeletalMesh`), `bExportFace` true, `bExportBody` false. Audio solving runs on
   the CPU. Use mono WAVs. (jam: 132 lines)
@@ -305,10 +308,13 @@ Method, measured numbers and the accessory table:
 ## Unverified
 
 - Exporting face clips **without** head movement (`bEnableHeadMovement` false) instead of zeroing
-  `HeadControlSwitch`: not tried in the jam. The 5.9 toolset header documents the option as "the
+  `HeadControlSwitch`: not tried in the jam. The 5.9 header documents the option as "the
   head curves are still written but the head-movement switch curve is keyed 0"
-  (`FPerformanceAnimationExportOptions`, `MetaHumanAnimatorExportTools.h`), which is the same
-  result as the Modify Curve node in section 1 if it behaves as documented.
+  (`FMetaHumanPerformanceAnimationExportOptions`, `MetaHumanAnimatorScriptingExportTypes.h`), which
+  is the same result as the Modify Curve node in section 1 if it behaves as documented.
+- The bake tools under their 5.9.0 release names: the jam ran the 5.9 preview toolset. The
+  release names, parameters and result fields in this skill were read in the release source and
+  not run.
 - Per-character phase offsets for the looping blink: not built.
 - Whether marketplace garment packs leak 4K textures into a cook through their Skeleton or
   Physics Asset preview references: flagged in the jam's notes, no result recorded.
@@ -319,20 +325,20 @@ Method, measured numbers and the accessory table:
 ## References & source material
 
 Engine source and content (UE 5.9):
-- `Engine/Source/Runtime/Engine/Classes/Animation/AnimInstance.h`:591 — `PlaySlotAnimationAsDynamicMontage`.
-- `Engine/Source/Runtime/Engine/Classes/Components/SkinnedMeshComponent.h`:815 — `VisibilityBasedAnimTickOption`; 859 — `bUseBoundsFromLeaderPoseComponent`.
-- `Engine/Source/Runtime/Engine/Classes/Components/LODSyncComponent.h`:63 — `ULODSyncComponent`; 74 — `ForcedLOD`; 86 — `ComponentsToSync`.
-- `Engine/Source/Runtime/Engine/Private/GroomVisualizationData.cpp`:13-15 — `r.HairStrands.Enable` (all representations).
-- `Engine/Source/Runtime/Renderer/Private/HairStrands/HairStrandsInterface.cpp`:33 — `r.HairStrands.Strands`; 53 — `r.HairStrands.Simulation`.
-- `Engine/Plugins/Runtime/HairStrands/Source/HairStrandsCore/Private/GroomManager.cpp`:47 — `r.HairStrands.MinLOD`; 2368 — `ConvertLODGeometryType`.
-- `Engine/Source/Runtime/Engine/Private/GPUSkinVertexFactory.cpp`:38 — `r.GPUSkin.Support16BitBoneIndex`; 53 — `r.GPUSkin.UnlimitedBoneInfluences`.
-- `Engine/Source/Runtime/Engine/Private/SceneView.cpp`:157-160 — `r.ExposureOffset` (`ECVF_Cheat`).
+- `Engine/Source/Runtime/Engine/Classes/Animation/AnimInstance.h`:592 — `PlaySlotAnimationAsDynamicMontage`.
+- `Engine/Source/Runtime/Engine/Classes/Components/SkinnedMeshComponent.h`:816 — `VisibilityBasedAnimTickOption`; 860 — `bUseBoundsFromLeaderPoseComponent`.
+- `Engine/Source/Runtime/Engine/Classes/Components/LODSyncComponent.h`:64 — `ULODSyncComponent`; 75 — `ForcedLOD`; 87 — `ComponentsToSync`.
+- `Engine/Source/Runtime/Engine/Private/GroomVisualizationData.cpp`:14-16 — `r.HairStrands.Enable` (all representations).
+- `Engine/Source/Runtime/Renderer/Private/HairStrands/HairStrandsInterface.cpp`:34 — `r.HairStrands.Strands`; 54 — `r.HairStrands.Simulation`.
+- `Engine/Plugins/Runtime/HairStrands/Source/HairStrandsCore/Private/GroomManager.cpp`:48 — `r.HairStrands.MinLOD`; 2380 — `ConvertLODGeometryType`.
+- `Engine/Source/Runtime/Engine/Private/GPUSkinVertexFactory.cpp`:39 — `r.GPUSkin.Support16BitBoneIndex`; 54 — `r.GPUSkin.UnlimitedBoneInfluences`.
+- `Engine/Source/Runtime/Engine/Private/SceneView.cpp`:158-161 — `r.ExposureOffset` (`ECVF_Cheat`).
 - `Engine/Plugins/MetaHuman/MetaHumanLiveLink/Config/Game.ini` — `+DirectoriesToAlwaysCook=(Path="/MetaHumanCoreTech")`.
-- `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacter/Public/MetaHumanCharacterSkin.h`:31 — `bShowTopUnderwear = true`.
-- `Engine/Plugins/Runtime/AR/AppleAR/AppleARKitFaceSupport/Source/AppleARKitFaceSupport/Private/AppleARKitFaceSupportModule.cpp`:44-49 — reads `bEnableLiveLinkForFaceTracking`.
-- `Engine/Plugins/Runtime/AR/AppleAR/AppleARKit/Source/AppleARKit/Public/AppleARKitSettings.h`:51 — `LiveLinkPublishingPort(11111)`.
-- `Engine/Plugins/Experimental/Toolsets/MetaHumanAnimatorToolset/Source/MetaHumanAnimatorToolset/Private/MetaHumanAnimatorPerformanceTools.h`:100 — `GenerateAnimationFromAudio`.
-- `Engine/Plugins/Experimental/Toolsets/MetaHumanAnimatorToolset/Source/MetaHumanAnimatorToolset/Private/MetaHumanAnimatorExportTools.h`:22 — `FPerformanceAnimationExportOptions`; 169 — `ExportPerformanceAnimationSequence`.
+- `Engine/Plugins/MetaHuman/MetaHumanCharacter/Source/MetaHumanCharacter/Public/MetaHumanCharacterSkin.h`:32 — `bShowTopUnderwear = true`.
+- `Engine/Plugins/Runtime/AR/AppleAR/AppleARKitFaceSupport/Source/AppleARKitFaceSupport/Private/AppleARKitFaceSupportModule.cpp`:45-50 — reads `bEnableLiveLinkForFaceTracking`.
+- `Engine/Plugins/Runtime/AR/AppleAR/AppleARKit/Source/AppleARKit/Public/AppleARKitSettings.h`:52 — `LiveLinkPublishingPort(11111)`.
+- `Engine/Plugins/MetaHuman/MetaHumanAnimator/Source/MetaHumanAnimatorScripting/Public/MetaHumanAnimatorScriptingSubsystem.h`:58 — `UMetaHumanAnimatorScriptingSubsystem`; 355 — `GenerateAnimationFromAudio`; 408 — `ExportPerformanceAnimationSequence`.
+- `Engine/Plugins/MetaHuman/MetaHumanAnimator/Source/MetaHumanAnimatorScripting/Public/MetaHumanAnimatorScriptingExportTypes.h`:21 — `FMetaHumanPerformanceAnimationExportOptions`; 47 — `bEnableHeadMovement`.
 - Config: `Engine/Config/BaseEngine.ini` (`[/Script/AppleARKit.AppleARKitSettings]`
   `bEnableLiveLinkForFaceTracking=true`); `Engine/Platforms/Wasm/Config/BaseWasmEngine.ini`
   (texture pool sizing comment: at most 192 MB on the mobile tier).

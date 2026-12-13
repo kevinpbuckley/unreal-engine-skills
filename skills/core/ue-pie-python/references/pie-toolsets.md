@@ -6,8 +6,10 @@ served by the `ToolsetRegistry` plugin. From an `execute_python` script call the
 `await call_tool("<Toolset>.<Tool>", **kwargs)`; over MCP pass the toolset and tool names
 separately. C++ parameter `MaxResolution` becomes the keyword `maxResolution`; a `b` prefix
 stays (`bForceRediscover`). Objects go in as Unreal objects in a script and as
-`{"refPath": "<path>"}` over MCP. Signatures were read in the 5.9 headers; the "ran" column
-says what a 48-hour UE 5.9 game-jam project (2026-11) actually called.
+`{"refPath": "<path>"}` over MCP. Signatures were read in the 5.9 headers and read again in the
+5.9.0 release (2026-12; toolset and tool names also compared with a tool list from a blank
+5.9.0 editor); the "ran" column says what a 48-hour UE 5.9 game-jam project (2026-11, before the
+release) actually called.
 
 ## PIE control — `EditorToolset.EditorAppToolset`
 
@@ -19,8 +21,9 @@ Header: `Engine/Plugins/Experimental/Toolsets/EditorToolset/Source/EditorToolset
 | `StopPIE` | — | Async; errors when no session is active | yes |
 | `IsPIERunning` | — | `True` also during online login before world creation; a queued start alone is `False` | yes |
 
-`EditorToolset.LevelToolset.GetCurrentLevel` raises `Cannot get the current level while PIE is
-active` (`LevelToolset.cpp`); read the level before starting, or use the PIE world's path.
+`EditorToolset.LevelToolset.GetCurrentLevel` raises `Not available while PIE is active.`
+(`LevelToolset.cpp`, `ReportIfPlayInEditor`; the 5.9 previews said `Cannot get the current level
+while PIE is active`); read the level before starting, or use the PIE world's path.
 
 ## Slate input — `SlateInspectorToolset.SlateInspectorToolset`
 
@@ -76,13 +79,35 @@ with open(r"C:/tmp/shot_01.png", "wb") as f:
 r"C:/tmp/shot_01.png"
 ```
 
-## Logs — `ConsoleToolset.LogsToolset`
+## Logs — `Engine.LogSubsystem`
 
-Header: `Engine/Plugins/Experimental/Toolsets/ConsoleToolset/Source/ConsoleToolset/Private/LogsToolset.h`
+Header: `Engine/Source/Runtime/Engine/Private/Console/LogSubsystem.h` (`ULogSubsystem`, an engine
+subsystem that is its own toolset). In the 5.9 previews this was `ConsoleToolset.LogsToolset`, a
+plugin the release removed; the tools and parameters are the same.
 
 `GetLogEntries(logCategory="", pattern="", maxEntries=1000, logFilePath="", maxCharsPerEntry=2000)`
 returns a list of lines from the end of the log. Always pass a category or a regex pattern,
-and a marker you logged first.
+and a marker you logged first. `GetLogCategories`, `GetVerbosity` and `SetVerbosity` are on the
+same toolset; console variables and exec commands are on `Engine.ConsoleSubsystem`
+(`SearchCVars`, `GetCVarValue`, `SetCVarValue`, `SearchConsoleCommands`, `RunConsoleCommand`;
+header `Engine/Source/Runtime/Engine/Private/Console/ConsoleSubsystem.h`).
+
+## Player input — `InputToolset.InputToolset`
+
+Header: `Engine/Plugins/Experimental/Toolsets/InputToolset/Source/InputToolset/Private/InputToolset.h`
+
+Presses and holds keys or Enhanced Input actions for the player of a PIE or game world, without
+window focus (UI bindings routed by the game viewport do not see it). Read in the 5.9.0 release;
+not run.
+
+- `ApplyInput(request)`: `request` has `entries` (each one sets `action` **or** `key`, plus a
+  non-zero `value` vector: `x` = 1 for a normal key press), `durationSeconds` (0 = one tick, a
+  tap) and an optional `world` (from `SceneCaptureToolset.ListWorlds`). The header's own example:
+  `{"request": {"entries": [{"key": {"keyName": "SpaceBar"}, "value": {"x": 1, "y": 0, "z": 0}}],
+  "durationSeconds": 0.2}}`. The result gives, per entry, held and handled tick counts and
+  whether a handler is bound: read them before concluding the game ignored the input.
+- `IsInputApplied(request)`: `entries` to query, optional `world`.
+- The 5.9 previews took `entries` and `durationSeconds` as top-level arguments.
 
 ## Automation tests — `AutomationTestToolset.AutomationTestToolset`
 
