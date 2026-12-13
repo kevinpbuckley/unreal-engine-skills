@@ -14,7 +14,7 @@ description: >
   str", "There are unsaved level changes" (LoadLevel), "imports must be at the top level of
   the script", "running a slow task". Editor-only, never in packaged games.
 metadata:
-  aliases: "editor Python, Python, unreal module, execute_python, Editor Utility Widget, Blutility, editor scripting, automation script"
+  aliases: "editor Python, Python, unreal module, execute_python, Editor Utility Widget, Blutility, editor scripting, automation script, TSoftObjectPtr in Python, soft object reference, export_text, import_text, World Memory Leaks, ObjectInstance is null"
   engine-version: "5.9"
   category: tooling
 ---
@@ -82,6 +82,12 @@ exported and reading one raises `Cannot pythonize`. Functions that are
 `unreal.SubsystemBlueprintLibrary` does not exist; the subsystem getters are free functions:
 `get_editor_subsystem`, `get_engine_subsystem`, and in 5.9 `get_game_instance_subsystem`,
 `get_world_subsystem`, `get_local_player_subsystem`.
+
+**Soft references load when read:** the getter of a `TSoftObjectPtr` property returns the
+loaded object, not a path, so `row.map` on a `TSoftObjectPtr<UWorld>` field loads that map
+into the editor. Read and replace the path as text with `struct.export_text()` /
+`import_text()`, and never set back the array you read (the edit stays unsaved): see
+[references/soft-references.md](references/soft-references.md).
 
 **Levels and dirty state:** in 5.9 `LevelEditorSubsystem.load_level(path, policy)` takes an
 `unreal.LevelEditorUnsavedChangesPolicy` (`FAIL`, `SAVE`, `DISCARD`). The 5.9.0 release
@@ -332,6 +338,13 @@ Source: `Runtime/CoreUObject/Public/UObject/ObjectMacros.h:1286`.
   `UFUNCTION`, is `BlueprintInternalUseOnly`, or is protected is simply not there.
 - **Chaining on `None`** — `load_asset`, `find_object`, `get_game_world` and similar return
   `None` instead of raising; check before calling a method on the result.
+- **A "read-only" inventory that loads maps** — reading a soft object property from Python
+  loads its target (a `TSoftObjectPtr<UWorld>` field loads the whole map). Inventory with
+  `export_text()` and the asset registry instead; before a level change, list the worlds in
+  memory. See [references/soft-references.md](references/soft-references.md).
+- **Setting back the array you read** — `arr = obj.get_editor_property(n); arr[i] = x;
+  obj.set_editor_property(n, arr)` changes the object in memory but not its dirty flag, and
+  the default save writes nothing while returning `True` (5.9.0). Set a new list.
 
 ## References & source material
 
@@ -385,6 +398,10 @@ Deep-dive references in this skill:
   mapping and where it is not transparent, subsystem getters, property errors, editing
   struct/array values in place, enums, level loading policy, dirty packages, transactions,
   logging, commandlet invocation.
+- [references/soft-references.md](references/soft-references.md) — soft object fields
+  (`TSoftObjectPtr<UWorld>` in a struct array): the getter loads the target; read and replace
+  the path with `export_text()` / `import_text()`, registry referencers, which write-backs
+  reach the disk, the check before a level change, stock API versus project helpers.
 - [references/execute-python-toolset.md](references/execute-python-toolset.md) — the UE 5.9
   `execute_python` agent tool: script shape, namespace, rejected constructs, `call_tool`,
   slow tasks and timeouts, helper modules, a headless second editor.

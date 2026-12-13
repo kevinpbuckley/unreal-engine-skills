@@ -119,6 +119,16 @@ AR.GetReferencers(FName("/Game/Materials/M_Metal"), Refs,
 These are graph queries and can be slow for deep dependency trees. Run offline (editor/commandlet)
 or cache results rather than calling per-frame.
 
+From editor Python the same queries are `registry.get_referencers(package, options)` and
+`get_dependencies(package, options)` with an `unreal.AssetRegistryDependencyOptions`
+(`K2_GetReferencers`, `IAssetRegistry.h:612`; options struct :147). Seen on UE 5.9.0 with soft
+package references only: a list of package names, `[]` for a package nothing refers to,
+`None` for a package the registry does not know, and no asset loaded. The answer is the state
+on disk: an unsaved edit does not show, and a save made earlier in the same script showed only
+after `scan_modified_asset_files`. A worked example that finds the owners of a soft map
+reference this way and edits the field without loading the map is in
+[soft object fields in editor Python](../../ue-editor-scripting-and-python/references/soft-references.md).
+
 ## Async discovery and change callbacks
 
 In the editor, the Asset Registry populates asynchronously. Subscribe to events to react

@@ -208,6 +208,11 @@ Add to your `Build.cs` as needed:
 - **Hard-coded path strings in C++** → brittle. Expose `UPROPERTY` refs that designers can change.
 - **`IsNull` vs `IsValid` confusion** — `IsNull()` tests whether the path is empty; `IsValid()`
   tests whether the object is *resident in memory*. A non-null soft ptr may not be valid yet.
+- **Editor Python resolves soft references on read** — the Python getter of a
+  `TSoftObjectPtr` property returns the loaded object, so inspecting a
+  `TSoftObjectPtr<UWorld>` field from a script loads that map. To read or replace the stored
+  path without loading, use the struct's text form and the registry: see
+  [soft object fields in editor Python](../ue-editor-scripting-and-python/references/soft-references.md).
 - **Dropping the streamable handle** → loaded assets can be GC'd; keep the handle alive.
 - **`FObjectFinder` outside a constructor** → fails/asserts; constructor-only.
 - **Forgetting `AssetRegistry` module dep** → `IAssetRegistry` link errors at compile time.
