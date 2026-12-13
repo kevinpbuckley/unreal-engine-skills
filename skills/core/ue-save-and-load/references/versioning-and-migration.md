@@ -35,13 +35,15 @@ public:
 };
 ```
 
-Override `PostLoad` to apply migrations before the rest of the game reads the data:
+Apply migrations in a function that the load path calls before the rest of the game reads the
+data. Do not put them in `PostLoad`: a slot load builds the object with `NewObject` and then
+calls `Serialize`, so `PostLoad` never runs for it
+(`Engine/Source/Runtime/Engine/Private/GameplayStatics.cpp:2310`).
 
 ```cpp
-void UMySaveGame::PostLoad()
+// Call right after LoadGameFromSlot / LoadGameFromMemory returns the object.
+void UMySaveGame::MigrateAfterLoad()
 {
-    Super::PostLoad();
-
     if (SaveVersion < 2)
     {
         // v1 stored a single "Health" field; v2 splits into Max/Current.
@@ -180,3 +182,20 @@ namespace ESaveVersion
 
 Use named constants instead of raw integers so migration steps are self-documenting and
 reviewable. Check `SaveVersion < ESaveVersion::SplitHealth` rather than `SaveVersion < 2`.
+
+## Level renames versus level replacements
+
+A schema version describes the save file, not the level a checkpoint was captured in. Replacing a
+campaign map can leave the quest graph and objective names unchanged while every world transform
+and placed-actor identity changes.
+
+| | Pure package rename | Replacement with a new layout |
+|---|---|---|
+| Stored checkpoint transform and actor ids | Still correct | Meaningless in the new map |
+| Handling | Keep the checkpoint, rewrite the key | Compare a per-level layout revision; remap by an explicit table, or restart that mission |
+
+A `[CoreRedirects]` package redirect cannot tell the two apart: it never rewrites `FString` or
+`FName` fields in a save, and it does not touch the checkpoint data stored beside a level key.
+The redirect facts, PIE prefixes in stored keys, where a layout revision lives, how a failed read
+differs from an intentionally dropped checkpoint, and a worked idempotent migration with a table
+of cases are in [level-layout-migration.md](level-layout-migration.md).

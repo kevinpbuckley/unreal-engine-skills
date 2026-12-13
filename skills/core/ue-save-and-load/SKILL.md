@@ -7,12 +7,13 @@ description: Persist and restore game data in Unreal C++ using the SaveGame syst
   a byte buffer with FMemoryWriter/FMemoryReader and FObjectAndNameAsStringProxyArchive. Covers
   the SaveGame UPROPERTY specifier and ArIsSaveGame archive flag for selective actor
   serialization, the ULocalPlayerSaveGame subclass for per-user saves, save versioning and
-  migration, ISaveGameSystem platform abstraction, and design rules for what belongs in a save.
-  Use when implementing save/load, persisting progress, inventory, or settings, handling
-  multiple save slots or user profiles, serializing dynamic actor state, migrating old saves, or
-  troubleshooting missing fields and null returns on load.
+  migration (checkpoints after a level is renamed or replaced: package redirects, layout
+  revision), ISaveGameSystem platform abstraction, and design rules for what belongs in a
+  save. Use when implementing save/load, persisting progress, inventory, or settings, handling
+  multiple save slots or profiles, serializing dynamic actor state, migrating old saves or
+  checkpoints, or troubleshooting missing fields and null returns on load.
 metadata:
-  aliases: "save game, savegame, USaveGame, save system, persistence, load game, serialization"
+  aliases: "save game, savegame, USaveGame, save system, persistence, load game, serialization, checkpoint, layout revision, level rename, replaced map, package redirect, CoreRedirects, slot index, save migration, PIE prefix, UEDPIE"
   engine-version: "5.9"
   category: systems
 ---
@@ -27,6 +28,8 @@ actual file I/O is delegated to `ISaveGameSystem`, which is swapped per platform
 
 - Saving and restoring player progress, inventory, world flags, or per-player settings.
 - Checking whether a save slot exists; deleting or enumerating slots; multiple slot/profile flows.
+- Keeping old saves valid after a level was renamed or rebuilt: a checkpoint that lands inside
+  terrain or clears the wrong actors, package redirects, layout revisions.
 - Serializing runtime actor state (dynamic objects) into a byte array inside a SaveGame object.
 - Migrating save data after adding or removing fields.
 - Understanding what goes in a `USaveGame` vs. config (`UGameUserSettings`/`.ini`).
@@ -190,12 +193,14 @@ Declared in `Runtime/Engine/Classes/GameFramework/SaveGame.h`:47-226.
 
 - Add `UPROPERTY() int32 SaveVersion = 1;` from day one. Increment when the schema changes.
 - Adding a `UPROPERTY` is backward-compatible (missing fields load as their C++ default).
-- Renaming or removing a field is a **breaking change** — handle it in load logic:
+- Renaming or removing a field is a **breaking change** — handle it in load logic. Call the
+  migration yourself after the load returns: `PostLoad` does not run for an object loaded from
+  a slot (`NewObject` + `Serialize`, `Runtime/Engine/Private/GameplayStatics.cpp`:2310).
 
 ```cpp
-void UMySaveGame::PostLoad()
+// Called right after LoadGameFromSlot returns the object.
+void UMySaveGame::MigrateAfterLoad()
 {
-    Super::PostLoad();
     if (SaveVersion < 2)
     {
         // e.g. migrate OldField → NewField
@@ -207,6 +212,13 @@ void UMySaveGame::PostLoad()
 
 - For `ULocalPlayerSaveGame`, override `GetLatestDataVersion()` and do fixup in `HandlePostLoad`.
 - Always null-check the loaded object — a corrupt or mismatched save returns `nullptr`.
+- A renamed level and a *replaced* level look the same in a save. A `[CoreRedirects]` package
+  redirect never rewrites `FString` / `FName` keys in a save and does nothing for the
+  checkpoint transform and actor ids stored beside a level key. Stamp each checkpoint with a
+  per-level layout revision; on a mismatch remap by an explicit table or restart that mission,
+  keeping progress. Worked migration, idempotence, slot index and "could not read" versus
+  "checkpoint dropped on purpose":
+  [references/level-layout-migration.md](references/level-layout-migration.md).
 
 ## What to save (design)
 
@@ -234,6 +246,12 @@ void UMySaveGame::PostLoad()
 - **Mismatched slot name / UserIndex** — save and load must use the exact same pair.
 - **`UPROPERTY(Transient)` fields** — explicitly excluded from all serialization; use this for
   cache/derived data you recompute on load.
+- **Migration in `PostLoad` never runs** — a slot load is `NewObject` + `Serialize`; call the
+  migration explicitly after `LoadGameFromSlot` (or use `ULocalPlayerSaveGame::HandlePostLoad`).
+- **Checkpoint inside terrain, or unrelated actors marked cleared, after a map was replaced** —
+  the level key still resolves (rename map, redirect, or key normalisation) but the checkpoint
+  was captured in the old layout. See
+  [references/level-layout-migration.md](references/level-layout-migration.md).
 
 ## Version notes
 
@@ -280,5 +298,9 @@ Deep-dive references in this skill:
   multi-actor capture/restore pattern, UPROPERTY(SaveGame) mechanics, FArchive internals.
 - [references/versioning-and-migration.md](references/versioning-and-migration.md) — version
   strategy, migration patterns, ULocalPlayerSaveGame versioning, platform considerations.
+- [references/level-layout-migration.md](references/level-layout-migration.md) — level rename
+  versus level replacement: what a package redirect does and does not rewrite in a save, PIE
+  prefixes in stored keys, custom versions versus a layout revision, read failure versus an
+  incompatible checkpoint, a worked idempotent campaign-save migration with a table of cases.
 
 Related skills: `ue-subsystems`, `ue-gameplay-framework`, `ue-data-driven-design`, `ue-core-types-and-containers`.
