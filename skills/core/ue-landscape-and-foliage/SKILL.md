@@ -73,7 +73,7 @@ Landscape dimensions are not arbitrary. Each component contains `NumSubsections 
 sections, each `SubsectionSizeQuads` quads wide. Total landscape quads in one axis is
 `NumComponents × ComponentSizeQuads`. The corresponding heightmap vertex count is
 `(NumComponents × ComponentSizeQuads) + 1`. Common valid size: 8129 × 8129 vertices
-(32 × 32 components, 4 sections/component, 63 quads/section). Heights are stored as 16-bit
+(32 × 32 components, 2 × 2 sections/component, 127 quads/section: 32 × 254 + 1). Heights are stored as 16-bit
 values mapping to ±256 m at default Z scale 100.
 
 ### Material layers and `ULandscapeLayerInfoObject`
